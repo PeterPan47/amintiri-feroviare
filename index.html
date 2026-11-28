@@ -57,23 +57,30 @@ h2 small{font-size:15px;font-weight:500;color:var(--mut)}
 .feat .pic img{width:100%;height:100%;object-fit:cover;min-height:300px}
 .appear-slider{position:relative}
 .slider-viewport{overflow:hidden;border-radius:14px}
-.slider-slide{display:none}
-.slider-slide.is-active{display:block}
+.slider-track{display:flex;width:100%;transition:transform .65s cubic-bezier(.22,.68,0,1)}
+.slider-slide{display:block;flex:0 0 100%;min-width:0}
 .appear-slider .feat .pic{background:#e2e2e2;display:flex;align-items:center}
 .appear-slider .feat .pic img{height:auto;min-height:0;aspect-ratio:2/1;object-fit:contain}
-.slider-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
-.slider-arrow,.slider-dot{border:1px solid var(--line);background:linear-gradient(to bottom,#f8f8f8,#e2e2e2);color:var(--ink);font:inherit;cursor:pointer}
-.slider-arrow{padding:7px 14px;border-radius:999px;font-weight:600}
-.slider-dots{display:flex;align-items:center;gap:8px}
-.slider-dot{width:12px;height:12px;padding:0;border-radius:50%}
-.slider-dot[aria-current="true"]{background:var(--acc);border-color:var(--acc)}
-.slider-arrow:hover{background:#d6d6d6}
-.slider-arrow:focus-visible,.slider-dot:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.slider-controls{display:flex;justify-content:center;margin:14px auto 0;padding:0 10px;max-width:560px}
+.slider-range{width:100%;height:28px;margin:0;padding:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y}
+.slider-range::-webkit-slider-runnable-track{height:5px;border-radius:999px;background:linear-gradient(to right,var(--acc) 0%,var(--acc) var(--slider-progress,0%),#c2c2c2 var(--slider-progress,0%),#c2c2c2 100%)}
+.slider-range::-moz-range-track{height:5px;border-radius:999px;background:#c2c2c2}
+.slider-range::-moz-range-progress{height:5px;border-radius:999px;background:var(--acc)}
+.slider-range::-webkit-slider-thumb{width:18px;height:18px;margin-top:-6.5px;border:3px solid #fff;border-radius:50%;background:var(--acc);box-shadow:0 1px 5px rgba(0,0,0,.3);appearance:none;-webkit-appearance:none}
+.slider-range::-moz-range-thumb{width:12px;height:12px;border:3px solid #fff;border-radius:50%;background:var(--acc);box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.slider-range:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.slider-track{transition:none}}
 .txt{padding:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
 .card{background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,22,26,.16)}
 .card .pic img{width:100%;aspect-ratio:3/2;object-fit:cover}.card .txt{padding:18px}
+#modele-grid>.card{display:flex;flex-direction:column}
+#modele-grid>.card .txt{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+#modele-grid>.card .specs{margin-top:auto;padding-top:16px}
+#modele-grid>.card .specs .meta{margin-top:0}
+#modele-grid>.card .specs .nem{margin-top:8px}
+#modele-grid>.card .txt .btn{align-self:flex-end;margin-top:14px}
 .tagnew{display:inline-block;background:var(--deep);color:#fff;font-size:12px;font-weight:600;padding:3px 11px;border-radius:999px;margin-bottom:10px}
 .txt h3{font-size:21px;line-height:1.25}.feat .txt h3{font-size:30px;line-height:1.15}
 .ref{color:var(--mut);font-size:14px;margin-top:2px}.desc{color:var(--mut);margin:12px 0 0;font-size:16px}
@@ -259,17 +266,19 @@ window.SITE = {
 
   /* MODELE – toate modelele, cele mai noi PRIMELE.
      - Pagina „Modele” le arată pe toate, cu filtre pe categorie (tip).
-     - Pe prima pagină, la „Ultimele apariții”, apar (maxim 3) modelele care au "eticheta" completată
-       (ex. "Noutate 2026"). Fără etichetă, apare doar în pagina Modele.
-     - tip: "Locomotive", "Vagoane" sau "Seturi" (poți folosi și alte categorii noi).
-     - Fără "poza" apare o siluetă. Câmpurile necompletate nu se afișează.
-     - nem (simboluri): "651" "652" "658" "dcc" "dc" "lumini" "sunet" – orice alt text apare ca etichetă.
-     Șablon de copiat:
+     - Fiecare obiect de mai jos devine un card în pagina „Modele”.
+     - Copiază șablonul pentru fiecare model nou și adaugă-l între obiectele din listă;
+       păstrează virgula după fiecare obiect, mai puțin după ultimul.
+     - tip: "Locomotive", "Vagoane" sau "Seturi".
+     - „eticheta” este opțională; completeaz-o doar dacă vrei modelul și în sliderul de pe prima pagină.
+     - „poza”, „descriere”, „link”, „epoca”, „scara” și „nem” sunt opționale.
+     - Pune poza în assets/img/locos/ și copiază calea exactă. Orice câmp necompletat se omite.
+     ȘABLON DE COPIAT pentru fiecare model viitor:
        {
-         tip: "Locomotive", eticheta: "Noutate 2026", titlu: "Titlul modelului", ref: "00000",
-         epoca: "Epoca VI", scara: "H0 1:87", descriere: "Descriere scurtă.",
-         poza: "assets/img/numele-pozei.jpg", nem: ["652", "lumini"],
-         link: "https://...", buton: "Cumpără la Craftandhobby"
+         tip: "Locomotive", titlu: "Locomotivă ...", ref: "00000",
+         epoca: "Epoca VI", scara: "H0 1:87",
+         descriere: "Descrierea modelului.", poza: "assets/img/locos/numele-pozei.jpg",
+         link: "https://www.craftandhobby.ro/en/shop/browse/?term=00000", buton: "Cumpără"
        },
   */
   modele: [
@@ -311,29 +320,461 @@ window.SITE = {
     },
     {
       tip: "Locomotive",
-      titlu: "CFR Călători – Locomotivă electrică TransMontana „Regele Carol”",
+      titlu: "Locomotivă electrică HO AF10034",
+      ref: "10034",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Amintiri Feroviare 10034, locomotivă electrică de tipul 060-EA, seria 91 53 0 410 242-8, CFR, în schema de vopsire clasică, cu dungă roșie.",
+      poza: "assets/img/locos/large_611_amintiri_feroviare_10034_20260826_75692.jpg",
+      link: "https://www.craftandhobby.ro/en/shop/browse/?term=10034",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Locomotive",
+      titlu: "Locomotivă electrică LEMA TransMontana AF10207",
+      ref: "10207",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Locomotivă electrică LEMA TransMontana în culorile companiei Constantin Grup, cu numărul 91 53 0 480074-0 RO-BEU.",
+      poza: "assets/img/locos/large_556_amintiri_feroviare_10207_20260512_24752.jpg",
+      link: "https://www.craftandhobby.ro/en/shop/browse/?term=10207",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Locomotive",
+      titlu: "Locomotivă electrică LEMA TransMontana „Regele Carol”",
       ref: "10208 / 19208",
       epoca: "Epoca VI",
       scara: "H0 1:87",
-      descriere: "Locomotivă electrică TransMontana în noua identitate vizuală CFR Călători, cu portretul regelui Carol pe flancuri și sigla PNRR. Detalii fine, pantograf și decoruri imprimate.",
-      poza: "assets/img/10208.jpg",
+      descriere: "Locomotivă electrică LEMA TransMontana în noua identitate vizuală CFR Călători, cu portretul regelui Carol pe flancuri și sigla PNRR. Detalii fine, pantograf și decoruri imprimate.",
+      poza: "",
       /* ATENȚIE: simbolurile NEM de mai jos sunt un EXEMPLU – verifică-le în catalog */
       nem: ["652", "lumini"],
       /* ATENȚIE: linkul se termină în ...10202, modelul este 10208 / 19208 – verifică-l */
-      link: "https://www.craftandhobby.ro/en/shop/pc/514/514/amintiri-feroviare-10202/",
-      buton: "Cumpără la Craftandhobby"
+      link: "",
+      buton: "Cumpără"
     },
-
-    /* ----- Modelele de mai jos sunt EXEMPLE din surse publice – verifică-le sau înlocuiește-le ----- */
-    { tip: "Locomotive", titlu: "CFR Infrastructura – Locomotivă electrică 060-EA", ref: "10032 / 19032", epoca: "Epoca VI", scara: "H0 1:87" },
-    { tip: "Locomotive", titlu: "CFR Infrastructura – Locomotivă electrică 060-EA (varianta 2)", ref: "10033 / 19033", epoca: "Epoca VI", scara: "H0 1:87" },
-    { tip: "Locomotive", titlu: "CFR Călători – Locomotivă electrică Clasa 45", scara: "H0 1:87" },
-    { tip: "Locomotive", titlu: "Vest Trans Rail – Locomotivă electrică LEMA TransMontana", ref: "10201", epoca: "Epoca VI", scara: "H0 1:87" },
-    { tip: "Vagoane", titlu: "CFR – Vagon de călători AVA 200", ref: "20008", scara: "H0 1:87" },
-    { tip: "Vagoane", titlu: "CFR Călători – Vagon B11 (AVA 200)", scara: "H0 1:87" },
-    { tip: "Vagoane", titlu: "CFR – Vagon restaurant Wrmz 88-96", scara: "H0 1:87" },
-    { tip: "Vagoane", titlu: "Vagon de dormit tip T2s", ref: "20053", scara: "H0 1:87" },
-    { tip: "Seturi", titlu: "Astra Trans Carpatic – Set vagoane AVA 200", ref: "25007", scara: "H0 1:87" }
+    {
+      tip: "Locomotive",
+      titlu: "Locomotivă electrică LEMA TransMontana „Regina Maria”",
+      ref: "10208 / 19208",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Locomotiva electrica LEMA TransMontana cu numarul 91 53 0 481 005-3 ” Regina Maria” apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      /* ATENȚIE: simbolurile NEM de mai jos sunt un EXEMPLU – verifică-le în catalog */
+      nem: ["652", "lumini"],
+      /* ATENȚIE: linkul se termină în ...10202, modelul este 10208 / 19208 – verifică-l */
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Locomotive",
+      titlu: "Locomotivă electrică EA060 AF10037",
+      ref: "10037 / 19037",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Locomotiva electrica clasa 46 cu numarul 91 52 0046 036-7 ” apartinand operatorului de stat BDZ Cargo.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set vagoane AVA200 PNRR",
+      ref: "25011",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Set de doua vagoane de tipul AVA200, din seria 21-91 Bmpz, in schema de vopsire PNRR, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set vagoane AVA200 gri/rosu",
+      ref: "25010",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Set de doua vagoane de tipul AVA200, din seria 21-91 Bmpz, in schema de vopsire gri/rosu,apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set 2 vagoane mixt",
+      ref: "22006",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Set de doua vagoane, unul de tipul Y/B-70 B, CFR din seria20-50 de clasa a doua si unul de tipul Halberstadt BDZ, din seria 31-43 mixt clasa 1/2. Ideal pentru trenul international Bucuresti-Dimitrovgrad",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set 2 vagoane mixt",
+      ref: "25009",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Set de doua vagoane de tipul Bpmz si Bpmbz in schema de vopsire albastra, apartinand operatorului de stat BDZ.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set 2 vagoane mixt",
+      ref: "22001",
+      epoca: "Epoca IV",
+      scara: "H0 1:87",
+      descriere: "Set de doua vagoane de dormit de tipul UIC- Y, din seria WLA 60-41cu logo ROMVARED, in schema de vopsire de origine asa cum au fost livrate de fabrica Gorliz la inceputul anilor 70.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set 2 vagoane mixt",
+      ref: "25008",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Set de doua vagoane cuseta, ex Bcm DB, din seria AcBcmee 40-31 modernizate la atelierele Grivita apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set 3 vagoane marfă",
+      ref: "35005",
+      epoca: "Epoca III",
+      scara: "H0 1:87",
+      descriere: "Set de trei vagoane Eaos",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set 3 vagoane marfă",
+      ref: "22002",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Set de trei vagoane cisterna de tipul Zas, PETROM.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set 2 vagoane marfă",
+      ref: "EX20951",
+      epoca: "Epoca IV",
+      scara: "H0 1:87",
+      descriere: "Set de doua vagoane de tipul Ggs cu pereti de scandura a operatorului de stat CFR.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Seturi",
+      titlu: "Set 2 vagoane marfă",
+      ref: "EX20953",
+      epoca: "Epoca V",
+      scara: "H0 1:87",
+      descriere: "Set de doua vagoane de tipul Ggs cupereti de scandura a operatorului destat CFR MARFA.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de tipul AVA200 modernizat",
+      ref: "20018",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon de tipul AVA200 modernizat, din seria 21-90, in schema de vopsire EXPRESS,apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de tipul AVA200 modernizat",
+      ref: "20017",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon de tipul AVA200, modernizat, din seria 21-90, in schema de vopsire prototip, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de tipul AVA200 salon",
+      ref: "20029",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon de tipul AVA200 salon, din seria 10-70 100, in schema de vopsire EXPRESS, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de tipul AVA200 salon",
+      ref: "20030",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon de tipul AVA200 salon, din seria 21-76, in schema de vopsire EXPRESS, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de tipul AVA200 salon",
+      ref: "20031",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon de tipul AVA200 salon, din seria 21-76, in schema de vopsire EXPRESS, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de tipul AVA200 salon",
+      ref: "20007",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon de tipul AVA200 salon, din seria 84-87, cu compartiment pentru persoane cu dizabilitati locomotorii in schema de vopsire EXPRESS, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de tipul AVA200 salon",
+      ref: "20061",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon de tipul AVA200 salon, din seria 89-87 BISTRO, in schema de vopsire EXPRESS, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon Bord Restaurant tip Wrmz 88-96",
+      ref: "20103",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon Bord Restaurant de tipul WRmz, seria 88-96, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de clasa I-a tip Y/B-70 A",
+      ref: "22003",
+      epoca: "Epoca V",
+      scara: "H0 1:87",
+      descriere: "Vagon de clasa I-a de tipul Y/B-70 A din seria 19-50 apartinand operatorului de stat CFR.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de clasa II-a tip Y/B-70 B",
+      ref: "22004",
+      epoca: "Epoca V",
+      scara: "H0 1:87",
+      descriere: "Vagon de clasa II-a de tipul Y/B-70 B din seria 20-50 apartinand operatorului de stat CFR.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon mixt de clasa I/II tip Y/B-70 AB",
+      ref: "22007",
+      epoca: "Epoca V",
+      scara: "H0 1:87",
+      descriere: "Vagon mixt de clasa 1/2 de tipul Y/B-70 AB din seria 39-50 apartinand operatorului de stat CFR.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de dormit tip T2s",
+      ref: "22052",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon de dormit de tipul T2s, din seria initiala WLABmee ß71-31, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de dormit tip T2s",
+      ref: "22053",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon de dormit de tipul T2s, din seria initiala WLABmee 71-31, apartinand operatorului de stat CFR Calatori.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de marfă pe două osii",
+      ref: "22050",
+      epoca: "Epoca III",
+      scara: "H0 1:87",
+      descriere: "Vagon de marfa pe doua osii, Bremen, CFR Romania",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de marfă pe două osii",
+      ref: "22051",
+      epoca: "Epoca III",
+      scara: "H0 1:87",
+      descriere: "Vagon de marfa pe doua osii, Linz, CFR Romania",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de marfă pe două osii",
+      ref: "22052",
+      epoca: "Epoca III",
+      scara: "H0 1:87",
+      descriere: "Vagon de marfa pe doua osii, Villach, CFR Romania",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de marfă pe două osii",
+      ref: "22053",
+      epoca: "Epoca III",
+      scara: "H0 1:87",
+      descriere: "Vagon de marfa pe doua osii, Klagenfurt, CFR Romania",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de marfă cu șase osii tip Salmmp",
+      ref: "22100",
+      epoca: "Epoca V",
+      scara: "H0 1:87",
+      descriere: "Vagon de marfa cu sase osii de tipul Salmmp, incarcat cu rulouri de tabla apartinand operatorului de stat CFR Marfa.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de marfă cu șase osii tip Salmmp",
+      ref: "22101",
+      epoca: "Epoca V",
+      scara: "H0 1:87",
+      descriere: "Vagon de marfa cu sase osii de tipul Salmmp, incarcat cu laminate din otel apartinand operatorului de stat CFR Marfa.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon transport containere de tipul Sgns",
+      ref: "30050",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon transport containere de tipul Sgns, cu un container 40ft CAPITAL apartinand operatorului de stat CFR Marfa.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon transport containere de tipul Sgns",
+      ref: "30051",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon transport containere de tipul Sgns, cu un container 40ft Yang Ming apartinand operatorului de stat CFR Marfa.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon transport containere de tipul Sgns",
+      ref: "30052",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon transport containere de tipul Sgns, cu un container 40ft EVERGREEN apartinand operatorului de stat CFR Marfa.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon cisterna de tipul Zagkks",
+      ref: "30006",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon cisterna de tipul Zagkks, pentru transport Amoniac anhidru, apartinand operatorului de stat CFR Marfa.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon cisterna de tipul Zagkks",
+      ref: "30013",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Vagon cisterna de tipul Zagkks, Bulromgas, apartinand operatorului de stat CFR Marfa",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de tipul Ggs cu pereti de scandura",
+      ref: "EX20952",
+      epoca: "Epoca IV",
+      scara: "H0 1:87",
+      descriere: "Vagon de tipul Ggs cu pereti de scandura a operatorului de stat CFR.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Vagoane",
+      titlu: "Vagon de tipul Ggs cu pereti de scandura",
+      ref: "EX20959",
+      epoca: "Epoca IV",
+      scara: "H0 1:87",
+      descriere: "Vagon de tipul Ggs cu pereti de scandura a operatorului de stat CFR MARFA.",
+      poza: "",
+      link: "",
+      buton: "Cumpără"
+    }
   ],
 
   /* ANUNȚURI ȘI COMUNICATE – cele mai noi primele.
@@ -357,7 +798,8 @@ window.SITE = {
        { an: "2025", titlu: "Catalogul 2025", coperta: "assets/img/catalog-2025.jpg", pdf: "catalog/catalog-2025.pdf" },
   */
   arhiva: [
-    { an: "2026", titlu: "Catalogul 2026", coperta: "assets/img/catalog-2026.jpg", pdf: "https://www.amintiriferoviare.com/media/catalog.pdf" }
+    { an: "2026", titlu: "Catalogul 2026", coperta: "assets/img/catalog-2026.jpg", pdf: "catalog/catalog.pdf" },
+    { an: "2025", titlu: "Catalogul 2025", coperta: "assets/img/catalog-2025.jpg", pdf: "catalog/catalog-2025.pdf" }
   ]
 };
 </script>
@@ -397,10 +839,11 @@ window.SITE = {
   function model(m,big){
     var meta=[m.epoca,m.scara].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
     var nem=(m.nem||[]).map(badge).join("");
+    var specs=meta||nem?'<div class="specs">'+(meta?'<div class="meta">'+meta+'</div>':"")+(nem?'<div class="nem">'+nem+'</div>':"")+'</div>':"";
     return '<article class="'+(big?"feat":"card")+'">'+pic(m,big)+'<div class="txt">'+
       (m.eticheta?'<span class="tagnew">'+esc(m.eticheta)+'</span>':"")+'<h3>'+esc(m.titlu)+'</h3>'+
       (m.ref?'<div class="ref">Ref. '+esc(m.ref)+'</div>':"")+(m.descriere?'<p class="desc">'+esc(m.descriere)+'</p>':"")+
-      (meta?'<div class="meta">'+meta+'</div>':"")+(nem?'<div class="nem">'+nem+'</div>':"")+
+      specs+
       (m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Vezi modelul")+'</a>':"")+'</div></article>'}
 
   var all=S.modele||[];
@@ -408,24 +851,24 @@ window.SITE = {
   /* ---- ACASĂ: slider automat cu ultimele apariții ---- */
   var ap=all.filter(function(m){return m.eticheta}).slice(0,3);
   var aparitiiBox=$("aparitii-lista");
-  aparitiiBox.innerHTML=ap.length?'<div class="appear-slider" role="region" aria-roledescription="carusel" aria-label="Ultimele apariții"><div class="slider-viewport">'+ap.map(function(m,i){return'<div class="slider-slide'+(i===0?' is-active':'')+'" role="group" aria-roledescription="diapozitiv" aria-label="'+(i+1)+' din '+ap.length+'"'+(i===0?'':' aria-hidden="true"')+'>'+model(m,true)+'</div>'}).join('')+'</div><div class="slider-controls"><button class="slider-arrow" type="button" data-direction="prev" aria-label="Apariția anterioară">‹</button><div class="slider-dots" aria-label="Alege apariția">'+ap.map(function(m,i){return'<button class="slider-dot" type="button" data-slide="'+i+'" aria-label="Apariția '+(i+1)+'" aria-current="'+(i===0?'true':'false')+'"></button>'}).join('')+'</div><button class="slider-arrow" type="button" data-direction="next" aria-label="Apariția următoare">›</button></div></div>':"<p>Nu sunt apariții de afișat.</p>";
+  aparitiiBox.innerHTML=ap.length?'<div class="appear-slider" role="region" aria-roledescription="carusel" aria-label="Ultimele apariții"><div class="slider-viewport"><div class="slider-track">'+ap.map(function(m,i){return'<div class="slider-slide" role="group" aria-roledescription="diapozitiv" aria-label="'+(i+1)+' din '+ap.length+'"'+(i===0?'':' aria-hidden="true"')+(i===0?'':' inert')+'>'+model(m,true)+'</div>'}).join('')+'</div></div><div class="slider-controls"><input class="slider-range" type="range" min="0" max="'+(ap.length-1)+'" step="1" value="0" aria-label="Alege locomotiva" aria-valuetext="Locomotiva 1 din '+ap.length+'"></div></div>':"<p>Nu sunt apariții de afișat.</p>";
   var slider=document.querySelector(".appear-slider");
   if(slider&&ap.length>1){
-    var slides=slider.querySelectorAll(".slider-slide"),dots=slider.querySelectorAll(".slider-dot"),current=0,timer=null;
+    var slides=slider.querySelectorAll(".slider-slide"),track=slider.querySelector(".slider-track"),range=slider.querySelector(".slider-range"),current=0,timer=null;
     var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function showSlide(index){
       current=(index+slides.length)%slides.length;
-      [].forEach.call(slides,function(slide,i){slide.classList.toggle("is-active",i===current);slide.setAttribute("aria-hidden",i===current?"false":"true")});
-      [].forEach.call(dots,function(dot,i){dot.setAttribute("aria-current",i===current?"true":"false")});
+      track.style.transform="translateX(-"+(current*100)+"%)";
+      [].forEach.call(slides,function(slide,i){slide.setAttribute("aria-hidden",i===current?"false":"true");slide.inert=i!==current});
+      range.value=current;
+      range.setAttribute("aria-valuetext","Locomotiva "+(current+1)+" din "+slides.length);
+      range.style.setProperty("--slider-progress",(current/(slides.length-1)*100)+"%");
     }
     function stopSlider(){if(timer){window.clearInterval(timer);timer=null}}
     function startSlider(){if(!timer&&!reducedMotion)timer=window.setInterval(function(){showSlide(current+1)},4500)}
-    function resetSlider(){stopSlider();startSlider()}
-    slider.addEventListener("click",function(e){
-      var control=e.target.closest("button");if(!control)return;
-      if(control.hasAttribute("data-direction")){showSlide(current+(control.getAttribute("data-direction")==="next"?1:-1));resetSlider()}
-      else if(control.hasAttribute("data-slide")){showSlide(Number(control.getAttribute("data-slide")));resetSlider()}
-    });
+    range.addEventListener("input",function(){showSlide(Number(range.value));stopSlider();startSlider()});
+    range.addEventListener("change",function(){stopSlider();startSlider()});
+    showSlide(0);
     startSlider();
   }
   var used={};ap.forEach(function(m){(m.nem||[]).forEach(function(c){var k=String(c).toLowerCase();if(NEM[k])used[k]=1})});
