@@ -6,9 +6,9 @@ window.SITE = {
 
   /* ---------- CONTACT (lasă "" dacă nu vrei să apară) ---------- */
   contact: {
-    email: "",
-    telefon: "",
-    adresa: ""
+    email: "info@amintiriferoviare.com",
+    telefon: "0767613262",
+    adresa: "Str. Erou Slt. Olaru Cristian, Nr.34, Barlad, Romania, 731076"
   },
 
   /* ---------- CATALOGUL ---------- */

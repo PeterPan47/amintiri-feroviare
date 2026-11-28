@@ -2,49 +2,409 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amintiri Feroviare – Modele feroviare în scara H0</title>
-<meta name="description" content="Amintiri Feroviare: modele feroviare românești în scara H0 1:87. Ultimele apariții, anunțuri și catalogul oficial.">
-<link rel="stylesheet" href="assets/css/style.css">
+<meta name="description" content="Amintiri Feroviare: modele feroviare românești în scara H0 1:87. Ultimele apariții, anunțuri, comunicate oficiale și catalogul 2026.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e8e8;--surf:#f5f5f5;--ink:#202124;--mut:#45484d;--line:#c2c2c2;--tint:#e2e2e2;--hero:#44474c;--deep:#34373b;--acc:#c8102e;--accd:#a50d26;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);background:linear-gradient(to bottom,#e8e8e8 0%,#e5e5e5 50%,#e0e0e0 100%)}
+body{margin:0;min-height:100vh;background:transparent;color:var(--ink);font:17px/1.6 "Barlow","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:linear-gradient(to bottom,#f3f3f3,#dddddd)}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{margin:0;font-weight:700}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+
+/* antet: logo stânga · scris dreapta */
+.top{background:linear-gradient(to bottom,#f3f3f3,#dddddd)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
+.brand-l img{height:68px;width:auto}.brand-r img{height:42px;width:auto}
+.menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(to bottom,#fefefe 0%,#f2f2f2 50%,#e2e2e2 100%);border-top:1px solid #c2c2c2;border-bottom:1px solid #c2c2c2;box-shadow:0 3px 6px #c1c3c6}
+.menu .wrap{display:flex;gap:0;flex-wrap:wrap;justify-content:center}
+.menu a{text-decoration:none;color:var(--mut);font-weight:600;padding:13px 14px;background:linear-gradient(to bottom,#fefefe 0%,#f2f2f2 50%,#e2e2e2 100%);border-right:1px solid #c2c2c2;border-bottom:3px solid transparent;margin-bottom:-1px}
+.menu a:last-child{border-right:0}
+.menu a:hover{color:var(--ink);border-bottom-color:var(--acc)}
+
+/* hero gri cu locomotivă în linii fine */
+.hero{background:linear-gradient(to bottom,#4b4e53,#34373b);color:#fff;position:relative;overflow:hidden;min-height:620px}
+.hero .in{max-width:1120px;margin:auto;padding:68px 20px 310px;position:relative;z-index:2;text-align:center}
+.eyebrow{color:#e0e0e0;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(40px,7vw,84px);line-height:1.03;letter-spacing:-.01em;margin:14px 0 20px;max-width:15ch}
+.hero h1{margin-left:auto;margin-right:auto}
+h1 em{font-style:normal;color:#d6d6d6}
+.hero p{max-width:50ch;color:#f0f0f0;font-size:19px;margin:0 auto}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.btn{display:inline-block;padding:13px 26px;background:var(--acc);color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
+.btn:hover{background:var(--accd)}
+.btn.ghost{background:transparent;border:1.5px solid #c2c2c2;color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.loco{position:absolute;left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:min(1180px,100%);height:auto;object-fit:contain;object-position:center bottom;z-index:1}
+.loco .l *,.loco path.l{fill:none;stroke:#fff;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.loco .g *{fill:none;stroke:#c2c2c2;stroke-width:1;stroke-dasharray:3 7;vector-effect:non-scaling-stroke;opacity:.6}
+.wire{position:absolute;left:0;right:0;top:32px;height:1px;background:#c2c2c2;opacity:.5}
+.strip{position:absolute;left:0;right:0;bottom:0;height:12px;display:flex;z-index:3}
+.strip i{flex:1}.strip i:nth-child(1){background:#002b7f}.strip i:nth-child(2){background:#fcd116}.strip i:nth-child(3){background:#ce1126}
+
+main{padding-bottom:20px}
+section{padding-top:64px}
+h2{font-size:36px;line-height:1.1;margin-bottom:24px;display:flex;align-items:baseline;gap:14px}
+h2 small{font-size:15px;font-weight:500;color:var(--mut)}
+
+/* apariții */
+.lista{display:grid;gap:24px}
+.feat{display:grid;grid-template-columns:1.25fr 1fr;background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.feat .pic img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.txt{padding:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,22,26,.16)}
+.card .pic img{width:100%;aspect-ratio:3/2;object-fit:cover}.card .txt{padding:18px}
+.tagnew{display:inline-block;background:var(--deep);color:#fff;font-size:12px;font-weight:600;padding:3px 11px;border-radius:999px;margin-bottom:10px}
+.txt h3{font-size:21px;line-height:1.25}.feat .txt h3{font-size:30px;line-height:1.15}
+.ref{color:var(--mut);font-size:14px;margin-top:2px}.desc{color:var(--mut);margin:12px 0 0;font-size:16px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.meta span{font-size:12px;font-weight:600;background:var(--tint);color:var(--ink);padding:3px 10px;border-radius:999px}
+.nem{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.nem b{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:3px 9px 3px 7px;border-radius:6px}
+.nem svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.txt .btn{margin-top:18px}
+.legend{margin-top:22px;padding:16px 18px;border:1px dashed var(--line);border-radius:12px;color:var(--mut);font-size:14px;display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+
+/* anunțuri și comunicate */
+.anunt{display:grid;grid-template-columns:170px 1fr;gap:20px;background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:14px}
+.anunt time{color:var(--mut);font-weight:600;font-size:15px;display:block}
+.chip{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.chip.of{background:var(--deep);color:#fff}
+.anunt h3{font-size:21px;margin-bottom:4px}.anunt p{margin:0;color:var(--mut)}
+.anunt a.more{display:inline-block;margin-top:8px;font-weight:600;color:var(--acc);text-decoration:none}.anunt a.more:hover{text-decoration:underline}
+
+/* catalog */
+.catalog{margin-top:64px;background:linear-gradient(to bottom,#414449,#2e3135);color:#fff;padding:60px 0}
+.catalog .wrap{display:flex;gap:52px;align-items:center;flex-wrap:wrap}
+.catalog img{width:230px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .2s}.catalog a:hover img{transform:translateY(-4px)}
+.catalog h2{margin-bottom:10px}.catalog p{color:#e0e0e0;max-width:46ch;margin:0}
+.catalog .btn{margin-top:22px}
+
+footer{background:linear-gradient(to bottom,#303337,#202326);color:#e0e0e0;font-size:14px;padding:34px 0;text-align:center}
+.contact{display:flex;gap:10px 40px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;font-size:15px}.contact:empty{display:none}.contact a{color:#fff}
+
+@media(max-width:760px){
+  .feat{grid-template-columns:1fr}.feat .pic img{min-height:0;aspect-ratio:3/2}
+  .anunt{grid-template-columns:1fr;gap:6px}
+  .brand-l img{height:48px}.brand-r img{height:28px}
+  .hero{min-height:580px}.hero .in{padding-bottom:230px}.loco{max-width:none;width:min(1180px,150%);left:50%;right:auto;transform:translateX(-50%)}
+}
+
+[hidden]{display:none!important}
+.menu a.on{color:var(--ink);border-bottom-color:var(--acc)}
+.pagehead{background:linear-gradient(to bottom,#4b4e53,#34373b);color:#fff;position:relative;padding:44px 0 58px}
+.pagehead .crumb{font-size:14px;color:#e0e0e0}.pagehead .crumb a{text-decoration:none}.pagehead .crumb a:hover{text-decoration:underline}
+.pagehead h1{font-size:clamp(36px,6vw,60px);max-width:none;margin:8px 0 10px}
+.pagehead p{margin:0;color:#f0f0f0;max-width:60ch}
+.pagehead .strip{height:10px}
+.band img{width:min(360px,100%);aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:40px 0 26px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:linear-gradient(to bottom,#f8f8f8,#e8e8e8);color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;font:inherit;font-weight:500}
+.filters button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.search{font:inherit;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(to bottom,#f8f8f8,#e8e8e8);color:var(--ink);min-width:240px}
+.count{color:var(--mut);font-size:15px;margin:-10px 0 18px}
+.sil{aspect-ratio:3/2;background:var(--tint);color:var(--mut);display:flex;align-items:center;justify-content:center;padding:26px}
+.sil svg{width:100%;height:auto;max-height:90px}
+.feat .sil{height:100%;min-height:300px;aspect-ratio:auto}
+.endcta{margin:56px 0 20px;padding:30px;background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.endcta h3{font-size:24px}.endcta p{margin:4px 0 0;color:var(--mut)}
+.endcta .btn{background:var(--deep)}.endcta .btn:hover{background:var(--acc)}
+.arh{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:40px}
+.arh .card .pic img{aspect-ratio:3/4}
+.arh .year{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--tint);font-size:54px;font-weight:700;color:var(--mut)}
+.arh .txt{padding:16px 18px 20px}.arh .txt h3{font-size:20px}
+.arh .txt .btn{margin-top:12px;padding:10px 20px}
+.back{display:inline-block;margin-top:34px;font-weight:600;color:var(--mut);text-decoration:none}.back:hover{color:var(--ink)}
+</style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap top-row">
-    <!-- LOGO (stânga) – înlocuiește fișierul assets/img/logo.png -->
-    <a href="index.html" class="brand-l"><img src="assets/img/logo.png" alt="Amintiri Feroviare – logo"></a>
-    <!-- SCRIS (dreapta) – înlocuiește fișierul assets/img/wordmark.png -->
-    <a href="index.html" class="brand-r"><img src="assets/img/wordmark.png" alt="Amintiri Feroviare"></a>
+    <!-- LOGO (stânga): înlocuiește assets/img/logo.png -->
+    <a href="#acasa" class="brand-l"><img src="assets/img/logo.png" alt="Amintiri Feroviare – logo"></a>
+    <!-- SCRIS (dreapta): înlocuiește assets/img/wordmark.png -->
+    <a href="#acasa" class="brand-r"><img src="assets/img/wordmark.png" alt="Amintiri Feroviare"></a>
   </div>
-  <div class="flag"><i></i><i></i><i></i></div>
-  <nav class="menu"><div class="wrap">
-    <a href="#aparitii">Ultimele apariții</a>
-    <a href="#anunturi">Anunțuri</a>
-    <a href="#catalog">Catalog</a>
-    <a href="#contact">Contact</a>
-  </div></nav>
 </header>
+<nav class="menu"><div class="wrap">
+  <a href="#acasa" data-v="acasa">Acasă</a><a href="#aparitii">Ultimele apariții</a><a href="#anunturi">Anunțuri și comunicate</a><a href="#modele" data-v="modele">Modele</a><a href="#contact">Contact</a>
+</div></nav>
 
-<main class="wrap">
-  <section id="aparitii">
-    <h2>Ultimele apariții</h2>
-    <div id="aparitii-lista" class="lista"></div>
+<!-- ============ PAGINA: ACASĂ ============ -->
+<div id="v-acasa">
+  <section class="hero" style="padding:0">
+    <div class="wire"></div>
+    <img class="loco" src="assets/img/locoholder.png" alt="" aria-hidden="true">
+    <div class="in">
+      <div class="eyebrow">Modelism feroviar · Scara H0 1:87</div>
+      <h1>Istoria căilor ferate, <em>la scară mică.</em></h1>
+      <p>Locomotive și vagoane românești realizate cu grijă pentru detaliu, de la clasicele electrice și diesel CFR la noutățile anului.</p>
+      <div class="btns"><a class="btn" href="#aparitii">Ultimele apariții</a><a class="btn ghost" href="#modele">Modelele AF</a></div>
+    </div>
+    <div class="strip"><i></i><i></i><i></i></div>
   </section>
 
-  <section id="anunturi">
-    <h2>Anunțuri și comunicate</h2>
-    <div id="anunturi-lista"></div>
+  <main class="wrap">
+    <section id="aparitii">
+      <h2>Ultimele apariții</h2>
+      <div id="aparitii-lista" class="lista"></div>
+      <div id="legenda"></div>
+    </section>
+    <section id="anunturi">
+      <h2>Anunțuri și comunicate</h2>
+      <div id="anunturi-lista"></div>
+    </section>
+  </main>
+
+  <section class="catalog band"><div class="wrap">
+    <a href="#modele" id="band-img"></a>
+    <div><h2>Modelele AF</h2>
+      <p>Toate locomotivele și vagoanele Amintiri Feroviare în scara H0, cu fotografii, referințe și simboluri NEM.</p>
+      <a class="btn" href="#modele">Vezi toate modelele</a></div>
+  </div></section>
+</div>
+
+<!-- ============ PAGINA: MODELE ============ -->
+<div id="v-modele" hidden>
+  <section class="pagehead" style="padding-top:44px">
+    <div class="wrap">
+      <div class="crumb"><a href="#acasa">Acasă</a> / Modele</div>
+      <h1>Modelele AF</h1>
+      <p>Locomotive și vagoane românești în scara H0 1:87. Filtrează după categorie sau caută după nume ori referință.</p>
+    </div>
+    <div class="strip"><i></i><i></i><i></i></div>
   </section>
-</main>
+  <div class="wrap">
+    <div class="toolbar"><div class="filters" id="filtre"></div><input class="search" id="cauta" type="search" placeholder="Caută: nume sau referință" aria-label="Caută modele"></div>
+    <div class="count" id="numar"></div>
+    <div class="grid" id="modele-grid"></div>
+    <div class="endcta">
+      <div><h3>Cauți modele mai vechi?</h3><p>Cataloagele anterioare, pe ani, în format PDF.</p></div>
+      <a class="btn" href="#arhiva">Arhivă</a>
+    </div>
+  </div>
+</div>
 
-<section id="catalog" class="catalog"><div class="wrap" id="catalog-box"></div></section>
+<!-- ============ PAGINA: ARHIVĂ ============ -->
+<div id="v-arhiva" hidden>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#acasa">Acasă</a> / <a href="#modele">Modele</a> / Arhivă</div>
+      <h1>Arhivă</h1>
+      <p>Cataloagele anuale Amintiri Feroviare, în format PDF.</p>
+    </div>
+    <div class="strip"><i></i><i></i><i></i></div>
+  </section>
+  <div class="wrap">
+    <div class="arh" id="arhiva-grid"></div>
+    <a class="back" href="#modele">← Înapoi la Modele</a>
+  </div>
+</div>
 
-<section id="contact" class="contact"><div class="wrap" id="contact-box"></div></section>
-
-<footer><div class="wrap">© Amintiri Feroviare · Modele feroviare în scara H0 1:87</div></footer>
+<footer id="contact" style="margin-top:64px"><div class="wrap">
+  <div class="contact" id="contact-box"></div>
+  © Amintiri Feroviare · Modele feroviare în scara H0 1:87
+</div></footer>
 
 <noscript><p style="padding:20px;text-align:center">Activează JavaScript pentru a vedea conținutul paginii.</p></noscript>
-<script src="data/continut.js" charset="utf-8"></script>
-<script src="assets/js/main.js" charset="utf-8"></script>
+
+<!-- =====================================================================
+     CONȚINUT – AICI MODIFICI PAGINA (restul fișierului nu trebuie atins).
+     Respectă ghilimelele "..." și virgulele dintre elemente.
+     ===================================================================== -->
+<script>
+window.SITE = {
+
+  /* Contact – lasă "" dacă nu vrei să apară */
+  contact: { email: "", telefon: "", adresa: "" },
+
+  /* Poza din banda „Modelele AF” de pe prima pagină */
+  banda: { poza: "assets/img/10208.jpg" },
+
+  /* MODELE – toate modelele, cele mai noi PRIMELE.
+     - Pagina „Modele” le arată pe toate, cu filtre pe categorie (tip).
+     - Pe prima pagină, la „Ultimele apariții”, apar (maxim 3) modelele care au "eticheta" completată
+       (ex. "Noutate 2026"). Fără etichetă, apare doar în pagina Modele.
+     - tip: "Locomotive", "Vagoane" sau "Seturi" (poți folosi și alte categorii noi).
+     - Fără "poza" apare o siluetă. Câmpurile necompletate nu se afișează.
+     - nem (simboluri): "651" "652" "658" "dcc" "dc" "lumini" "sunet" – orice alt text apare ca etichetă.
+     Șablon de copiat:
+       {
+         tip: "Locomotive", eticheta: "Noutate 2026", titlu: "Titlul modelului", ref: "00000",
+         epoca: "Epoca VI", scara: "H0 1:87", descriere: "Descriere scurtă.",
+         poza: "assets/img/numele-pozei.jpg", nem: ["652", "lumini"],
+         link: "https://...", buton: "Cumpără la Craftandhobby"
+       },
+  */
+  modele: [
+    {
+      tip: "Locomotive",
+      eticheta: "Noutate 2026",
+      titlu: "CFR Călători – Locomotivă electrică TransMontana „Regele Carol”",
+      ref: "10208 / 19208",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Locomotivă electrică TransMontana în noua identitate vizuală CFR Călători, cu portretul regelui Carol pe flancuri și sigla PNRR. Detalii fine, pantograf și decoruri imprimate.",
+      poza: "assets/img/10208.jpg",
+      /* ATENȚIE: simbolurile NEM de mai jos sunt un EXEMPLU – verifică-le în catalog */
+      nem: ["652", "lumini"],
+      /* ATENȚIE: linkul se termină în ...10202, modelul este 10208 / 19208 – verifică-l */
+      link: "https://www.craftandhobby.ro/en/shop/pc/514/514/amintiri-feroviare-10202/",
+      buton: "Cumpără la Craftandhobby"
+    },
+
+    /* ----- Modelele de mai jos sunt EXEMPLE din surse publice – verifică-le sau înlocuiește-le ----- */
+    { tip: "Locomotive", titlu: "CFR Infrastructura – Locomotivă electrică 060-EA", ref: "10032 / 19032", epoca: "Epoca VI", scara: "H0 1:87" },
+    { tip: "Locomotive", titlu: "CFR Infrastructura – Locomotivă electrică 060-EA (varianta 2)", ref: "10033 / 19033", epoca: "Epoca VI", scara: "H0 1:87" },
+    { tip: "Locomotive", titlu: "CFR Călători – Locomotivă electrică Clasa 45", scara: "H0 1:87" },
+    { tip: "Locomotive", titlu: "Vest Trans Rail – Locomotivă electrică LEMA TransMontana", ref: "10201", epoca: "Epoca VI", scara: "H0 1:87" },
+    { tip: "Vagoane", titlu: "CFR – Vagon de călători AVA 200", ref: "20008", scara: "H0 1:87" },
+    { tip: "Vagoane", titlu: "CFR Călători – Vagon B11 (AVA 200)", scara: "H0 1:87" },
+    { tip: "Vagoane", titlu: "CFR – Vagon restaurant Wrmz 88-96", scara: "H0 1:87" },
+    { tip: "Vagoane", titlu: "Vagon de dormit tip T2s", ref: "20053", scara: "H0 1:87" },
+    { tip: "Seturi", titlu: "Astra Trans Carpatic – Set vagoane AVA 200", ref: "25007", scara: "H0 1:87" }
+  ],
+
+  /* ANUNȚURI ȘI COMUNICATE – cele mai noi primele.
+     tip: "Anunț" sau "Comunicat oficial". link și buton sunt opționale.
+       { tip: "Comunicat oficial", data: "12 martie 2026", titlu: "Titlul", text: "Textul.",
+         link: "https://...", buton: "Citește mai mult" },
+  */
+  anunturi: [
+    {
+      tip: "Anunț",
+      data: "2026",
+      titlu: "Catalogul Amintiri Feroviare 2026",
+      text: "Noul catalog H0 este disponibil în format PDF.",
+      link: "https://www.amintiriferoviare.com/media/catalog.pdf",
+      buton: "Deschide catalogul"
+    }
+  ],
+
+  /* ARHIVĂ – cataloagele pe ani, cele mai noi primele.
+     Dacă pui PDF-ul în folderul catalog/, scrie pdf: "catalog/catalog-2025.pdf"
+       { an: "2025", titlu: "Catalogul 2025", coperta: "assets/img/catalog-2025.jpg", pdf: "catalog/catalog-2025.pdf" },
+  */
+  arhiva: [
+    { an: "2026", titlu: "Catalogul 2026", coperta: "assets/img/catalog-2026.jpg", pdf: "https://www.amintiriferoviare.com/media/catalog.pdf" }
+  ]
+};
+</script>
+
+<script>
+(function () {
+  var S = window.SITE || {};
+  var PH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#dcdfe3"/><g fill="none" stroke="#80858e" stroke-width="3" stroke-linejoin="round"><path d="M60 150V118Q60 110 68 110H110V92H170V110H332Q340 110 340 118V150Z"/><circle cx="110" cy="160" r="12"/><circle cx="160" cy="160" r="12"/><circle cx="240" cy="160" r="12"/><circle cx="290" cy="160" r="12"/><path d="M40 174H360"/></g></svg>');
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function $(id){return document.getElementById(id)}
+
+  /* ---- biblioteca de simboluri NEM ---- */
+  var ICON={
+    chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    speaker:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+    plug:'<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v3"/>'};
+  var NEM={
+    "651":{t:"NEM 651",d:"Interfață digitală cu 6 poli",i:"chip"},
+    "652":{t:"NEM 652",d:"Interfață digitală cu 8 poli",i:"chip"},
+    "658":{t:"PluX22",d:"Interfață PluX (NEM 658)",i:"chip"},
+    "dcc":{t:"DCC",d:"Pregătit pentru digital DCC",i:"chip"},
+    "dc":{t:"DC",d:"Curent continuu, 2 șine",i:"plug"},
+    "lumini":{t:"Lumini",d:"Iluminat în funcție de sensul de mers",i:"bulb"},
+    "sunet":{t:"Sunet",d:"Cu decoder de sunet",i:"speaker"}};
+  function svg(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n.i]+'</svg>'}
+  function badge(c){var n=NEM[String(c).toLowerCase()];return n?'<b title="'+esc(n.d)+'">'+svg(n)+esc(n.t)+'</b>':'<b>'+esc(c)+'</b>'}
+
+  /* ---- siluete pentru modelele fără poză ---- */
+  var SIL={
+    loc:'<svg viewBox="0 0 220 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 42V24Q8 20 12 20H48V10H92V20H208Q212 20 212 24V42Z"/><circle cx="44" cy="48" r="7"/><circle cx="72" cy="48" r="7"/><circle cx="148" cy="48" r="7"/><circle cx="176" cy="48" r="7"/></svg>',
+    vag:'<svg viewBox="0 0 220 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="10" width="204" height="32" rx="6"/><path d="M24 20h22v12H24zM58 20h22v12H58zM92 20h22v12H92zM126 20h22v12h-22zM160 20h22v12h-22z"/><circle cx="38" cy="48" r="7"/><circle cx="182" cy="48" r="7"/></svg>'};
+  function pic(m){
+    if(m.poza)return '<div class="pic"><img data-ph src="'+esc(m.poza)+'" alt="'+esc(m.titlu)+'" loading="lazy"></div>';
+    return '<div class="pic"><div class="sil">'+(/locomotiv/i.test(m.tip||"")?SIL.loc:SIL.vag)+'</div></div>';
+  }
+  function model(m,big){
+    var meta=[m.epoca,m.scara].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
+    var nem=(m.nem||[]).map(badge).join("");
+    return '<article class="'+(big?"feat":"card")+'">'+pic(m)+'<div class="txt">'+
+      (m.eticheta?'<span class="tagnew">'+esc(m.eticheta)+'</span>':"")+'<h3>'+esc(m.titlu)+'</h3>'+
+      (m.ref?'<div class="ref">Ref. '+esc(m.ref)+'</div>':"")+(m.descriere?'<p class="desc">'+esc(m.descriere)+'</p>':"")+
+      (meta?'<div class="meta">'+meta+'</div>':"")+(nem?'<div class="nem">'+nem+'</div>':"")+
+      (m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Vezi modelul")+'</a>':"")+'</div></article>'}
+
+  var all=S.modele||[];
+
+  /* ---- ACASĂ: ultimele apariții (modelele cu etichetă, max 3) ---- */
+  var ap=all.filter(function(m){return m.eticheta}).slice(0,3);if(!ap.length)ap=all.slice(0,3);
+  $("aparitii-lista").innerHTML=ap.length?model(ap[0],true)+(ap.length>1?'<div class="grid">'+ap.slice(1).map(function(m){return model(m,false)}).join("")+'</div>':""):"<p>Nu sunt apariții de afișat.</p>";
+  var used={};ap.forEach(function(m){(m.nem||[]).forEach(function(c){var k=String(c).toLowerCase();if(NEM[k])used[k]=1})});
+  var uk=Object.keys(used);
+  if(uk.length)$("legenda").innerHTML='<div class="legend"><strong>Simboluri:</strong>'+uk.map(function(k){return'<span><span class="nem" style="margin:0"><b>'+svg(NEM[k])+esc(NEM[k].t)+'</b></span>'+esc(NEM[k].d)+'</span>'}).join("")+'</div>';
+
+  /* ---- ACASĂ: anunțuri ---- */
+  var an=S.anunturi||[];
+  $("anunturi-lista").innerHTML=an.length?an.map(function(a){
+    var of=/oficial/i.test(a.tip||"");
+    return '<article class="anunt"><div><time>'+esc(a.data)+'</time>'+(a.tip?'<span class="chip'+(of?" of":"")+'">'+esc(a.tip)+'</span>':"")+'</div><div><h3>'+esc(a.titlu)+'</h3>'+
+      (a.text?'<p>'+esc(a.text)+'</p>':"")+(a.link?'<a class="more" href="'+esc(a.link)+'"'+(/^https?:/.test(a.link)?' target="_blank" rel="noopener"':"")+'>'+esc(a.buton||"Citește mai mult")+' →</a>':"")+'</div></article>'}).join(""):"<p>Nu sunt anunțuri.</p>";
+
+  /* ---- ACASĂ: banda „Modelele AF” ---- */
+  if(S.banda&&S.banda.poza)$("band-img").innerHTML='<img data-ph src="'+esc(S.banda.poza)+'" alt="Modelele AF" loading="lazy">';
+
+  /* ---- MODELE: filtre + căutare ---- */
+  var tip="Toate",q="";
+  function tipuri(){var t=["Toate"];all.forEach(function(m){if(m.tip&&t.indexOf(m.tip)<0)t.push(m.tip)});return t}
+  function drawModele(){
+    $("filtre").innerHTML=tipuri().map(function(t){return'<button type="button" class="'+(t===tip?"on":"")+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
+    var list=all.filter(function(m){
+      if(tip!=="Toate"&&m.tip!==tip)return false;
+      if(!q)return true;
+      return[m.titlu,m.ref,m.epoca,m.tip].join(" ").toLowerCase().indexOf(q)>-1});
+    $("numar").textContent=list.length+(list.length===1?" model":" modele");
+    $("modele-grid").innerHTML=list.length?list.map(function(m){return model(m,false)}).join(""):"<p>Nu s-au găsit modele.</p>";
+    bindImgs();
+  }
+  $("filtre").addEventListener("click",function(e){var t=e.target.getAttribute&&e.target.getAttribute("data-t");if(t){tip=t;drawModele()}});
+  $("cauta").addEventListener("input",function(){q=this.value.trim().toLowerCase();drawModele()});
+
+  /* ---- ARHIVĂ ---- */
+  var ar=S.arhiva||[];
+  $("arhiva-grid").innerHTML=ar.length?ar.map(function(a){
+    return '<article class="card"><a href="'+esc(a.pdf)+'" target="_blank" rel="noopener"><div class="pic">'+(a.coperta?'<img data-ph src="'+esc(a.coperta)+'" alt="'+esc(a.titlu)+'" loading="lazy">':'<div class="year">'+esc(a.an)+'</div>')+'</div></a><div class="txt"><h3>'+esc(a.titlu||a.an)+'</h3><a class="btn" href="'+esc(a.pdf)+'" target="_blank" rel="noopener">Deschide PDF</a></div></article>'}).join(""):"<p>Arhiva este goală.</p>";
+
+  /* ---- contact ---- */
+  var k=S.contact||{},p=[];
+  if(k.email)p.push('<span><a href="mailto:'+esc(k.email)+'">'+esc(k.email)+'</a></span>');
+  if(k.telefon)p.push('<span>'+esc(k.telefon)+'</span>');
+  if(k.adresa)p.push('<span>'+esc(k.adresa)+'</span>');
+  $("contact-box").innerHTML=p.join("");
+
+  function bindImgs(){[].forEach.call(document.querySelectorAll("img[data-ph]"),function(i){i.addEventListener("error",function(){this.src=PH},{once:true})})}
+  bindImgs();drawModele();
+
+  /* ---- pagini (după #) ---- */
+  var TITLES={acasa:"Amintiri Feroviare – Modele feroviare în scara H0",modele:"Modelele AF – Amintiri Feroviare",arhiva:"Arhivă – Amintiri Feroviare"};
+  var cur="acasa";
+  function route(){
+    var h=(location.hash||"").replace(/^#/,"");
+    var v=(h==="modele"||h==="arhiva")?h:(h==="contact"?cur:"acasa");
+    cur=v;
+    ["acasa","modele","arhiva"].forEach(function(n){$("v-"+n).hidden=(n!==v)});
+    [].forEach.call(document.querySelectorAll("[data-v]"),function(a){a.classList.toggle("on",a.getAttribute("data-v")===v)});
+    document.title=TITLES[v];
+    var t=(h&&h!==v)?document.getElementById(h):null;
+    if(t)t.scrollIntoView();else window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);route();
+})();
+</script>
 </body>
 </html>

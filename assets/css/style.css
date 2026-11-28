@@ -13,7 +13,7 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:auto;padding:0 20px}
 
 /* antet: logo stânga, scris dreapta */
-.top{background:#fff}
+.top{background:linear-gradient(to bottom,#f3f3f3,#dddddd)}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
 .brand-l img{height:72px;width:auto}
 .brand-r img{height:44px;width:auto}
