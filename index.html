@@ -55,6 +55,20 @@ h2 small{font-size:15px;font-weight:500;color:var(--mut)}
 .lista{display:grid;gap:24px}
 .feat{display:grid;grid-template-columns:1.25fr 1fr;background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .feat .pic img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.appear-slider{position:relative}
+.slider-viewport{overflow:hidden;border-radius:14px}
+.slider-slide{display:none}
+.slider-slide.is-active{display:block}
+.appear-slider .feat .pic{background:#e2e2e2;display:flex;align-items:center}
+.appear-slider .feat .pic img{height:auto;min-height:0;aspect-ratio:2/1;object-fit:contain}
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.slider-arrow,.slider-dot{border:1px solid var(--line);background:linear-gradient(to bottom,#f8f8f8,#e2e2e2);color:var(--ink);font:inherit;cursor:pointer}
+.slider-arrow{padding:7px 14px;border-radius:999px;font-weight:600}
+.slider-dots{display:flex;align-items:center;gap:8px}
+.slider-dot{width:12px;height:12px;padding:0;border-radius:50%}
+.slider-dot[aria-current="true"]{background:var(--acc);border-color:var(--acc)}
+.slider-arrow:hover{background:#d6d6d6}
+.slider-arrow:focus-visible,.slider-dot:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .txt{padding:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
 .card{background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -83,13 +97,21 @@ h2 small{font-size:15px;font-weight:500;color:var(--mut)}
 .catalog{margin-top:64px;background:linear-gradient(to bottom,#414449,#2e3135);color:#fff;padding:60px 0}
 .catalog .wrap{display:flex;gap:52px;align-items:center;flex-wrap:wrap}
 .catalog img{width:230px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .2s}.catalog a:hover img{transform:translateY(-4px)}
+.catalog.band img{width:min(230px,100%);aspect-ratio:auto;object-fit:contain}
 .catalog h2{margin-bottom:10px}.catalog p{color:#e0e0e0;max-width:46ch;margin:0}
 .catalog .btn{margin-top:22px}
 
-footer{background:linear-gradient(to bottom,#303337,#202326);color:#e0e0e0;font-size:14px;padding:34px 0;text-align:center}
-.contact{display:flex;gap:10px 40px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;font-size:15px}.contact:empty{display:none}.contact a{color:#fff}
+footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-align:center}
+.contact-heading{justify-content:center;margin:0 0 20px;font-size:30px;color:#303337}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;max-width:860px;margin:0 auto 22px;font-size:15px}.contact:empty{display:none}.contact a{color:#303337}
+.contact-item{display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:82px;padding:14px 18px;border:1px solid #c2c2c2;border-radius:12px;background:linear-gradient(to bottom,#f8f8f8,#e6e6e6);color:#303337;text-align:left;text-decoration:none}
+.contact-item>span{display:block;min-width:0}.contact-label{display:block;margin-bottom:4px;color:#575b60;font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1.2;text-transform:uppercase}
+.contact-address{max-width:none}.contact-whatsapp:hover{border-color:#25D366;background:linear-gradient(to bottom,#f8fff9,#e6f4e9)}
+.whatsapp-icon{width:38px;height:38px;flex:0 0 38px}
+.copyright{margin:0;color:#45484d}
 
 @media(max-width:760px){
+  .contact{grid-template-columns:minmax(0,1fr);max-width:520px}
   .feat{grid-template-columns:1fr}.feat .pic img{min-height:0;aspect-ratio:3/2}
   .anunt{grid-template-columns:1fr;gap:6px}
   .brand-l img{height:48px}.brand-r img{height:28px}
@@ -165,10 +187,10 @@ footer{background:linear-gradient(to bottom,#303337,#202326);color:#e0e0e0;font-
   </main>
 
   <section class="catalog band"><div class="wrap">
-    <a href="#modele" id="band-img"></a>
-    <div><h2>Modelele AF</h2>
-      <p>Toate locomotivele și vagoanele Amintiri Feroviare în scara H0, cu fotografii, referințe și simboluri NEM.</p>
-      <a class="btn" href="#modele">Vezi toate modelele</a></div>
+    <a href="catalog/catalog.pdf" id="band-img" target="_blank" rel="noopener"></a>
+    <div><h2>Catalogul Amintiri Feroviare 2026</h2>
+      <p>Răsfoiește catalogul cu modelele feroviare din 2026.</p>
+      <a class="btn" href="catalog/catalog.pdf" target="_blank" rel="noopener">Vezi Catalogul 2026</a></div>
   </div></section>
 </div>
 
@@ -210,8 +232,9 @@ footer{background:linear-gradient(to bottom,#303337,#202326);color:#e0e0e0;font-
 </div>
 
 <footer id="contact" style="margin-top:64px"><div class="wrap">
+  <h2 class="contact-heading">Contact</h2>
   <div class="contact" id="contact-box"></div>
-  © Amintiri Feroviare · Modele feroviare în scara H0 1:87
+  <p class="copyright">© Amintiri Feroviare · Modele feroviare în scara H0 1:87 · Toate drepturile rezervate 2026</p>
 </div></footer>
 
 <noscript><p style="padding:20px;text-align:center">Activează JavaScript pentru a vedea conținutul paginii.</p></noscript>
@@ -224,10 +247,15 @@ footer{background:linear-gradient(to bottom,#303337,#202326);color:#e0e0e0;font-
 window.SITE = {
 
   /* Contact – lasă "" dacă nu vrei să apară */
-  contact: { email: "", telefon: "", adresa: "" },
+  contact: {
+    email: "info@amintiriferoviare.com",
+    telefon: "0767613262",
+    adresa: "Str. Erou Slt. Olaru Cristian, Nr.34, Barlad, Romania, 731076",
+    whatsapp: "https://whatsapp.com/channel/0029Vb7iYI0LNSa2MGCrxr3E"
+  },
 
-  /* Poza din banda „Modelele AF” de pe prima pagină */
-  banda: { poza: "assets/img/10208.jpg" },
+  /* Coperta catalogului din banda de pe prima pagină */
+  banda: { poza: "assets/img/catalog-2026.jpg" },
 
   /* MODELE – toate modelele, cele mai noi PRIMELE.
      - Pagina „Modele” le arată pe toate, cu filtre pe categorie (tip).
@@ -248,6 +276,41 @@ window.SITE = {
     {
       tip: "Locomotive",
       eticheta: "Noutate 2026",
+      titlu: "Locomotivă electrică HO HGD11006",
+      ref: "HGD11006",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Locomotivă electrică de tipul 060-EA, seria 91 53 0 477 888-8, CFR Călători, în schema de vopsire „DELFIN”.",
+      poza: "assets/img/locos/large_625_amintiri_feroviare_hgd11006_20260928_10859.jpg",
+      link: "https://www.craftandhobby.ro/en/shop/browse/?term=11006",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Locomotive",
+      eticheta: "Noutate 2026",
+      titlu: "Locomotivă electrică HO AF10014",
+      ref: "10014",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Locomotivă electrică 060-EA-008, CFR, în schema de vopsire albă cu cabine roșii.",
+      poza: "assets/img/locos/large_640_amintiri_feroviare_10014_20261026_48121.jpg",
+      link: "https://www.craftandhobby.ro/en/shop/browse/?term=10014",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Locomotive",
+      eticheta: "Noutate 2026",
+      titlu: "Locomotivă electrică HO AF10300",
+      ref: "10300",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Locomotivă electrică TRAXX3 MS3 cu înmatriculare ARF România, așa cum a circulat în teste și probe atât în România, cât și în Germania.",
+      poza: "assets/img/locos/large_573_amintiri_feroviare_10300_20260527_77062.jpg",
+      link: "https://www.craftandhobby.ro/en/shop/browse/?term=10300",
+      buton: "Cumpără"
+    },
+    {
+      tip: "Locomotive",
       titlu: "CFR Călători – Locomotivă electrică TransMontana „Regele Carol”",
       ref: "10208 / 19208",
       epoca: "Epoca VI",
@@ -327,14 +390,14 @@ window.SITE = {
   var SIL={
     loc:'<svg viewBox="0 0 220 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 42V24Q8 20 12 20H48V10H92V20H208Q212 20 212 24V42Z"/><circle cx="44" cy="48" r="7"/><circle cx="72" cy="48" r="7"/><circle cx="148" cy="48" r="7"/><circle cx="176" cy="48" r="7"/></svg>',
     vag:'<svg viewBox="0 0 220 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="10" width="204" height="32" rx="6"/><path d="M24 20h22v12H24zM58 20h22v12H58zM92 20h22v12H92zM126 20h22v12h-22zM160 20h22v12h-22z"/><circle cx="38" cy="48" r="7"/><circle cx="182" cy="48" r="7"/></svg>'};
-  function pic(m){
-    if(m.poza)return '<div class="pic"><img data-ph src="'+esc(m.poza)+'" alt="'+esc(m.titlu)+'" loading="lazy"></div>';
+  function pic(m,big){
+    if(m.poza)return '<div class="pic"><img data-ph src="'+esc(m.poza)+'" alt="'+esc(m.titlu)+'" loading="'+(big?"eager":"lazy")+'"></div>';
     return '<div class="pic"><div class="sil">'+(/locomotiv/i.test(m.tip||"")?SIL.loc:SIL.vag)+'</div></div>';
   }
   function model(m,big){
     var meta=[m.epoca,m.scara].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
     var nem=(m.nem||[]).map(badge).join("");
-    return '<article class="'+(big?"feat":"card")+'">'+pic(m)+'<div class="txt">'+
+    return '<article class="'+(big?"feat":"card")+'">'+pic(m,big)+'<div class="txt">'+
       (m.eticheta?'<span class="tagnew">'+esc(m.eticheta)+'</span>':"")+'<h3>'+esc(m.titlu)+'</h3>'+
       (m.ref?'<div class="ref">Ref. '+esc(m.ref)+'</div>':"")+(m.descriere?'<p class="desc">'+esc(m.descriere)+'</p>':"")+
       (meta?'<div class="meta">'+meta+'</div>':"")+(nem?'<div class="nem">'+nem+'</div>':"")+
@@ -342,9 +405,29 @@ window.SITE = {
 
   var all=S.modele||[];
 
-  /* ---- ACASĂ: ultimele apariții (modelele cu etichetă, max 3) ---- */
-  var ap=all.filter(function(m){return m.eticheta}).slice(0,3);if(!ap.length)ap=all.slice(0,3);
-  $("aparitii-lista").innerHTML=ap.length?model(ap[0],true)+(ap.length>1?'<div class="grid">'+ap.slice(1).map(function(m){return model(m,false)}).join("")+'</div>':""):"<p>Nu sunt apariții de afișat.</p>";
+  /* ---- ACASĂ: slider automat cu ultimele apariții ---- */
+  var ap=all.filter(function(m){return m.eticheta}).slice(0,3);
+  var aparitiiBox=$("aparitii-lista");
+  aparitiiBox.innerHTML=ap.length?'<div class="appear-slider" role="region" aria-roledescription="carusel" aria-label="Ultimele apariții"><div class="slider-viewport">'+ap.map(function(m,i){return'<div class="slider-slide'+(i===0?' is-active':'')+'" role="group" aria-roledescription="diapozitiv" aria-label="'+(i+1)+' din '+ap.length+'"'+(i===0?'':' aria-hidden="true"')+'>'+model(m,true)+'</div>'}).join('')+'</div><div class="slider-controls"><button class="slider-arrow" type="button" data-direction="prev" aria-label="Apariția anterioară">‹</button><div class="slider-dots" aria-label="Alege apariția">'+ap.map(function(m,i){return'<button class="slider-dot" type="button" data-slide="'+i+'" aria-label="Apariția '+(i+1)+'" aria-current="'+(i===0?'true':'false')+'"></button>'}).join('')+'</div><button class="slider-arrow" type="button" data-direction="next" aria-label="Apariția următoare">›</button></div></div>':"<p>Nu sunt apariții de afișat.</p>";
+  var slider=document.querySelector(".appear-slider");
+  if(slider&&ap.length>1){
+    var slides=slider.querySelectorAll(".slider-slide"),dots=slider.querySelectorAll(".slider-dot"),current=0,timer=null;
+    var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function showSlide(index){
+      current=(index+slides.length)%slides.length;
+      [].forEach.call(slides,function(slide,i){slide.classList.toggle("is-active",i===current);slide.setAttribute("aria-hidden",i===current?"false":"true")});
+      [].forEach.call(dots,function(dot,i){dot.setAttribute("aria-current",i===current?"true":"false")});
+    }
+    function stopSlider(){if(timer){window.clearInterval(timer);timer=null}}
+    function startSlider(){if(!timer&&!reducedMotion)timer=window.setInterval(function(){showSlide(current+1)},4500)}
+    function resetSlider(){stopSlider();startSlider()}
+    slider.addEventListener("click",function(e){
+      var control=e.target.closest("button");if(!control)return;
+      if(control.hasAttribute("data-direction")){showSlide(current+(control.getAttribute("data-direction")==="next"?1:-1));resetSlider()}
+      else if(control.hasAttribute("data-slide")){showSlide(Number(control.getAttribute("data-slide")));resetSlider()}
+    });
+    startSlider();
+  }
   var used={};ap.forEach(function(m){(m.nem||[]).forEach(function(c){var k=String(c).toLowerCase();if(NEM[k])used[k]=1})});
   var uk=Object.keys(used);
   if(uk.length)$("legenda").innerHTML='<div class="legend"><strong>Simboluri:</strong>'+uk.map(function(k){return'<span><span class="nem" style="margin:0"><b>'+svg(NEM[k])+esc(NEM[k].t)+'</b></span>'+esc(NEM[k].d)+'</span>'}).join("")+'</div>';
@@ -357,7 +440,7 @@ window.SITE = {
       (a.text?'<p>'+esc(a.text)+'</p>':"")+(a.link?'<a class="more" href="'+esc(a.link)+'"'+(/^https?:/.test(a.link)?' target="_blank" rel="noopener"':"")+'>'+esc(a.buton||"Citește mai mult")+' →</a>':"")+'</div></article>'}).join(""):"<p>Nu sunt anunțuri.</p>";
 
   /* ---- ACASĂ: banda „Modelele AF” ---- */
-  if(S.banda&&S.banda.poza)$("band-img").innerHTML='<img data-ph src="'+esc(S.banda.poza)+'" alt="Modelele AF" loading="lazy">';
+  if(S.banda&&S.banda.poza)$("band-img").innerHTML='<img data-ph src="'+esc(S.banda.poza)+'" alt="Coperta Catalogului Amintiri Feroviare 2026" loading="lazy">';
 
   /* ---- MODELE: filtre + căutare ---- */
   var tip="Toate",q="";
@@ -382,9 +465,10 @@ window.SITE = {
 
   /* ---- contact ---- */
   var k=S.contact||{},p=[];
-  if(k.email)p.push('<span><a href="mailto:'+esc(k.email)+'">'+esc(k.email)+'</a></span>');
-  if(k.telefon)p.push('<span>'+esc(k.telefon)+'</span>');
-  if(k.adresa)p.push('<span>'+esc(k.adresa)+'</span>');
+  if(k.email)p.push('<div class="contact-item"><span><strong class="contact-label">Email</strong><a href="mailto:'+esc(k.email)+'">'+esc(k.email)+'</a></span></div>');
+  if(k.telefon)p.push('<div class="contact-item"><span><strong class="contact-label">Telefon</strong><a href="tel:'+esc(k.telefon)+'">'+esc(k.telefon)+'</a></span></div>');
+  if(k.adresa)p.push('<div class="contact-item contact-address"><span><strong class="contact-label">Adresă</strong>'+esc(k.adresa)+'</span></div>');
+  if(k.whatsapp)p.push('<a class="contact-item contact-whatsapp" href="'+esc(k.whatsapp)+'" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#25D366"/><path d="M13.5 10.8c-.6-1.1-1.3-1.2-1.9-1.2h-1c-.4 0-.9.2-1.3.6-1.2 1.2-1.6 2.8-1.6 4.2s1.2 4.6 4.2 7.6 7.6 4.2 7.6 4.2c1.4 0 3-.4 4.2-1.6.4-.4.6-.9.6-1.3v-1c0-.6-.1-1.3-1.2-1.9l-2.8-1.4c-.5-.3-1.1-.2-1.5.2l-1.2 1.2c-2.1-.9-3.4-2.2-4.3-4.3l1.2-1.2c.4-.4.5-1 .2-1.5z" fill="#fff"/></svg><span><strong class="contact-label">WhatsApp</strong>Follow the Craft&amp;Hobby channel on WhatsApp</span></a>');
   $("contact-box").innerHTML=p.join("");
 
   function bindImgs(){[].forEach.call(document.querySelectorAll("img[data-ph]"),function(i){i.addEventListener("error",function(){this.src=PH},{once:true})})}
