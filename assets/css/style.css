@@ -1,0 +1,84 @@
+/* Amintiri Feroviare – prima pagină. Culori: tonuri de gri + roșu doar la butoane. */
+:root{
+  --g950:#1c1e22;--g900:#25282d;--g800:#33363c;--g700:#4a4e56;--g600:#656a73;
+  --g500:#80858e;--g300:#c3c7cd;--g200:#dcdfe3;--g100:#eceef1;--g50:#f6f7f8;
+  --red:#c8102e;--ink:#1f2227;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--g100);color:var(--ink);
+  font:17px/1.6 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+
+/* antet: logo stânga, scris dreapta */
+.top{background:#fff}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+.brand-l img{height:72px;width:auto}
+.brand-r img{height:44px;width:auto}
+.flag{display:flex;height:4px}
+.flag i{flex:1}.flag i:nth-child(1){background:#002b7f}.flag i:nth-child(2){background:#fcd116}.flag i:nth-child(3){background:#ce1126}
+.menu{background:var(--g800);position:sticky;top:0;z-index:5}
+.menu .wrap{display:flex;gap:6px;flex-wrap:wrap}
+.menu a{color:#e6e8eb;text-decoration:none;font-weight:500;padding:14px 16px}
+.menu a:hover{background:var(--g700)}
+
+section{padding-top:52px}
+h2{margin:0 0 22px;font-size:32px;line-height:1.15;font-weight:700;color:var(--g900);
+  padding-bottom:10px;border-bottom:3px solid var(--g300)}
+.btn{display:inline-block;margin-top:16px;padding:11px 22px;background:var(--red);color:#fff;
+  border-radius:6px;text-decoration:none;font-weight:600}
+.btn:hover{background:var(--g900)}
+
+/* apariții */
+.lista{display:grid;gap:24px}
+.feat{display:grid;grid-template-columns:1.2fr 1fr;background:#fff;border:1px solid var(--g200);border-radius:12px;overflow:hidden}
+.feat .pic img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.txt{padding:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--g200);border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(28,30,34,.14)}
+.card .pic img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.card .txt{padding:18px}
+.tagnew{display:inline-block;background:var(--g800);color:#fff;font-size:12px;font-weight:600;
+  padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.txt h3{margin:0 0 4px;font-size:22px;line-height:1.25;color:var(--g900)}
+.feat .txt h3{font-size:28px}
+.ref{color:var(--g600);font-size:14px}
+.desc{color:var(--g700);margin:10px 0 0;font-size:16px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.meta span{font-size:12px;font-weight:600;background:var(--g100);color:var(--g700);padding:3px 10px;border-radius:999px}
+
+/* simboluri NEM */
+.nem{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.nem b{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px;
+  border:1px solid var(--g300);background:var(--g50);color:var(--g800);padding:3px 9px 3px 7px;border-radius:6px}
+.nem svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* anunțuri */
+.anunt{display:grid;grid-template-columns:150px 1fr;gap:20px;background:#fff;border:1px solid var(--g200);
+  border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.anunt time{color:var(--g600);font-weight:600;font-size:15px}
+.anunt h3{margin:0 0 4px;font-size:20px;color:var(--g900)}
+.anunt p{margin:0;color:var(--g700)}
+.anunt a.more{display:inline-block;margin-top:8px;font-weight:600;color:var(--red)}
+
+/* catalog */
+.catalog{margin-top:56px;background:var(--g800);color:#fff;padding:56px 0}
+.catalog .wrap{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+.catalog img{width:220px;border-radius:6px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.catalog h2{color:#fff;border-color:var(--g600)}
+.catalog p{color:#d0d3d8;max-width:46ch}
+
+/* contact + subsol */
+.contact{background:var(--g100);padding:0}
+.contact .wrap{padding-top:40px;padding-bottom:10px;display:flex;gap:30px;flex-wrap:wrap;color:var(--g700)}
+.contact .wrap:empty{display:none}
+footer{background:var(--g950);color:#aeb2b9;font-size:14px;padding:26px 0;margin-top:40px;text-align:center}
+
+@media(max-width:760px){
+  .feat{grid-template-columns:1fr}.feat .pic img{min-height:0;aspect-ratio:3/2}
+  .anunt{grid-template-columns:1fr;gap:6px}
+  .brand-l img{height:52px}.brand-r img{height:30px}
+}
