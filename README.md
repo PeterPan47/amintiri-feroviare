@@ -1,239 +1,105 @@
-# 🚂 Amintiri Feroviare – Prima Pagină
+# Amintiri Feroviare — Ghid rapid
 
-Site static pentru prezentarea modelelor feroviare, aparițiilor noi, anunțurilor și catalogului Amintiri Feroviare.
+Acest ghid explică pe înțelesul tuturor cum să obții o copie a site-ului, să-l deschizi și ce trebuie verificat înainte de a publica modificări.
 
----
+## Pe scurt
 
-## 📖 Cum vezi pagina
+- Site-ul este o pagină statică: **nu necesită instalare de aplicații, `npm`, compilare sau server web**.
+- Pagina principală este `index.html`.
+- Pentru modificări de conținut folosește secțiunea `window.SITE` din `index.html`.
+- Păstrează alături de pagină folderele `assets/` și `catalog/`; conțin imaginile și fișierele PDF folosite de site.
 
-Deschide fișierul **`index.html`** cu dublu-click.
+## 1. Obține o copie a proiectului
 
-✅ Nu ai nevoie de server web  
-✅ Nu ai nevoie de internet  
-✅ Funcționează local din orice folder
+Ai nevoie de acces la depozitul GitHub al proiectului. Cere responsabilului tehnic adresa depozitului; în acest README nu este trecută o adresă, deoarece trebuie folosită adresa oficială a organizației.
 
----
+### Varianta recomandată: GitHub Desktop
 
-## 📂 Structura proiectului
+1. Instalează și deschide GitHub Desktop.
+2. Alege **File → Clone repository…**.
+3. Deschide fila **URL**, lipește adresa oficială a depozitului și selectează folderul în care vrei să salvezi proiectul.
+4. Apasă **Clone**.
+5. După clonare, apasă **Show in Finder** pentru a deschide folderul local.
+
+### Varianta din Terminal (macOS)
+
+Înlocuiește adresa exemplificativă cu URL-ul real copiat din GitHub, din butonul **Code → HTTPS**:
+
+```bash
+git clone https://github.com/ORGANIZATIE/REPO.git
+cd REPO
+open index.html
+```
+
+Dacă proiectul este deja clonat, nu repeta `git clone`. Deschide folderul proiectului și continuă cu pasul următor.
+
+## 2. Deschide și pornește site-ul
+
+**Cea mai simplă metodă pe macOS:** în Finder, deschide folderul proiectului și fă dublu-click pe `index.html`. Pagina se va deschide în browserul implicit.
+
+Pentru a deschide din Terminal, intră în folderul proiectului și rulează:
+
+```bash
+open index.html
+```
+
+Nu există un pas separat de instalare sau pornire. După editarea și salvarea fișierului, reîncarcă pagina în browser cu **⌘R**.
+
+> Pentru previzualizare locală nu este necesară conexiune la internet. Fontul Barlow este preluat online; fără internet pagina folosește fontul de rezervă. Linkurile către magazine și WhatsApp necesită internet.
+
+## 3. Ce se poate modifica
+
+### Conținutul site-ului
+
+În versiunea actuală, datele principale sunt în blocul `window.SITE` din `index.html`. Caută această expresie în editor pentru a ajunge la configurarea modelelor, anunțurilor, contactului și catalogului.
+
+- **Modele:** în lista `modele`, fiecare obiect reprezintă un card din pagina „Modele”. Completează titlul, referința, epoca, scara, descrierea, poza și linkul când sunt disponibile.
+- **Apariții pe prima pagină:** adaugă `eticheta: "Noutate 2026"` unui model pentru a-l include în sliderul „Ultimele apariții”. Sliderul afișează maximum primele trei modele etichetate.
+- **Anunțuri:** actualizează lista `anunturi` din același bloc.
+- **Contact:** datele pentru email, telefon, adresă și canalul WhatsApp sunt în proprietatea `contact`.
+- **Catalog și arhivă:** coperta și PDF-ul trebuie să existe la căile specificate în date și în folderul `catalog/`.
+
+### Fotografii și fișiere
+
+- Logo-uri și imagini generale: `assets/img/`.
+- Fotografii pentru modele: `assets/img/locos/`.
+- Cataloage PDF: `catalog/`.
+
+Copiază fotografia în folderul potrivit și folosește în `index.html` calea relativă exactă, de exemplu `assets/img/locos/numele-pozei.jpg`. Pe hosting, literele mari și mici din numele fișierului pot conta.
+
+### Aspectul paginii
+
+În versiunea curentă, stilurile și codul de afișare sunt incluse direct în `index.html`. Fișierele `data/continut.js`, `assets/css/style.css` și `assets/js/main.js` există în proiect, dar pagina curentă nu le încarcă. Modificările făcute doar în aceste fișiere **nu vor schimba site-ul** până când acesta nu este actualizat pentru a le folosi.
+
+## 4. Verificări înainte de publicare
+
+După orice modificare, reîncarcă `index.html` și verifică:
+
+1. Pagina Acasă, sliderul și descrierile modelelor.
+2. Pagina „Modele”, fotografiile și filtrele.
+3. Pagina „Arhivă” și deschiderea cataloagelor PDF.
+4. Linkurile de cumpărare, emailul, telefonul și canalul WhatsApp.
+5. Afișarea pe un ecran de telefon, dacă este posibil.
+
+Dacă o imagine nu apare, verifică numele și calea fișierului, inclusiv extensia `.jpg`/`.png` și literele mari sau mici.
+
+## 5. Publicare și păstrarea unei copii sigure
+
+Înainte de modificări, păstrează o copie a versiunii aprobate. Pentru publicare, se încarcă **întregul conținut al proiectului**, nu doar `index.html`, astfel încât paginile să găsească imaginile și PDF-urile.
+
+Publicarea pe hosting sau pe domeniul oficial ar trebui făcută de persoana responsabilă de site. Recomandat:
+
+1. Verifică modificările local.
+2. Publică mai întâi într-un mediu de test, dacă este disponibil.
+3. Confirmă că linkurile, imaginile și PDF-urile funcționează online.
+4. Publică pe domeniul principal după aprobare.
+
+## Structura relevantă
 
 ```text
-index.html             Structura principală a paginii
-data/continut.js       Tot conținutul editabil
-assets/css/style.css   Aspect vizual (culori, dimensiuni)
-assets/js/main.js      Construiește pagina din continut.js
-assets/img/            Imagini și logo-uri
-catalog/               Catalogul PDF
+index.html                 Pagina principală și configurarea folosită de ea
+assets/img/                Logo-uri și imagini
+assets/img/locos/          Fotografii cu locomotive
+catalog/                   Cataloage PDF
+README.md                  Acest ghid
 ```
-
-### Fișiere pe care le modifici în mod normal
-
-- `data/continut.js`
-- imaginile din `assets/img/`
-- catalogul PDF din `catalog/`
-
-### Fișiere care nu necesită modificări
-
-- `index.html`
-- `assets/js/main.js`
-
----
-
-# 🖼️ 1. Logo și titlu
-
-Înlocuiește fișierele din `assets/img/` păstrând **exact aceleași nume**:
-
-| Fișier | Utilizare | Recomandare |
-|----------|----------|----------|
-| `logo.png` | Logo-ul din stânga sus | PNG transparent, ~300 px înălțime |
-| `wordmark.png` | Textul „Amintiri Feroviare” din dreapta sus | ~900 px lățime |
-
-> Fișierele existente sunt doar exemple temporare.
-
----
-
-# 🚆 2. Adăugarea unui model nou
-
-### Pasul 1
-
-Pune fotografia în:
-
-```text
-assets/img/
-```
-
-Recomandări:
-
-- format JPG
-- maxim ~1600 px lățime
-- sub 300 KB
-- numele să fie referința produsului
-
-Exemplu:
-
-```text
-10208.jpg
-```
-
-### Pasul 2
-
-Deschide:
-
-```text
-data/continut.js
-```
-
-La secțiunea **ULTIMELE APARIȚII**:
-
-1. Copiază șablonul din comentarii.
-2. Lipește-l primul în lista `aparitii`.
-3. Completează datele modelului.
-
-### Pasul 3
-
-Salvează și reîncarcă:
-
-```text
-index.html
-```
-
-în browser.
-
-> Primul model din listă este afișat mare. Restul apar în grila de produse.
-
----
-
-# 📢 3. Adăugarea unui anunț nou
-
-Deschide:
-
-```text
-data/continut.js
-```
-
-La secțiunea **ANUNȚURI**:
-
-1. Copiază șablonul existent.
-2. Adaugă-l primul în listă.
-3. Completează titlul și textul.
-
----
-
-# 🔧 4. Simboluri NEM
-
-Pentru fiecare model poți defini simboluri tehnice:
-
-```javascript
-nem: ["652", "lumini", "sunet"]
-```
-
-## Coduri recunoscute
-
-| Cod | Semnificație |
-|-------|-------------|
-| 651 | NEM 651 |
-| 652 | NEM 652 |
-| 658 | PluX22 |
-| dcc | DCC |
-| dc | Curent continuu |
-| lumini | Iluminare |
-| sunet | Decoder cu sunet |
-
-Orice alt text introdus va apărea ca etichetă normală.
-
-Exemplu:
-
-```javascript
-nem: ["Next18", "lumini"]
-```
-
-> Simbolurile afișate momentan sunt orientative și trebuie verificate în catalog.
-
-> Iconițele folosite sunt reprezentări grafice simple și **nu sunt pictogramele oficiale NEM**.
-
----
-
-# 📄 5. Catalogul PDF
-
-În prezent, butonul catalogului indică PDF-ul de pe site-ul vechi.
-
-Pentru a folosi propriul catalog:
-
-### Pasul 1
-
-Copiază fișierul PDF în:
-
-```text
-catalog/
-```
-
-Exemplu:
-
-```text
-catalog/catalog-2026.pdf
-```
-
-### Pasul 2
-
-În `continut.js` modifică:
-
-```javascript
-pdf: "catalog/catalog-2026.pdf"
-```
-
----
-
-# 🌐 6. Publicare
-
-La publicare se încarcă **întregul conținut al folderului** pe hosting folosind:
-
-- FTP
-- cPanel File Manager
-- alt sistem de upload pus la dispoziție de furnizorul de hosting
-
-### Recomandări
-
-1. Fă o copie completă a site-ului vechi.
-2. Publică inițial pe un subdomeniu de test.
-3. Verifică toate linkurile și imaginile.
-4. Publică pe domeniul principal doar după aprobare.
-
----
-
-# 📝 Note
-
-### Font
-
-Pagina folosește:
-
-1. **Barlow** (dacă este instalat local)
-2. fontul implicit al sistemului (fallback)
-
-Dacă dorești folosirea garantată a fontului Barlow:
-
-1. Descarcă fișierele `.woff2`.
-2. Adaugă-le în proiect.
-3. Configurează `@font-face` în:
-
-```text
-assets/css/style.css
-```
-
-### Verificare necesară
-
-Modelul **10208** conține un link către Craftandhobby care pare să indice către:
-
-```text
-...10202
-```
-
-Verifică și corectează adresa dacă este necesar.
-
----
-
-## ✅ Rezumat rapid
-
-- Adaugi produse și anunțuri în `data/continut.js`
-- Adaugi imagini în `assets/img/`
-- Pui catalogul PDF în `catalog/`
-- Deschizi `index.html` pentru testare locală
-- Nu este necesar niciun server pentru vizualizare
