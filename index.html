@@ -23,23 +23,33 @@ h1,h2,h3{margin:0;font-weight:700}
 .brand-l img{height:68px;width:auto}.brand-r img{height:42px;width:auto}
 .menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(to bottom,#fefefe 0%,#f2f2f2 50%,#e2e2e2 100%);border-top:1px solid #c2c2c2;border-bottom:1px solid #c2c2c2;box-shadow:0 3px 6px #c1c3c6}
 .menu .wrap{display:flex;gap:0;flex-wrap:wrap;justify-content:center}
-.menu a{text-decoration:none;color:var(--mut);font-weight:600;padding:13px 14px;background:linear-gradient(to bottom,#fefefe 0%,#f2f2f2 50%,#e2e2e2 100%);border-right:1px solid #c2c2c2;border-bottom:3px solid transparent;margin-bottom:-1px}
+.menu a{text-decoration:none;color:var(--mut);font-weight:600;padding:13px 14px;background:linear-gradient(to bottom,#fefefe 0%,#f2f2f2 50%,#e2e2e2 100%);border-right:1px solid #c2c2c2;border-bottom:3px solid transparent;margin-bottom:-1px;text-transform:uppercase}
 .menu a:last-child{border-right:0}
 .menu a:hover{color:var(--ink);border-bottom-color:var(--acc)}
+.menu-dropdown{position:relative}
+.menu-dropdown>summary{list-style:none;cursor:pointer;color:var(--mut);font-weight:600;padding:13px 14px;background:linear-gradient(to bottom,#fefefe 0%,#f2f2f2 50%,#e2e2e2 100%);border-right:1px solid #c2c2c2;border-bottom:3px solid transparent;margin-bottom:-1px;text-transform:uppercase}
+.menu-dropdown>summary::-webkit-details-marker{display:none}
+.menu-dropdown>summary::after{content:"▾";display:inline-block;margin-left:6px;transition:transform .15s}
+.menu-dropdown[open]>summary::after{transform:rotate(180deg)}
+.menu-dropdown>summary:hover,.menu-dropdown>summary.on{color:var(--ink);border-bottom-color:var(--acc)}
+.menu-submenu{position:absolute;top:100%;left:0;z-index:6;min-width:190px;background:#f3f3f3;border:1px solid var(--line);box-shadow:0 8px 18px rgba(20,22,26,.18)}
+.menu-submenu a{display:block;padding:11px 16px;border:0;border-bottom:1px solid var(--line);margin:0;white-space:nowrap}
+.menu-submenu a:last-child{border-bottom:0}
+.menu-submenu a:hover{background:#e2e2e2}
 
 /* hero gri cu locomotivă în linii fine */
 .hero{background:linear-gradient(to bottom,#4b4e53,#34373b);color:#fff;position:relative;overflow:hidden;min-height:620px}
 .hero .in{max-width:1120px;margin:auto;padding:68px 20px 310px;position:relative;z-index:2;text-align:center}
 .eyebrow{color:#e0e0e0;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
 h1{font-size:clamp(40px,7vw,84px);line-height:1.03;letter-spacing:-.01em;margin:14px 0 20px;max-width:15ch}
-.hero h1{margin-left:auto;margin-right:auto}
-h1 em{font-style:normal;color:#d6d6d6}
+.hero h1{margin-left:auto;margin-right:auto;font-size:clamp(30px,4vw,50px);font-weight:600;color:#cecece}
+.hero h1 em{font-style:normal;color:#b8b8b8}
 .hero p{max-width:50ch;color:#f0f0f0;font-size:19px;margin:0 auto}
 .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
 .btn{display:inline-block;padding:13px 26px;background:var(--acc);color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
 .btn:hover{background:var(--accd)}
 .btn.ghost{background:transparent;border:1.5px solid #c2c2c2;color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.12)}
-.loco{position:absolute;left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:min(1180px,100%);height:auto;object-fit:contain;object-position:center bottom;z-index:1}
+.loco{position:absolute;left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:min(900px,100%);height:auto;object-fit:contain;object-position:center bottom;z-index:1;opacity:.32}
 .loco .l *,.loco path.l{fill:none;stroke:#fff;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
 .loco .g *{fill:none;stroke:#c2c2c2;stroke-width:1;stroke-dasharray:3 7;vector-effect:non-scaling-stroke;opacity:.6}
 .wire{position:absolute;left:0;right:0;top:32px;height:1px;background:#c2c2c2;opacity:.5}
@@ -55,21 +65,35 @@ h2 small{font-size:15px;font-weight:500;color:var(--mut)}
 .lista{display:grid;gap:24px}
 .feat{display:grid;grid-template-columns:1.25fr 1fr;background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .feat .pic img{width:100%;height:100%;object-fit:cover;min-height:300px}
-.appear-slider{position:relative}
-.slider-viewport{overflow:hidden;border-radius:14px}
+.appear-slider{position:relative;min-width:0}
+.slider-viewport{position:relative;min-width:0;overflow:hidden;border-radius:20px;background:#34373b}
 .slider-track{display:flex;width:100%;transition:transform .65s cubic-bezier(.22,.68,0,1)}
 .slider-slide{display:block;flex:0 0 100%;min-width:0}
-.appear-slider .feat .pic{background:#e2e2e2;display:flex;align-items:center}
-.appear-slider .feat .pic img{height:auto;min-height:0;aspect-ratio:2/1;object-fit:contain}
-.slider-controls{display:flex;justify-content:center;margin:14px auto 0;padding:0 10px;max-width:560px}
-.slider-range{width:100%;height:28px;margin:0;padding:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y}
-.slider-range::-webkit-slider-runnable-track{height:5px;border-radius:999px;background:linear-gradient(to right,var(--acc) 0%,var(--acc) var(--slider-progress,0%),#c2c2c2 var(--slider-progress,0%),#c2c2c2 100%)}
-.slider-range::-moz-range-track{height:5px;border-radius:999px;background:#c2c2c2}
-.slider-range::-moz-range-progress{height:5px;border-radius:999px;background:var(--acc)}
-.slider-range::-webkit-slider-thumb{width:18px;height:18px;margin-top:-6.5px;border:3px solid #fff;border-radius:50%;background:var(--acc);box-shadow:0 1px 5px rgba(0,0,0,.3);appearance:none;-webkit-appearance:none}
-.slider-range::-moz-range-thumb{width:12px;height:12px;border:3px solid #fff;border-radius:50%;background:var(--acc);box-shadow:0 1px 5px rgba(0,0,0,.3)}
-.slider-range:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:999px}
-@media(prefers-reduced-motion:reduce){.slider-track{transition:none}}
+.slider-slide>.feat{height:100%}
+.appear-slider .feat .txt{display:flex;flex-direction:column}
+.appear-slider .feat{display:grid;grid-template-columns:1.15fr 1fr;position:relative;min-width:0;min-height:400px;height:100%;border:1px solid var(--line);border-radius:16px;background:linear-gradient(to bottom,#f8f8f8,#ededed)}
+.appear-slider .feat .pic{position:relative;inset:auto;display:flex;align-items:center;min-height:0;background:#e2e2e2}
+.appear-slider .feat .pic img{width:100%;height:100%;min-height:0;aspect-ratio:3/2;object-fit:contain}
+.appear-slider .feat .pic .sil{width:100%;height:100%;min-height:0;aspect-ratio:auto}
+.appear-slider .feat .txt{position:relative;left:auto;bottom:auto;z-index:auto;display:flex;flex-direction:column;width:auto;min-width:0;min-height:0;padding:28px 32px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--ink);backdrop-filter:none}
+.appear-slider .feat .txt .tagnew{align-self:flex-start}
+.appear-slider .feat .txt h3{font-size:clamp(26px,3vw,34px);line-height:1.15;color:var(--ink)}
+.appear-slider .feat .txt .ref,.appear-slider .feat .txt .desc{color:var(--mut)}
+.appear-slider .feat .txt .desc{font-size:15px;line-height:1.5}
+.appear-slider .feat .txt .specs{margin-top:auto;padding-top:14px}
+.appear-slider .feat .txt>.btn{align-self:flex-start;margin-top:16px}
+.slider-arrow{position:absolute;top:50%;z-index:3;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(255,255,255,.88);color:var(--deep);box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer;transform:translateY(-50%);transition:background .2s,transform .2s}
+.slider-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.slider-arrow.previous svg{transform:translateX(1px)}
+.slider-arrow.next svg{transform:translateX(-1px)}
+.slider-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.slider-arrow:focus-visible,.slider-dot:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.slider-arrow.previous{left:18px}
+.slider-arrow.next{right:18px}
+.slider-pagination{display:flex;justify-content:center;align-items:center;gap:9px;margin:18px auto 0}
+.slider-dot{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#aeb0b3;cursor:pointer;transition:width .2s,background .2s}
+.slider-dot[aria-pressed="true"]{width:28px;background:var(--acc)}
+@media(prefers-reduced-motion:reduce){.slider-track,.slider-arrow,.slider-dot{transition:none}}
 .txt{padding:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
 .card{background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -81,6 +105,24 @@ h2 small{font-size:15px;font-weight:500;color:var(--mut)}
 #modele-grid>.card .specs .meta{margin-top:0}
 #modele-grid>.card .specs .nem{margin-top:8px}
 #modele-grid>.card .txt .btn{align-self:flex-end;margin-top:14px}
+.product-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;width:100%;margin-top:auto;padding-top:16px}
+.product-actions .btn{margin-top:0}
+.product-actions .details{background:var(--deep)}
+.product-actions .details:hover{background:var(--acc)}
+.product-detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:42px;background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.product-detail .detail-image{display:flex;align-items:center;background:var(--tint)}
+.product-detail .detail-image .pic{width:100%}
+.product-detail .detail-image img,.product-detail .detail-image .sil{width:100%;aspect-ratio:4/3;object-fit:contain}
+.product-detail .detail-image .sil{max-height:none}
+.product-detail .txt{padding:32px}
+.product-detail .desc{font-size:17px}
+.product-detail .detail-heading{display:block;font-size:23px;margin:0}
+.detail-specs{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:22px 0 0}
+.detail-specs dt{font-weight:600;color:var(--mut)}
+.detail-specs dd{margin:0}
+.detail-nem{margin-top:18px}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.detail-actions .btn{margin-top:0}
 .tagnew{display:inline-block;background:var(--deep);color:#fff;font-size:12px;font-weight:600;padding:3px 11px;border-radius:999px;margin-bottom:10px}
 .txt h3{font-size:21px;line-height:1.25}.feat .txt h3{font-size:30px;line-height:1.15}
 .ref{color:var(--mut);font-size:14px;margin-top:2px}.desc{color:var(--mut);margin:12px 0 0;font-size:16px}
@@ -120,9 +162,21 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 @media(max-width:760px){
   .contact{grid-template-columns:minmax(0,1fr);max-width:520px}
   .feat{grid-template-columns:1fr}.feat .pic img{min-height:0;aspect-ratio:3/2}
+  .appear-slider .feat{grid-template-columns:minmax(0,1fr);min-height:0}
+  .appear-slider .feat .pic{min-height:0}
+  .appear-slider .feat .pic img{height:auto;aspect-ratio:3/2}
+  .appear-slider .feat .txt{padding:22px}
+  .appear-slider .feat .txt h3{font-size:clamp(24px,5vw,32px)}
+  .slider-arrow.next{left:auto;right:8px}
+  .slider-arrow{width:36px;height:36px}
+  .slider-arrow svg{width:16px;height:16px}
+  .slider-arrow.previous{left:8px}
+  .slider-arrow.next{right:8px}
+  .product-detail{grid-template-columns:1fr}
+  .product-detail .txt{padding:22px}
   .anunt{grid-template-columns:1fr;gap:6px}
   .brand-l img{height:48px}.brand-r img{height:28px}
-  .hero{min-height:580px}.hero .in{padding-bottom:230px}.loco{max-width:none;width:min(1180px,150%);left:50%;right:auto;transform:translateX(-50%)}
+  .hero{min-height:580px}.hero .in{padding-bottom:230px}.loco{max-width:none;width:min(900px,120%);left:50%;right:auto;transform:translateX(-50%)}
 }
 
 [hidden]{display:none!important}
@@ -145,6 +199,18 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 .endcta{margin:56px 0 20px;padding:30px;background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .endcta h3{font-size:24px}.endcta p{margin:4px 0 0;color:var(--mut)}
 .endcta .btn{background:var(--deep)}.endcta .btn:hover{background:var(--acc)}
+.service-parts{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin:40px 0;background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.service-parts-image{min-height:320px;background:var(--tint)}
+.service-parts-image img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.service-parts-content{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,48px)}
+.service-parts-content h2{display:block;margin:0;font-size:clamp(28px,3vw,36px)}
+.service-parts-content p{margin:14px 0 22px;color:var(--mut)}
+.service-parts-content .btn{margin-top:0}
+@media(max-width:760px){
+  .service-parts{grid-template-columns:minmax(0,1fr)}
+  .service-parts-image img{height:auto;min-height:0;aspect-ratio:16/9}
+  .service-parts-content{padding:24px}
+}
 .arh{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:40px}
 .arh .card .pic img{aspect-ratio:3/4}
 .arh .year{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--tint);font-size:54px;font-weight:700;color:var(--mut)}
@@ -164,7 +230,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   </div>
 </header>
 <nav class="menu"><div class="wrap">
-  <a href="#acasa" data-v="acasa">Acasă</a><a href="#aparitii">Ultimele apariții</a><a href="#anunturi">Anunțuri și comunicate</a><a href="#modele" data-v="modele">Modele</a><a href="#contact">Contact</a>
+  <a href="#acasa" data-v="acasa">Acasă</a><a href="#aparitii">News</a><a href="#anunturi">Anunțuri și comunicate</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane">Vagoane</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb</a></div></details><a href="#contact">Contact</a>
 </div></nav>
 
 <!-- ============ PAGINA: ACASĂ ============ -->
@@ -176,7 +242,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
       <div class="eyebrow">Modelism feroviar · Scara H0 1:87</div>
       <h1>Istoria căilor ferate, <em>la scară mică.</em></h1>
       <p>Locomotive și vagoane românești realizate cu grijă pentru detaliu, de la clasicele electrice și diesel CFR la noutățile anului.</p>
-      <div class="btns"><a class="btn" href="#aparitii">Ultimele apariții</a><a class="btn ghost" href="#modele">Modelele AF</a></div>
+      <div class="btns"><a class="btn" href="#modele">PRODUSE</a></div>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
@@ -219,6 +285,65 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
       <div><h3>Cauți modele mai vechi?</h3><p>Cataloagele anterioare, pe ani, în format PDF.</p></div>
       <a class="btn" href="#arhiva">Arhivă</a>
     </div>
+  </div>
+</div>
+
+<!-- ============ PAGINA: DETALII PRODUS ============ -->
+<div id="v-detaliu" hidden>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#acasa">Acasă</a> / <a href="#modele">Produse</a> / <a id="detaliu-categorie-link"></a></div>
+      <h1 id="detaliu-titlu"></h1>
+      <p id="detaliu-ref"></p>
+    </div>
+    <div class="strip"><i></i><i></i><i></i></div>
+  </section>
+  <div class="wrap">
+    <div id="detaliu-produs" class="product-detail"></div>
+    <a class="back" id="detaliu-inapoi">← Înapoi la produse</a>
+  </div>
+</div>
+
+<!-- ============ PAGINA: SERVICE ============ -->
+<div id="v-service" hidden>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#acasa">Acasă</a> / Service</div>
+      <h1>Service</h1>
+    </div>
+    <div class="strip"><i></i><i></i><i></i></div>
+  </section>
+  <div class="wrap">
+    <section>
+      <div class="endcta">
+        <div><h3>Ai nevoie de piese de schimb?</h3><p>Descoperă oferta de accesorii și piese pentru modelism feroviar.</p></div>
+        <a class="btn" href="#service-piese">Piese de schimb</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ PAGINA: PIESE DE SCHIMB ============ -->
+<div id="v-service-piese" hidden>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#acasa">Acasă</a> / <a href="#service">Service</a> / Piese de schimb</div>
+      <h1>Piese de schimb</h1>
+      <p>Accesorii și piese de schimb pentru pasionații de modelism feroviar.</p>
+    </div>
+    <div class="strip"><i></i><i></i><i></i></div>
+  </section>
+  <div class="wrap">
+    <section>
+      <div class="service-parts">
+        <div class="service-parts-image"><img src="assets/img/service.png" alt="Atelier de reparații pentru modele feroviare" loading="lazy"></div>
+        <div class="service-parts-content">
+          <h2>Piese pentru modelele tale</h2>
+          <p>Consultă oferta de piese de schimb și accesorii disponibilă la Craft &amp; Hobby.</p>
+          <a class="btn" href="https://www.craftandhobby.ro/en/shop/browse/c/3/accesorii-si-piese-de-schimb" target="_blank" rel="noopener">Vezi piesele de schimb</a>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -282,6 +407,18 @@ window.SITE = {
        },
   */
   modele: [
+    {
+      tip: "Locomotive",
+      eticheta: "Noutate 2026",
+      titlu: "Locomotivă electrică HO AF10035",
+      ref: "10035",
+      epoca: "Epoca VI",
+      scara: "H0 1:87",
+      descriere: "Locomotivă electrică 060-EA cu numărul 41-0402-2, CFR, în schema de vopsire specifică anilor 90, clasică cu tricolor. Model în ediție specială cu certificat de autenticitate numerotat și înseriat consecutiv. Modelul vine, de asemenea, cu un cadou inedit la livrare.",
+      poza: "assets/img/locos/large_647_amintiri_feroviare_10035_20261201_30302.jpg",
+      link: "https://www.craftandhobby.ro/en/shop/browse/?term=10035",
+      buton: "Cumpără"
+    },
     {
       tip: "Locomotive",
       eticheta: "Noutate 2026",
@@ -836,38 +973,44 @@ window.SITE = {
     if(m.poza)return '<div class="pic"><img data-ph src="'+esc(m.poza)+'" alt="'+esc(m.titlu)+'" loading="'+(big?"eager":"lazy")+'"></div>';
     return '<div class="pic"><div class="sil">'+(/locomotiv/i.test(m.tip||"")?SIL.loc:SIL.vag)+'</div></div>';
   }
-  function model(m,big){
+  function model(m,big,withDetails){
     var meta=[m.epoca,m.scara].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
     var nem=(m.nem||[]).map(badge).join("");
     var specs=meta||nem?'<div class="specs">'+(meta?'<div class="meta">'+meta+'</div>':"")+(nem?'<div class="nem">'+nem+'</div>':"")+'</div>':"";
+    var actions=withDetails?'<div class="product-actions">'+(m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Cumpără")+'</a>':"")+'<a class="btn details" href="#produs-'+all.indexOf(m)+'">Detalii</a></div>':(m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Vezi modelul")+'</a>':"");
     return '<article class="'+(big?"feat":"card")+'">'+pic(m,big)+'<div class="txt">'+
       (m.eticheta?'<span class="tagnew">'+esc(m.eticheta)+'</span>':"")+'<h3>'+esc(m.titlu)+'</h3>'+
       (m.ref?'<div class="ref">Ref. '+esc(m.ref)+'</div>':"")+(m.descriere?'<p class="desc">'+esc(m.descriere)+'</p>':"")+
       specs+
-      (m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Vezi modelul")+'</a>':"")+'</div></article>'}
+      actions+'</div></article>'}
 
   var all=S.modele||[];
 
   /* ---- ACASĂ: slider automat cu ultimele apariții ---- */
   var ap=all.filter(function(m){return m.eticheta}).slice(0,3);
   var aparitiiBox=$("aparitii-lista");
-  aparitiiBox.innerHTML=ap.length?'<div class="appear-slider" role="region" aria-roledescription="carusel" aria-label="Ultimele apariții"><div class="slider-viewport"><div class="slider-track">'+ap.map(function(m,i){return'<div class="slider-slide" role="group" aria-roledescription="diapozitiv" aria-label="'+(i+1)+' din '+ap.length+'"'+(i===0?'':' aria-hidden="true"')+(i===0?'':' inert')+'>'+model(m,true)+'</div>'}).join('')+'</div></div><div class="slider-controls"><input class="slider-range" type="range" min="0" max="'+(ap.length-1)+'" step="1" value="0" aria-label="Alege locomotiva" aria-valuetext="Locomotiva 1 din '+ap.length+'"></div></div>':"<p>Nu sunt apariții de afișat.</p>";
+  var sliderControls=ap.length>1?'<button class="slider-arrow previous" type="button" aria-label="Apariția anterioară"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6 8 12l6 6"/></svg></button><button class="slider-arrow next" type="button" aria-label="Apariția următoare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>':"";
+  var sliderPagination=ap.length>1?'<div class="slider-pagination" role="group" aria-label="Alege apariția">'+ap.map(function(m,i){return'<button class="slider-dot" type="button" aria-label="Afișează apariția '+(i+1)+'" aria-pressed="'+(i===0?'true':'false')+'"></button>'}).join("")+'</div>':"";
+  aparitiiBox.innerHTML=ap.length?'<div class="appear-slider" role="region" aria-roledescription="carusel" aria-label="Ultimele apariții"><div class="slider-viewport"><div class="slider-track">'+ap.map(function(m,i){return'<div class="slider-slide" role="group" aria-roledescription="diapozitiv" aria-label="'+(i+1)+' din '+ap.length+'"'+(i===0?'':' aria-hidden="true"')+(i===0?'':' inert')+'>'+model(m,true)+'</div>'}).join('')+'</div>'+sliderControls+'</div>'+sliderPagination+'</div>':"<p>Nu sunt apariții de afișat.</p>";
   var slider=document.querySelector(".appear-slider");
   if(slider&&ap.length>1){
-    var slides=slider.querySelectorAll(".slider-slide"),track=slider.querySelector(".slider-track"),range=slider.querySelector(".slider-range"),current=0,timer=null;
+    var slides=slider.querySelectorAll(".slider-slide"),track=slider.querySelector(".slider-track"),prev=slider.querySelector(".slider-arrow.previous"),next=slider.querySelector(".slider-arrow.next"),dots=slider.querySelectorAll(".slider-dot"),current=0,timer=null;
     var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function showSlide(index){
       current=(index+slides.length)%slides.length;
       track.style.transform="translateX(-"+(current*100)+"%)";
       [].forEach.call(slides,function(slide,i){slide.setAttribute("aria-hidden",i===current?"false":"true");slide.inert=i!==current});
-      range.value=current;
-      range.setAttribute("aria-valuetext","Locomotiva "+(current+1)+" din "+slides.length);
-      range.style.setProperty("--slider-progress",(current/(slides.length-1)*100)+"%");
+      [].forEach.call(dots,function(dot,i){dot.setAttribute("aria-pressed",i===current?"true":"false")});
     }
     function stopSlider(){if(timer){window.clearInterval(timer);timer=null}}
-    function startSlider(){if(!timer&&!reducedMotion)timer=window.setInterval(function(){showSlide(current+1)},4500)}
-    range.addEventListener("input",function(){showSlide(Number(range.value));stopSlider();startSlider()});
-    range.addEventListener("change",function(){stopSlider();startSlider()});
+    function startSlider(){if(!timer&&!reducedMotion&&!slider.matches(":hover")&&!slider.contains(document.activeElement))timer=window.setInterval(function(){showSlide(current+1)},4500)}
+    prev.addEventListener("click",function(){showSlide(current-1);stopSlider()});
+    next.addEventListener("click",function(){showSlide(current+1);stopSlider()});
+    [].forEach.call(dots,function(dot,i){dot.addEventListener("click",function(){showSlide(i);stopSlider()})});
+    slider.addEventListener("mouseenter",stopSlider);
+    slider.addEventListener("mouseleave",startSlider);
+    slider.addEventListener("focusin",stopSlider);
+    slider.addEventListener("focusout",function(e){if(!slider.contains(e.relatedTarget))startSlider()});
     showSlide(0);
     startSlider();
   }
@@ -887,7 +1030,12 @@ window.SITE = {
 
   /* ---- MODELE: filtre + căutare ---- */
   var tip="Toate",q="";
-  function tipuri(){var t=["Toate"];all.forEach(function(m){if(m.tip&&t.indexOf(m.tip)<0)t.push(m.tip)});return t}
+  function tipuri(){
+    var t=["Toate"],preferred=["Locomotive","Vagoane","Seturi"];
+    preferred.forEach(function(name){if(all.some(function(m){return m.tip===name}))t.push(name)});
+    all.forEach(function(m){if(m.tip&&t.indexOf(m.tip)<0)t.push(m.tip)});
+    return t;
+  }
   function drawModele(){
     $("filtre").innerHTML=tipuri().map(function(t){return'<button type="button" class="'+(t===tip?"on":"")+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
     var list=all.filter(function(m){
@@ -895,11 +1043,22 @@ window.SITE = {
       if(!q)return true;
       return[m.titlu,m.ref,m.epoca,m.tip].join(" ").toLowerCase().indexOf(q)>-1});
     $("numar").textContent=list.length+(list.length===1?" model":" modele");
-    $("modele-grid").innerHTML=list.length?list.map(function(m){return model(m,false)}).join(""):"<p>Nu s-au găsit modele.</p>";
+    $("modele-grid").innerHTML=list.length?list.map(function(m){return model(m,false,true)}).join(""):"<p>Nu s-au găsit modele.</p>";
     bindImgs();
   }
   $("filtre").addEventListener("click",function(e){var t=e.target.getAttribute&&e.target.getAttribute("data-t");if(t){tip=t;drawModele()}});
   $("cauta").addEventListener("input",function(){q=this.value.trim().toLowerCase();drawModele()});
+  [].forEach.call(document.querySelectorAll(".menu-submenu"),function(menu){
+    menu.addEventListener("click",function(e){
+      var link=e.target.closest&&e.target.closest("a");
+      if(link&&link.hash===location.hash)route();
+    });
+  });
+  document.addEventListener("click",function(e){
+    [].forEach.call(document.querySelectorAll(".menu-dropdown[open]"),function(dropdown){
+      if(!dropdown.contains(e.target))dropdown.open=false;
+    });
+  });
 
   /* ---- ARHIVĂ ---- */
   var ar=S.arhiva||[];
@@ -918,15 +1077,47 @@ window.SITE = {
   bindImgs();drawModele();
 
   /* ---- pagini (după #) ---- */
-  var TITLES={acasa:"Amintiri Feroviare – Modele feroviare în scara H0",modele:"Modelele AF – Amintiri Feroviare",arhiva:"Arhivă – Amintiri Feroviare"};
-  var cur="acasa";
+  var TITLES={acasa:"Amintiri Feroviare – Modele feroviare în scara H0",modele:"Produse – Amintiri Feroviare",detaliu:"Detalii produs – Amintiri Feroviare",service:"Service – Amintiri Feroviare","service-piese":"Piese de schimb – Amintiri Feroviare",arhiva:"Arhivă – Amintiri Feroviare"};
+  var categoryRoutes={"produse-locomotive":"Locomotive","produse-vagoane":"Vagoane","produse-seturi":"Seturi"};
+  var categoryHashes={"Locomotive":"produse-locomotive","Vagoane":"produse-vagoane","Seturi":"produse-seturi"};
+  var cur="acasa",currentProductIndex=-1;
+  function renderProductDetail(index){
+    var m=all[index],nem=(m.nem||[]).map(badge).join("");
+    var specs=[["Categorie",m.tip],["Referință",m.ref],["Epocă",m.epoca],["Scară",m.scara]].filter(function(item){return item[1]});
+    $("detaliu-categorie-link").textContent=m.tip||"Produse";
+    $("detaliu-categorie-link").href="#"+(categoryHashes[m.tip]||"modele");
+    $("detaliu-titlu").textContent=m.titlu;
+    $("detaliu-ref").textContent=[m.ref?"Ref. "+m.ref:"",m.eticheta||""].filter(Boolean).join(" · ");
+    $("detaliu-inapoi").href="#"+(categoryHashes[m.tip]||"modele");
+    $("detaliu-inapoi").textContent="← Înapoi la "+(m.tip||"produse");
+    $("detaliu-produs").innerHTML='<div class="detail-image">'+pic(m,true)+'</div><div class="txt">'+
+      (m.eticheta?'<span class="tagnew">'+esc(m.eticheta)+'</span>':"")+
+      (m.descriere?'<h2 class="detail-heading">Despre produs</h2><p class="desc">'+esc(m.descriere)+'</p>':"")+
+      (specs.length?'<dl class="detail-specs">'+specs.map(function(item){return'<dt>'+esc(item[0])+'</dt><dd>'+esc(item[1])+'</dd>'}).join("")+'</dl>':"")+
+      (nem?'<div class="nem detail-nem">'+nem+'</div>':"")+
+      (m.link?'<div class="detail-actions"><a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Cumpără")+'</a></div>':"")+
+      '</div>';
+    bindImgs();
+  }
   function route(){
     var h=(location.hash||"").replace(/^#/,"");
-    var v=(h==="modele"||h==="arhiva")?h:(h==="contact"?cur:"acasa");
+    var category=categoryRoutes[h],productMatch=/^produs-(\d+)$/.exec(h);
+    if(productMatch)currentProductIndex=Number(productMatch[1]);
+    var productIndex=currentProductIndex;
+    var validProduct=productMatch&&productIndex>=0&&productIndex<all.length;
+    var v=(h==="modele"||category)?"modele":(validProduct?"detaliu":(h==="service"||h==="service-piese"||h==="arhiva")?h:(h==="contact"?cur:"acasa"));
+    if(v==="modele"){
+      tip=category||"Toate";
+      q="";
+      $("cauta").value="";
+      drawModele();
+    }
+    if(v==="detaliu")renderProductDetail(productIndex);
     cur=v;
-    ["acasa","modele","arhiva"].forEach(function(n){$("v-"+n).hidden=(n!==v)});
-    [].forEach.call(document.querySelectorAll("[data-v]"),function(a){a.classList.toggle("on",a.getAttribute("data-v")===v)});
-    document.title=TITLES[v];
+    ["acasa","modele","detaliu","service","service-piese","arhiva"].forEach(function(n){$("v-"+n).hidden=(n!==v)});
+    [].forEach.call(document.querySelectorAll("[data-v]"),function(a){var page=a.getAttribute("data-v");a.classList.toggle("on",page===v||(page==="modele"&&v==="detaliu")||(page==="service"&&v==="service-piese"))});
+    [].forEach.call(document.querySelectorAll(".menu-dropdown[open]"),function(d){d.open=false});
+    document.title=v==="detaliu"?all[productIndex].titlu+" – Amintiri Feroviare":TITLES[v];
     var t=(h&&h!==v)?document.getElementById(h):null;
     if(t)t.scrollIntoView();else window.scrollTo(0,0);
   }
