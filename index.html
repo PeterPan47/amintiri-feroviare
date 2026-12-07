@@ -185,6 +185,11 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 .pagehead .crumb{font-size:14px;color:#e0e0e0}.pagehead .crumb a{text-decoration:none}.pagehead .crumb a:hover{text-decoration:underline}
 .pagehead h1{font-size:clamp(36px,6vw,60px);max-width:none;margin:8px 0 10px}
 .pagehead p{margin:0;color:#f0f0f0;max-width:60ch}
+#v-service-piese .pagehead,#v-modele .pagehead,#v-distribuitori .pagehead{min-height:232px}
+#v-modele .pagehead p,#v-distribuitori .pagehead p{max-width:none}
+@media(max-width:1000px){
+  #v-service-piese .pagehead,#v-modele .pagehead,#v-distribuitori .pagehead{min-height:271px}
+}
 .pagehead .strip{height:10px}
 .band img{width:min(360px,100%);aspect-ratio:3/2;object-fit:cover;border-radius:10px}
 .toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:40px 0 26px}
@@ -206,6 +211,13 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 .service-parts-content h2{display:block;margin:0;font-size:clamp(28px,3vw,36px)}
 .service-parts-content p{margin:14px 0 22px;color:var(--mut)}
 .service-parts-content .btn{margin-top:0}
+.distributors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin:40px 0}
+.distributor-card{display:flex;min-height:220px;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:26px;background:linear-gradient(to bottom,#f8f8f8,#ededed);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-align:center;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.distributor-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,22,26,.16)}
+.distributor-card img{width:min(280px,100%);height:100px;object-fit:contain}
+.distributor-card img.hgd-logo{object-fit:contain;object-position:center}
+.distributor-name{font-size:18px;font-weight:700}
+.distributor-card span{font-weight:600;color:var(--acc)}
 @media(max-width:760px){
   .service-parts{grid-template-columns:minmax(0,1fr)}
   .service-parts-image img{height:auto;min-height:0;aspect-ratio:16/9}
@@ -230,7 +242,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   </div>
 </header>
 <nav class="menu"><div class="wrap">
-  <a href="#acasa" data-v="acasa">Acasă</a><a href="#aparitii">News</a><a href="#anunturi">Anunțuri și comunicate</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane">Vagoane</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb</a></div></details><a href="#contact">Contact</a>
+  <a href="#acasa" data-v="acasa">Acasă</a><a href="#news">News</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane-calatori">Vagoane de călători</a><a href="#produse-vagoane-marfa">Vagoane de marfă</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb și accesorii</a></div></details><a href="#distribuitori" data-v="distribuitori">Distribuitori autorizați</a><a href="#contact">Contact</a>
 </div></nav>
 
 <!-- ============ PAGINA: ACASĂ ============ -->
@@ -247,7 +259,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
 
-  <main class="wrap">
+  <main class="wrap" id="news">
     <section id="aparitii">
       <h2>Ultimele apariții</h2>
       <div id="aparitii-lista" class="lista"></div>
@@ -317,7 +329,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
     <section>
       <div class="endcta">
         <div><h3>Ai nevoie de piese de schimb?</h3><p>Descoperă oferta de accesorii și piese pentru modelism feroviar.</p></div>
-        <a class="btn" href="#service-piese">Piese de schimb</a>
+        <a class="btn" href="#service-piese">Piese de schimb și accesorii</a>
       </div>
     </section>
   </div>
@@ -327,8 +339,8 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-service-piese" hidden>
   <section class="pagehead">
     <div class="wrap">
-      <div class="crumb"><a href="#acasa">Acasă</a> / <a href="#service">Service</a> / Piese de schimb</div>
-      <h1>Piese de schimb</h1>
+      <div class="crumb"><a href="#acasa">Acasă</a> / <a href="#service">Service</a> / Piese de schimb și accesorii</div>
+      <h1>Piese de schimb și accesorii</h1>
       <p>Accesorii și piese de schimb pentru pasionații de modelism feroviar.</p>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
@@ -338,10 +350,63 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
       <div class="service-parts">
         <div class="service-parts-image"><img src="assets/img/service.png" alt="Atelier de reparații pentru modele feroviare" loading="lazy"></div>
         <div class="service-parts-content">
-          <h2>Piese pentru modelele tale</h2>
+          <h2>Piese de schimb și accesorii</h2>
           <p>Consultă oferta de piese de schimb și accesorii disponibilă la Craft &amp; Hobby.</p>
-          <a class="btn" href="https://www.craftandhobby.ro/en/shop/browse/c/3/accesorii-si-piese-de-schimb" target="_blank" rel="noopener">Vezi piesele de schimb</a>
+          <a class="btn" href="https://www.craftandhobby.ro/en/shop/browse/c/3/accesorii-si-piese-de-schimb" target="_blank" rel="noopener">Vezi piesele de schimb și accesoriile</a>
         </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ PAGINA: DISTRIBUITORI ============ -->
+<div id="v-distribuitori" hidden>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#acasa">Acasă</a> / Distribuitori autorizați</div>
+      <h1>Distribuitori autorizați</h1>
+      <p>Descoperă magazinele din România de unde poți găsi modele Amintiri Feroviare.</p>
+    </div>
+    <div class="strip"><i></i><i></i><i></i></div>
+  </section>
+  <div class="wrap">
+    <section>
+      <div class="distributors-grid">
+        <a class="distributor-card" href="https://www.craftandhobby.ro/" target="_blank" rel="noopener">
+          <img src="https://www.craftandhobby.ro/_custom_content/logo/logo.jpg" alt="Craft &amp; Hobby">
+          <strong class="distributor-name">Craft &amp; Hobby</strong>
+          <span>Vizitează magazinul</span>
+        </a>
+        <a class="distributor-card" href="https://www.hgd.ro" target="_blank" rel="noopener">
+          <img class="hgd-logo" src="https://www.hgd.ro/BG/HGD.jpg" alt="HGD Hobby Center">
+          <strong class="distributor-name">HGD</strong>
+          <span>Vizitează magazinul</span>
+        </a>
+        <a class="distributor-card" href="https://hobbymag.ro" target="_blank" rel="noopener">
+          <img src="https://hobbymag.ro/wp-content/uploads/2026/02/logo_shop_lrg.png" alt="HobbyMAG">
+          <strong class="distributor-name">HobbyMAG</strong>
+          <span>Vizitează magazinul</span>
+        </a>
+        <a class="distributor-card" href="https://hobbyzone.ro" target="_blank" rel="noopener">
+          <img src="https://hobbyzone.ro/web_personalizare/template/imagini/logo-header.png" alt="Hobbyzone">
+          <strong class="distributor-name">Hobbyzone</strong>
+          <span>Vizitează magazinul</span>
+        </a>
+        <a class="distributor-card" href="https://magazinulcolectionarului.ro" target="_blank" rel="noopener">
+          <img src="https://media.magazinulcolectionarului.ro/media/logo/default/Group_25.png" alt="Magazinul Colecționarului">
+          <strong class="distributor-name">Magazinul Colecționarului</strong>
+          <span>Vizitează magazinul</span>
+        </a>
+        <a class="distributor-card" href="https://www.modelshop.ro/trenulete-electrice-ho" target="_blank" rel="noopener">
+          <img src="https://www.modelshop.ro/image/catalog/model_shop_logo_nb.png" alt="Modelshop">
+          <strong class="distributor-name">Modelshop</strong>
+          <span>Vizitează magazinul</span>
+        </a>
+        <a class="distributor-card" href="https://trennet.ro" target="_blank" rel="noopener">
+          <img src="https://trennet.ro/wp-content/uploads/2019/05/logo_Trennet-2-visiniu-transparent-sec-1400x268.png" alt="Trennet">
+          <strong class="distributor-name">Trennet</strong>
+          <span>Vizitează magazinul</span>
+        </a>
       </div>
     </section>
   </div>
@@ -394,7 +459,7 @@ window.SITE = {
      - Fiecare obiect de mai jos devine un card în pagina „Modele”.
      - Copiază șablonul pentru fiecare model nou și adaugă-l între obiectele din listă;
        păstrează virgula după fiecare obiect, mai puțin după ultimul.
-     - tip: "Locomotive", "Vagoane" sau "Seturi".
+     - tip: "Locomotive", "Vagoane de călători", "Vagoane de marfă" sau "Seturi".
      - „eticheta” este opțională; completeaz-o doar dacă vrei modelul și în sliderul de pe prima pagină.
      - „poza”, „descriere”, „link”, „epoca”, „scara” și „nem” sunt opționale.
      - Pune poza în assets/img/locos/ și copiază calea exactă. Orice câmp necompletat se omite.
@@ -627,7 +692,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de tipul AVA200 modernizat",
       ref: "20018",
       epoca: "Epoca VI",
@@ -638,7 +703,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de tipul AVA200 modernizat",
       ref: "20017",
       epoca: "Epoca VI",
@@ -649,7 +714,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de tipul AVA200 salon",
       ref: "20029",
       epoca: "Epoca VI",
@@ -660,7 +725,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de tipul AVA200 salon",
       ref: "20030",
       epoca: "Epoca VI",
@@ -671,7 +736,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de tipul AVA200 salon",
       ref: "20031",
       epoca: "Epoca VI",
@@ -682,7 +747,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de tipul AVA200 salon",
       ref: "20007",
       epoca: "Epoca VI",
@@ -693,7 +758,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de tipul AVA200 salon",
       ref: "20061",
       epoca: "Epoca VI",
@@ -704,7 +769,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon Bord Restaurant tip Wrmz 88-96",
       ref: "20103",
       epoca: "Epoca VI",
@@ -715,7 +780,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de clasa I-a tip Y/B-70 A",
       ref: "22003",
       epoca: "Epoca V",
@@ -726,7 +791,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de clasa II-a tip Y/B-70 B",
       ref: "22004",
       epoca: "Epoca V",
@@ -737,7 +802,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon mixt de clasa I/II tip Y/B-70 AB",
       ref: "22007",
       epoca: "Epoca V",
@@ -748,7 +813,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de dormit tip T2s",
       ref: "20052",
       epoca: "Epoca VI",
@@ -759,7 +824,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de călători",
       titlu: "Vagon de dormit tip T2s",
       ref: "20053",
       epoca: "Epoca VI",
@@ -770,7 +835,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon de marfă pe două osii",
       ref: "22050",
       epoca: "Epoca III",
@@ -781,7 +846,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon de marfă pe două osii",
       ref: "22051",
       epoca: "Epoca III",
@@ -792,7 +857,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon de marfă pe două osii",
       ref: "22052",
       epoca: "Epoca III",
@@ -803,7 +868,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon de marfă pe două osii",
       ref: "22053",
       epoca: "Epoca III",
@@ -814,7 +879,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon de marfă cu șase osii tip Salmmp",
       ref: "22100",
       epoca: "Epoca V",
@@ -825,7 +890,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon de marfă cu șase osii tip Salmmp",
       ref: "22101",
       epoca: "Epoca V",
@@ -836,7 +901,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon transport containere de tipul Sgns",
       ref: "30050",
       epoca: "Epoca VI",
@@ -847,7 +912,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon transport containere de tipul Sgns",
       ref: "30051",
       epoca: "Epoca VI",
@@ -858,7 +923,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon transport containere de tipul Sgns",
       ref: "30052",
       epoca: "Epoca VI",
@@ -869,7 +934,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon cisterna de tipul Zagkks",
       ref: "30006",
       epoca: "Epoca VI",
@@ -880,7 +945,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon cisterna de tipul Zagkks",
       ref: "30013",
       epoca: "Epoca VI",
@@ -891,7 +956,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon de tipul Ggs cu pereti de scandura",
       ref: "EX20952",
       epoca: "Epoca IV",
@@ -902,7 +967,7 @@ window.SITE = {
       buton: "Cumpără"
     },
     {
-      tip: "Vagoane",
+      tip: "Vagoane de marfă",
       titlu: "Vagon de tipul Ggs cu pereti de scandura",
       ref: "EX20959",
       epoca: "Epoca IV",
@@ -1031,7 +1096,7 @@ window.SITE = {
   /* ---- MODELE: filtre + căutare ---- */
   var tip="Toate",q="";
   function tipuri(){
-    var t=["Toate"],preferred=["Locomotive","Vagoane","Seturi"];
+    var t=["Toate"],preferred=["Locomotive","Vagoane de călători","Vagoane de marfă","Seturi"];
     preferred.forEach(function(name){if(all.some(function(m){return m.tip===name}))t.push(name)});
     all.forEach(function(m){if(m.tip&&t.indexOf(m.tip)<0)t.push(m.tip)});
     return t;
@@ -1039,7 +1104,7 @@ window.SITE = {
   function drawModele(){
     $("filtre").innerHTML=tipuri().map(function(t){return'<button type="button" class="'+(t===tip?"on":"")+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
     var list=all.filter(function(m){
-      if(tip!=="Toate"&&m.tip!==tip)return false;
+      if(tip==="Vagoane"?m.tip.indexOf("Vagoane ")!==0:tip!=="Toate"&&m.tip!==tip)return false;
       if(!q)return true;
       return[m.titlu,m.ref,m.epoca,m.tip].join(" ").toLowerCase().indexOf(q)>-1});
     $("numar").textContent=list.length+(list.length===1?" model":" modele");
@@ -1077,9 +1142,9 @@ window.SITE = {
   bindImgs();drawModele();
 
   /* ---- pagini (după #) ---- */
-  var TITLES={acasa:"Amintiri Feroviare – Modele feroviare în scara H0",modele:"Produse – Amintiri Feroviare",detaliu:"Detalii produs – Amintiri Feroviare",service:"Service – Amintiri Feroviare","service-piese":"Piese de schimb – Amintiri Feroviare",arhiva:"Arhivă – Amintiri Feroviare"};
-  var categoryRoutes={"produse-locomotive":"Locomotive","produse-vagoane":"Vagoane","produse-seturi":"Seturi"};
-  var categoryHashes={"Locomotive":"produse-locomotive","Vagoane":"produse-vagoane","Seturi":"produse-seturi"};
+  var TITLES={acasa:"Amintiri Feroviare – Modele feroviare în scara H0",modele:"Produse – Amintiri Feroviare",detaliu:"Detalii produs – Amintiri Feroviare",service:"Service – Amintiri Feroviare","service-piese":"Piese de schimb și accesorii – Amintiri Feroviare",distribuitori:"Distribuitori autorizați – Amintiri Feroviare",arhiva:"Arhivă – Amintiri Feroviare"};
+  var categoryRoutes={"produse-locomotive":"Locomotive","produse-vagoane":"Vagoane","produse-vagoane-calatori":"Vagoane de călători","produse-vagoane-marfa":"Vagoane de marfă","produse-seturi":"Seturi"};
+  var categoryHashes={"Locomotive":"produse-locomotive","Vagoane":"produse-vagoane","Vagoane de călători":"produse-vagoane-calatori","Vagoane de marfă":"produse-vagoane-marfa","Seturi":"produse-seturi"};
   var cur="acasa",currentProductIndex=-1;
   function renderProductDetail(index){
     var m=all[index],nem=(m.nem||[]).map(badge).join("");
@@ -1105,7 +1170,7 @@ window.SITE = {
     if(productMatch)currentProductIndex=Number(productMatch[1]);
     var productIndex=currentProductIndex;
     var validProduct=productMatch&&productIndex>=0&&productIndex<all.length;
-    var v=(h==="modele"||category)?"modele":(validProduct?"detaliu":(h==="service"||h==="service-piese"||h==="arhiva")?h:(h==="contact"?cur:"acasa"));
+    var v=(h==="modele"||category)?"modele":(validProduct?"detaliu":(h==="service"||h==="service-piese"||h==="distribuitori"||h==="arhiva")?h:(h==="contact"?cur:"acasa"));
     if(v==="modele"){
       tip=category||"Toate";
       q="";
@@ -1114,7 +1179,7 @@ window.SITE = {
     }
     if(v==="detaliu")renderProductDetail(productIndex);
     cur=v;
-    ["acasa","modele","detaliu","service","service-piese","arhiva"].forEach(function(n){$("v-"+n).hidden=(n!==v)});
+    ["acasa","modele","detaliu","service","service-piese","distribuitori","arhiva"].forEach(function(n){$("v-"+n).hidden=(n!==v)});
     [].forEach.call(document.querySelectorAll("[data-v]"),function(a){var page=a.getAttribute("data-v");a.classList.toggle("on",page===v||(page==="modele"&&v==="detaliu")||(page==="service"&&v==="service-piese"))});
     [].forEach.call(document.querySelectorAll(".menu-dropdown[open]"),function(d){d.open=false});
     document.title=v==="detaliu"?all[productIndex].titlu+" – Amintiri Feroviare":TITLES[v];
