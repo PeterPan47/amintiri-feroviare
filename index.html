@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-if (location.pathname === "/admin/") history.replaceState(null, "", "/admin" + location.search + location.hash);
+(function(){
+  var path=location.pathname,adminMatch=/^(.*)\/admin\/?$/i.exec(path),basePath;
+  if(adminMatch)basePath=adminMatch[1];
+  else if(/\/index\.html$/i.test(path))basePath=path.replace(/\/index\.html$/i,"");
+  else if(path.endsWith("/"))basePath=path.replace(/\/+$/,"");
+  else basePath=path.slice(0,path.lastIndexOf("/"));
+  window.SITE_BASE_PATH=basePath;
+  if(adminMatch){
+    var canonical=(basePath||"")+"/admin";
+    if(path!==canonical)history.replaceState(null,"",canonical+location.search+location.hash);
+  }
+})();
 </script>
 <title>Amintiri Feroviare – Modele feroviare în scara H0</title>
 <meta name="description" content="Amintiri Feroviare: modele feroviare românești în scara H0 1:87. Ultimele apariții, anunțuri, comunicate oficiale și catalogul 2026.">
@@ -303,7 +314,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   </div>
 </header>
 <nav class="menu"><div class="wrap">
-  <a href="#acasa" data-v="acasa">Acasă</a><a href="#news">News</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane-calatori">Vagoane de călători</a><a href="#produse-vagoane-marfa">Vagoane de marfă</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb și accesorii</a></div></details><a href="#distribuitori" data-v="distribuitori">Distribuitori autorizați</a><a href="#contact">Contact</a>
+  <a href="#acasa" data-v="acasa">Acasă</a><a href="#news">News</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane-calatori">Vagoane de călători</a><a href="#produse-vagoane-marfa">Vagoane de marfă</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb și accesorii</a></div></details><a href="#distribuitori" data-v="distribuitori">Distribuitori autorizați</a><a href="#contact">Contact</a><a href="#admin" id="admin-link" data-v="admin" hidden>ADMIN</a>
 </div></nav>
 <div id="catalog-sync-alert" class="wrap catalog-sync-alert" role="alert" hidden></div>
 
@@ -327,7 +338,6 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
     <section id="aparitii">
       <h2>Ultimele apariții</h2>
       <div id="aparitii-lista" class="lista"></div>
-      <div id="legenda"></div>
     </section>
     <section id="anunturi">
       <h2>Anunțuri și comunicate</h2>
@@ -496,7 +506,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-autentificare" hidden>
   <section class="pagehead">
     <div class="wrap">
-      <div class="crumb"><a href="/">Acasă</a> / Administrare</div>
+      <div class="crumb"><a href="./">Acasă</a> / Administrare</div>
       <h1>Conectare</h1>
       <p>Acces doar pentru conturile de administrator configurate pentru site.</p>
     </div>
@@ -516,7 +526,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-admin" hidden>
   <section class="pagehead">
     <div class="wrap">
-      <div class="crumb"><a href="/">Acasă</a> / Administrare</div>
+      <div class="crumb"><a href="./">Acasă</a> / Administrare</div>
       <h1>Mod ADMIN</h1>
       <p>Gestionează produsele și caracteristicile afișate în catalog.</p>
     </div>
@@ -538,6 +548,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
       <label>Încarcă fotografie<input name="pozaFisier" type="file" accept="image/*"></label>
       <label>Link produs<input name="link" type="url" placeholder="https://..."></label>
       <label class="admin-check"><input name="noutate" type="checkbox"> Include în „Ultimele apariții” ca Noutate 2026</label>
+      <label class="admin-check"><input name="noutate2027" type="checkbox"> Include în „Ultimele apariții” ca Noutate 2027</label>
       <fieldset><legend>Caracteristici</legend><div id="product-tags-editor" class="admin-tag-options"></div></fieldset>
       <div class="admin-actions">
         <button class="btn" type="submit">Salvează produsul</button>
@@ -584,6 +595,7 @@ window.SITE = {
     { id: "epoca-iv", eticheta: "Epoca IV" },
     { id: "epoca-v", eticheta: "Epoca V" },
     { id: "epoca-vi", eticheta: "Epoca VI" },
+    { id: "mtc21", eticheta: "MTC21", descriere: "Interfață pentru decodor MTC21", icon: "chip" },
     { id: "nem-651", eticheta: "NEM 651", descriere: "Interfață digitală cu 6 poli", icon: "chip" },
     { id: "nem-652", eticheta: "NEM 652", descriere: "Interfață digitală cu 8 poli", icon: "chip" },
     { id: "nem-658", eticheta: "PluX22", descriere: "Interfață PluX (NEM 658)", icon: "chip" },
@@ -1289,7 +1301,7 @@ window.SUPABASE_CONFIG = {
     var tag=TAG_LIBRARY[id],label=tag.t.toLowerCase();
     TAG_BY_LABEL[label]=id;
     if(id.indexOf("nem-")===0)NEM[id.slice(4)]=tag;
-    else if(["dcc","dc","lumini","sunet"].indexOf(id)>-1)NEM[id]=tag;
+    else if(["dcc","dc","lumini","sunet","mtc21"].indexOf(id)>-1)NEM[id]=tag;
   });
   function svg(n){var icon=ICON[n.i];return icon?'<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>':""}
   function badge(c){var n=NEM[String(c).toLowerCase()];return n?'<b title="'+esc(n.d)+'">'+svg(n)+esc(n.t)+'</b>':'<b>'+esc(c)+'</b>'}
@@ -1359,9 +1371,7 @@ window.SUPABASE_CONFIG = {
     showSlide(0);
     startSlider();
   }
-  var used={};ap.forEach(function(m){productTags(m).forEach(function(id){var k=id.indexOf("nem-")===0?id.slice(4):id;if(NEM[k])used[k]=1})});
-  var uk=Object.keys(used);
-  if(uk.length)$("legenda").innerHTML='<div class="legend"><strong>Simboluri:</strong>'+uk.map(function(k){return'<span><span class="nem" style="margin:0"><b>'+svg(NEM[k])+esc(NEM[k].t)+'</b></span>'+esc(NEM[k].d)+'</span>'}).join("")+'</div>';
+
 
   /* ---- ACASĂ: anunțuri ---- */
   var an=S.anunturi||[];
@@ -1395,20 +1405,26 @@ window.SUPABASE_CONFIG = {
   $("cauta").addEventListener("input",function(){q=this.value.trim().toLowerCase();drawModele()});
   var loginForm=$("login-form"),productForm=$("product-form"),editingProduct=-1;
   var adminMessage=$("admin-message"),loginMessage=$("login-message");
+  productForm.elements.noutate.addEventListener("change",function(){if(this.checked)productForm.elements.noutate2027.checked=false});
+  productForm.elements.noutate2027.addEventListener("change",function(){if(this.checked)productForm.elements.noutate.checked=false});
   function setMessage(node,text,error){
     node.textContent=text||"";
     node.classList.toggle("error",Boolean(error));
   }
   function isAdminPath(){
-    return location.pathname.replace(/\/+$/,"").toLowerCase()==="/admin";
+    return /(?:^|\/)admin\/?$/i.test(location.pathname);
+  }
+  function siteBasePath(){
+    return String(window.SITE_BASE_PATH||"").replace(/\/+$/,"");
   }
   function navigateToAdmin(){
     if(/^https?:$/.test(location.protocol)&&!isAdminPath()){
-      history.replaceState(null,"","/admin"+location.search);
+      history.replaceState(null,"",siteBasePath()+"/admin"+location.search);
     }
     route();
   }
   function updateAuthControls(){
+    $("admin-link").hidden=!isAdmin();
     $("logout-button").hidden=!isAdmin();
     $("new-product").disabled=Boolean(catalogSyncError);
     $("save-catalog").disabled=Boolean(catalogSyncError);
@@ -1440,6 +1456,7 @@ window.SUPABASE_CONFIG = {
     fields.poza.value=m.poza||"";
     fields.link.value=m.link||"";
     fields.noutate.checked=m.eticheta==="Noutate 2026";
+    fields.noutate2027.checked=m.eticheta==="Noutate 2027";
     var selected=productTags(m);
     $("product-tags-editor").innerHTML=Object.keys(TAG_LIBRARY).map(function(id){
       return'<label><input type="checkbox" name="productTag" value="'+esc(id)+'"'+(selected.indexOf(id)>-1?' checked':"")+'>'+esc(TAG_LIBRARY[id].t)+'</label>';
@@ -1566,6 +1583,7 @@ window.SUPABASE_CONFIG = {
         etichete:tags
       };
       if(fields.noutate.checked)product.eticheta="Noutate 2026";
+      if(fields.noutate2027.checked)product.eticheta="Noutate 2027";
       if(editingProduct<0)all.unshift(product);
       else all[editingProduct]=product;
       S.modele=all;
@@ -1639,6 +1657,9 @@ window.SUPABASE_CONFIG = {
   }
   function route(){
     var h=(location.hash||"").replace(/^#/,"");
+    if(isAdminPath()&&h&&h!=="admin"&&h!=="autentificare"){
+      history.replaceState(null,"",siteBasePath()+"/"+location.search+"#"+h);
+    }
     if(!isAdminPath()&&(h==="admin"||h==="autentificare")&&/^https?:$/.test(location.protocol)){
       navigateToAdmin();
       return;

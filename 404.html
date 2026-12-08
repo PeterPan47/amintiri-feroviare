@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Se încarcă Amintiri Feroviare…</title>
+</head>
+<body>
+<script>
+(function(){
+  var adminRoute=/^(.*)\/admin\/?$/i.exec(location.pathname);
+  if(!adminRoute){
+    document.body.textContent="Pagina nu a fost găsită.";
+    return;
+  }
+  fetch((adminRoute[1]||"")+"/index.html").then(function(response){
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    return response.text();
+  }).then(function(html){
+    document.open();
+    document.write(html);
+    document.close();
+  }).catch(function(){
+    document.body.textContent="Panoul ADMIN nu s-a putut încărca. Reîncarcă pagina.";
+  });
+})();
+</script>
+</body>
+</html>

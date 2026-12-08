@@ -53,10 +53,10 @@ Nu există un pas separat de instalare sau pornire. După editarea și salvarea 
 
 Datele inițiale sunt în blocul `window.SITE` din `index.html`. După configurarea Supabase, catalogul de produse salvat acolo este folosit pe site și poate fi actualizat din modul ADMIN.
 
-- **Produse:** din ADMIN poți adăuga, edita și elimina produse, încărca o fotografie, edita descrierile și bifa caracteristicile. Epoca, scara și caracteristicile tehnice sunt afișate împreună; „Noutate 2026” rămâne un indicator separat pentru sliderul de pe prima pagină.
+- **Produse:** din ADMIN poți adăuga, edita și elimina produse, încărca o fotografie, edita descrierile și bifa caracteristicile, inclusiv MTC21 (decodor). Epoca, scara și caracteristicile tehnice sunt afișate împreună; „Noutate 2026” și „Noutate 2027” sunt indicatori separați pentru sliderul de pe prima pagină.
 - **Date inițiale:** în lista `modele`, fiecare obiect reprezintă un card. Proprietatea `etichete` păstrează selecția completă a caracteristicilor; dacă lipsește, etichetele existente sunt generate din `epoca`, `scara` și `nem`.
 - **Descriere extinsă:** `descriere` este textul scurt de pe card. `descriereDetaliata`, dacă este prezentă ca listă de paragrafe, se afișează în pagina „Detalii”; altfel se folosește descrierea scurtă.
-- **Apariții pe prima pagină:** proprietatea `eticheta: "Noutate 2026"` include modelul în sliderul „Ultimele apariții”, care afișează maximum primele trei modele etichetate.
+- **Apariții pe prima pagină:** proprietatea `eticheta` poate fi `"Noutate 2026"` sau `"Noutate 2027"` și include modelul în sliderul „Ultimele apariții”, care afișează maximum primele trei modele etichetate.
 - **Anunțuri:** actualizează lista `anunturi` din același bloc.
 - **Contact:** datele pentru email, telefon, adresă și canalul WhatsApp sunt în proprietatea `contact`.
 - **Catalog și arhivă:** coperta și PDF-ul trebuie să existe la căile specificate în date și în folderul `catalog/`.
@@ -84,7 +84,7 @@ Fotografiile încărcate prin ADMIN sunt stocate în bucket-ul public `product-i
    ```
 
 4. În `index.html`, completează `window.SUPABASE_CONFIG` cu **Project URL** și cheia **publishable** (sau legacy `anon`) din setările proiectului. Aceste valori sunt folosite în browser și nu se injectează automat când legi proiectul Supabase la un branch GitHub. Nu introduce niciodată cheia secretă `service_role`/`sb_secret` în site.
-5. Publică site-ul pe HTTPS și adaugă domeniul în configurația URL/CORS a proiectului Supabase. Panoul nu apare în navigația publică: administratorul îl accesează direct la `/admin`, apoi se autentifică. Adaugă regula de rewrite pentru hosting din `.htaccess` (Apache) sau `_redirects` (Netlify), astfel încât ruta să servească `index.html`. Reautentifică utilizatorul după schimbarea rolului.
+5. Publică site-ul pe HTTPS și adaugă domeniul în configurația URL/CORS a proiectului Supabase. Panoul nu apare în navigația publică: administratorul îl accesează direct la `/admin`, apoi se autentifică. Cât timp sesiunea ADMIN este validă, linkul **ADMIN** apare în navigație pentru a reveni la panou. Pentru GitHub Pages, păstrează `404.html` în rădăcina site-ului; acesta încarcă pagina principală pentru ruta `/admin`, inclusiv pe un site de proiect precum `/amintiri-feroviare/admin`. Pentru Apache sau Netlify, folosește regulile de rewrite din `.htaccess` sau `_redirects`. Reautentifică utilizatorul după schimbarea rolului.
 
 Ruta `/admin` nu este un secret și poate fi accesată de oricine; contul și politicile RLS din Supabase sunt cele care protejează operațiile de administrare. Site-ul poate fi previzualizat fără configurare, dar autentificarea, salvarea comună și încărcarea fotografiilor nu sunt disponibile până când proiectul Supabase nu este configurat. Catalogul este public pentru citire; drepturile de scriere sunt verificate de RLS în baza de date, nu doar ascunse în interfață.
 
