@@ -1153,7 +1153,10 @@ window.SITE = {
 </script>
 
 <script>
-window.SUPABASE_CONFIG = { url: "", anonKey: "" };
+window.SUPABASE_CONFIG = {
+  url: "https://rbpkqyqdmtekgxvdqrpn.supabase.co",
+  anonKey: "sb_publishable_zpYJO7j6_OBVkkgHGKbLtw_Td8NlTBl"
+};
 </script>
 
 <script>
@@ -1453,7 +1456,7 @@ window.SUPABASE_CONFIG = { url: "", anonKey: "" };
   loginForm.addEventListener("submit",async function(e){
     e.preventDefault();
     setMessage(loginMessage,"");
-    if(!supabaseReady){setMessage(loginMessage,"Autentificarea nu este configurată. Completează configurația Supabase conform ghidului.",true);return}
+    if(!supabaseReady){setMessage(loginMessage,"Autentificarea nu este configurată. Completează Project URL și cheia publishable/anon în window.SUPABASE_CONFIG din index.html.",true);return}
     var submit=loginForm.querySelector('button[type="submit"]');
     submit.disabled=true;
     try{
@@ -1581,7 +1584,7 @@ window.SUPABASE_CONFIG = { url: "", anonKey: "" };
   renderAdminProducts();
   if(catalogSyncError)console.warn("Se afișează catalogul local deoarece sincronizarea online a eșuat.");
   if(catalogSyncError&&adminMessage)setMessage(adminMessage,"Catalogul online nu s-a putut încărca: "+catalogSyncError,true);
-  if(!supabaseReady)setMessage(loginMessage,"Autentificarea ADMIN necesită configurarea Supabase.");
+  if(!supabaseReady)setMessage(loginMessage,"Autentificarea ADMIN necesită Project URL și cheia publică Supabase în index.html.");
   [].forEach.call(document.querySelectorAll(".menu-submenu"),function(menu){
     menu.addEventListener("click",function(e){
       var link=e.target.closest&&e.target.closest("a");

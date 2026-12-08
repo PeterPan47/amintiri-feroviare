@@ -83,7 +83,7 @@ Fotografiile încărcate prin ADMIN sunt stocate în bucket-ul public `product-i
    where email = 'admin@exemplu.ro';
    ```
 
-4. În `index.html`, completează `window.SUPABASE_CONFIG` cu **Project URL** și **anon/public key** din setările proiectului. Nu introduce niciodată cheia `service_role` în site.
+4. În `index.html`, completează `window.SUPABASE_CONFIG` cu **Project URL** și cheia **publishable** (sau legacy `anon`) din setările proiectului. Aceste valori sunt folosite în browser și nu se injectează automat când legi proiectul Supabase la un branch GitHub. Nu introduce niciodată cheia secretă `service_role`/`sb_secret` în site.
 5. Publică site-ul pe HTTPS și adaugă domeniul în configurația URL/CORS a proiectului Supabase. Panoul nu apare în navigația publică: administratorul îl accesează direct la `/admin`, apoi se autentifică. Adaugă regula de rewrite pentru hosting din `.htaccess` (Apache) sau `_redirects` (Netlify), astfel încât ruta să servească `index.html`. Reautentifică utilizatorul după schimbarea rolului.
 
 Ruta `/admin` nu este un secret și poate fi accesată de oricine; contul și politicile RLS din Supabase sunt cele care protejează operațiile de administrare. Site-ul poate fi previzualizat fără configurare, dar autentificarea, salvarea comună și încărcarea fotografiilor nu sunt disponibile până când proiectul Supabase nu este configurat. Catalogul este public pentru citire; drepturile de scriere sunt verificate de RLS în baza de date, nu doar ascunse în interfață.
