@@ -4,9 +4,9 @@ Acest ghid explică pe înțelesul tuturor cum să obții o copie a site-ului, s
 
 ## Pe scurt
 
-- Site-ul este o pagină statică: **nu necesită instalare de aplicații, `npm`, compilare sau server web**.
+- Site-ul are interfață statică: **nu necesită `npm` sau compilare**. Administrarea online folosește opțional Supabase pentru autentificare și salvarea catalogului.
 - Pagina principală este `index.html`.
-- Pentru modificări de conținut folosește secțiunea `window.SITE` din `index.html`.
+- Produsele pot fi gestionate din modul ADMIN după configurarea Supabase; datele inițiale sunt în `window.SITE` din `index.html`.
 - Păstrează alături de pagină folderele `assets/` și `catalog/`; conțin imaginile și fișierele PDF folosite de site.
 
 ## 1. Obține o copie a proiectului
@@ -51,10 +51,12 @@ Nu există un pas separat de instalare sau pornire. După editarea și salvarea 
 
 ### Conținutul site-ului
 
-În versiunea actuală, datele principale sunt în blocul `window.SITE` din `index.html`. Caută această expresie în editor pentru a ajunge la configurarea modelelor, anunțurilor, contactului și catalogului.
+Datele inițiale sunt în blocul `window.SITE` din `index.html`. După configurarea Supabase, catalogul de produse salvat acolo este folosit pe site și poate fi actualizat din modul ADMIN.
 
-- **Modele:** în lista `modele`, fiecare obiect reprezintă un card din pagina „Modele”. Completează titlul, referința, epoca, scara, descrierea, poza și linkul când sunt disponibile.
-- **Apariții pe prima pagină:** adaugă `eticheta: "Noutate 2026"` unui model pentru a-l include în sliderul „Ultimele apariții”. Sliderul afișează maximum primele trei modele etichetate.
+- **Produse:** din ADMIN poți adăuga, edita și elimina produse, încărca o fotografie, edita descrierile și bifa caracteristicile. Epoca, scara și caracteristicile tehnice sunt afișate împreună; „Noutate 2026” rămâne un indicator separat pentru sliderul de pe prima pagină.
+- **Date inițiale:** în lista `modele`, fiecare obiect reprezintă un card. Proprietatea `etichete` păstrează selecția completă a caracteristicilor; dacă lipsește, etichetele existente sunt generate din `epoca`, `scara` și `nem`.
+- **Descriere extinsă:** `descriere` este textul scurt de pe card. `descriereDetaliata`, dacă este prezentă ca listă de paragrafe, se afișează în pagina „Detalii”; altfel se folosește descrierea scurtă.
+- **Apariții pe prima pagină:** proprietatea `eticheta: "Noutate 2026"` include modelul în sliderul „Ultimele apariții”, care afișează maximum primele trei modele etichetate.
 - **Anunțuri:** actualizează lista `anunturi` din același bloc.
 - **Contact:** datele pentru email, telefon, adresă și canalul WhatsApp sunt în proprietatea `contact`.
 - **Catalog și arhivă:** coperta și PDF-ul trebuie să existe la căile specificate în date și în folderul `catalog/`.
@@ -67,9 +69,28 @@ Nu există un pas separat de instalare sau pornire. După editarea și salvarea 
 
 Copiază fotografia în folderul potrivit și folosește în `index.html` calea relativă exactă, de exemplu `assets/img/locos/numele-pozei.jpg`. Pe hosting, literele mari și mici din numele fișierului pot conta.
 
+Fotografiile încărcate prin ADMIN sunt stocate în bucket-ul public `product-images` din Supabase. Catalogul însuși este public, dar modificarea lui și încărcarea imaginilor sunt protejate de politici RLS.
+
+### Configurarea modului ADMIN (Supabase)
+
+1. Creează un proiect Supabase și rulează [supabase/schema.sql](./supabase/schema.sql) în **SQL Editor**.
+2. În **Authentication → Users**, creează utilizatorul administrator. Dezactivează înregistrarea publică de utilizatori.
+3. Marchează contul administrator în **SQL Editor**, înlocuind emailul:
+
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+   where email = 'admin@exemplu.ro';
+   ```
+
+4. În `index.html`, completează `window.SUPABASE_CONFIG` cu **Project URL** și **anon/public key** din setările proiectului. Nu introduce niciodată cheia `service_role` în site.
+5. Publică site-ul pe HTTPS și adaugă domeniul în configurația URL/CORS a proiectului Supabase. Panoul nu apare în navigația publică: administratorul îl accesează direct la `/admin`, apoi se autentifică. Adaugă regula de rewrite pentru hosting din `.htaccess` (Apache) sau `_redirects` (Netlify), astfel încât ruta să servească `index.html`. Reautentifică utilizatorul după schimbarea rolului.
+
+Ruta `/admin` nu este un secret și poate fi accesată de oricine; contul și politicile RLS din Supabase sunt cele care protejează operațiile de administrare. Site-ul poate fi previzualizat fără configurare, dar autentificarea, salvarea comună și încărcarea fotografiilor nu sunt disponibile până când proiectul Supabase nu este configurat. Catalogul este public pentru citire; drepturile de scriere sunt verificate de RLS în baza de date, nu doar ascunse în interfață.
+
 ### Aspectul paginii
 
-În versiunea curentă, stilurile și codul de afișare sunt incluse direct în `index.html`. Fișierele `data/continut.js`, `assets/css/style.css` și `assets/js/main.js` există în proiect, dar pagina curentă nu le încarcă. Modificările făcute doar în aceste fișiere **nu vor schimba site-ul** până când acesta nu este actualizat pentru a le folosi.
+Stilurile, codul de afișare și configurarea Supabase sunt incluse direct în `index.html`. Fișierele `assets/css/style.css` și `assets/js/main.js` nu sunt încărcate de pagina curentă; modificările făcute doar în aceste fișiere nu schimbă site-ul.
 
 ## 4. Verificări înainte de publicare
 
@@ -80,6 +101,7 @@ După orice modificare, reîncarcă `index.html` și verifică:
 3. Pagina „Arhivă” și deschiderea cataloagelor PDF.
 4. Linkurile de cumpărare, emailul, telefonul și canalul WhatsApp.
 5. Afișarea pe un ecran de telefon, dacă este posibil.
+6. După configurarea Supabase: conectarea unui cont ADMIN, adăugarea/editarea/ștergerea unui produs și afișarea modificărilor după reîncărcare.
 
 Dacă o imagine nu apare, verifică numele și calea fișierului, inclusiv extensia `.jpg`/`.png` și literele mari sau mici.
 
@@ -101,5 +123,6 @@ index.html                 Pagina principală și configurarea folosită de ea
 assets/img/                Logo-uri și imagini
 assets/img/locos/          Fotografii cu locomotive
 catalog/                   Cataloage PDF
+supabase/schema.sql        Tabelele și politicile RLS pentru administrare
 README.md                  Acest ghid
 ```

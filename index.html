@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+if (location.pathname === "/admin/") history.replaceState(null, "", "/admin" + location.search + location.hash);
+</script>
 <title>Amintiri Feroviare – Modele feroviare în scara H0</title>
 <meta name="description" content="Amintiri Feroviare: modele feroviare românești în scara H0 1:87. Ultimele apariții, anunțuri, comunicate oficiale și catalogul 2026.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,21 +41,28 @@ h1,h2,h3{margin:0;font-weight:700}
 .menu-submenu a:hover{background:#e2e2e2}
 
 /* hero gri cu locomotivă în linii fine */
-.hero{background:linear-gradient(to bottom,#4b4e53,#34373b);color:#fff;position:relative;overflow:hidden;min-height:620px}
-.hero .in{max-width:1120px;margin:auto;padding:68px 20px 310px;position:relative;z-index:2;text-align:center}
-.eyebrow{color:#e0e0e0;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+.hero{background:radial-gradient(ellipse at 78% 48%,rgba(255,255,255,.075),transparent 36%),linear-gradient(120deg,#4b4e53 0%,#34373b 72%);color:#fff;position:relative;overflow:hidden;min-height:0}
+.hero .in{max-width:1200px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(28px,5vw,72px);margin:auto;padding:0 24px;position:relative;z-index:2;text-align:left}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#e0e0e0;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--acc)}
 h1{font-size:clamp(40px,7vw,84px);line-height:1.03;letter-spacing:-.01em;margin:14px 0 20px;max-width:15ch}
-.hero h1{margin-left:auto;margin-right:auto;font-size:clamp(30px,4vw,50px);font-weight:600;color:#cecece}
-.hero h1 em{font-style:normal;color:#b8b8b8}
-.hero p{max-width:50ch;color:#f0f0f0;font-size:19px;margin:0 auto}
-.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.hero h1,.pagehead h1{width:fit-content;max-width:100%;font-family:"Barlow","Segoe UI",system-ui,sans-serif;font-size:clamp(30px,4vw,48px);font-weight:600;line-height:1.04;letter-spacing:-.035em;text-transform:uppercase;color:transparent;background:linear-gradient(90deg,#c7cbd0 0%,#c7cbd0 45%,#e1e3e6 48%,#fff 50%,#e1e3e6 52%,#c7cbd0 55%,#c7cbd0 100%);background-size:300% 100%;background-position:100% 50%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:title-shine 8s ease-in-out infinite}
+.hero h1{max-width:100%;margin:22px 0 0;font-size:clamp(36px,4.6vw,56px);line-height:1.04;letter-spacing:-.04em}
+.hero h1 em{display:block;margin-top:8px;font-style:normal;color:inherit;-webkit-text-fill-color:inherit}
+@keyframes title-shine{from{background-position:100% 50%}to{background-position:0 50%}}
+@media(prefers-reduced-motion:reduce){.hero h1,.pagehead h1{animation:none;background-position:50% 50%}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .btn{display:inline-block;padding:13px 26px;background:var(--acc);color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
+.hero .btn{display:inline-flex;align-items:center;gap:14px;margin-top:0;padding:13px 22px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.hero .btn span{font-size:20px;line-height:1;transition:transform .2s}
+.hero .btn:hover span{transform:translateX(4px)}
+.hero .btns{justify-content:flex-start;margin-top:36px}
 .btn:hover{background:var(--accd)}
 .btn.ghost{background:transparent;border:1.5px solid #c2c2c2;color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.12)}
-.loco{position:absolute;left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:min(900px,100%);height:auto;object-fit:contain;object-position:center bottom;z-index:1;opacity:.32}
-.loco .l *,.loco path.l{fill:none;stroke:#fff;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
-.loco .g *{fill:none;stroke:#c2c2c2;stroke-width:1;stroke-dasharray:3 7;vector-effect:non-scaling-stroke;opacity:.6}
-.wire{position:absolute;left:0;right:0;top:32px;height:1px;background:#c2c2c2;opacity:.5}
+.hero-visual{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1.55}
+.hero-visual::before{content:"";position:absolute;inset:7% 5%;border:1px solid rgba(255,255,255,.11);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.09),rgba(255,255,255,0) 68%)}
+.hero-visual img{position:relative;width:128%;max-width:none;height:auto;opacity:.52;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
 .strip{position:absolute;left:0;right:0;bottom:0;height:12px;display:flex;z-index:3}
 .strip i{flex:1}.strip i:nth-child(1){background:#002b7f}.strip i:nth-child(2){background:#fcd116}.strip i:nth-child(3){background:#ce1126}
 
@@ -102,8 +112,7 @@ h2 small{font-size:15px;font-weight:500;color:var(--mut)}
 #modele-grid>.card{display:flex;flex-direction:column}
 #modele-grid>.card .txt{display:flex;flex:1;flex-direction:column;align-items:flex-start}
 #modele-grid>.card .specs{margin-top:auto;padding-top:16px}
-#modele-grid>.card .specs .meta{margin-top:0}
-#modele-grid>.card .specs .nem{margin-top:8px}
+#modele-grid>.card .specs .product-tags{margin-top:0}
 #modele-grid>.card .txt .btn{align-self:flex-end;margin-top:14px}
 .product-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;width:100%;margin-top:auto;padding-top:16px}
 .product-actions .btn{margin-top:0}
@@ -120,13 +129,23 @@ h2 small{font-size:15px;font-weight:500;color:var(--mut)}
 .detail-specs{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:22px 0 0}
 .detail-specs dt{font-weight:600;color:var(--mut)}
 .detail-specs dd{margin:0}
-.detail-nem{margin-top:18px}
+.product-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.product-tag{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;background:var(--tint);color:var(--ink);padding:4px 10px;font-size:12px;font-weight:600;line-height:1.35}
+.product-tag.with-icon{background:var(--bg);border-radius:6px;padding:3px 9px 3px 7px}
+.product-tag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.detail-description{margin:0 0 22px;padding:22px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;background:linear-gradient(135deg,#fff,#ededed)}
+.detail-description .detail-kicker{display:block;margin-bottom:6px;color:var(--acc);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.detail-description .detail-heading{margin-bottom:10px}
+.detail-description p{margin:0;color:var(--mut);font-size:16px;line-height:1.7}
+.detail-description p+p{margin-top:12px}
+.detail-features{margin-top:22px;padding-top:0}
+.detail-features h3{font-size:14px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.detail-features .product-tags{margin-top:10px}
 .detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .detail-actions .btn{margin-top:0}
 .tagnew{display:inline-block;background:var(--deep);color:#fff;font-size:12px;font-weight:600;padding:3px 11px;border-radius:999px;margin-bottom:10px}
 .txt h3{font-size:21px;line-height:1.25}.feat .txt h3{font-size:30px;line-height:1.15}
 .ref{color:var(--mut);font-size:14px;margin-top:2px}.desc{color:var(--mut);margin:12px 0 0;font-size:16px}
-.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.meta span{font-size:12px;font-weight:600;background:var(--tint);color:var(--ink);padding:3px 10px;border-radius:999px}
 .nem{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .nem b{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:3px 9px 3px 7px;border-radius:6px}
 .nem svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -159,6 +178,38 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 .whatsapp-icon{width:38px;height:38px;flex:0 0 38px}
 .copyright{margin:0;color:#45484d}
 
+.admin-toolbar{display:flex;justify-content:flex-end;margin:0 0 12px}
+.admin-toolbar button{border:1px solid var(--line);border-radius:6px;padding:9px 14px;background:var(--deep);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.admin-toolbar button:hover{background:var(--acc)}
+.admin-wrap{padding-top:36px;padding-bottom:24px}
+.admin-form{display:grid;gap:16px;max-width:760px;margin:24px 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(to bottom,#f8f8f8,#ededed)}
+.admin-form h2{font-size:24px;margin:0}
+.admin-form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.admin-form input[type=file]{padding:8px}
+.admin-form .admin-check{display:flex;align-items:center;gap:10px}
+.admin-form .admin-check input{width:auto}
+.admin-form fieldset{margin:0;padding:14px;border:1px solid var(--line);border-radius:8px}
+.admin-form legend{padding:0 6px;font-weight:700}
+.admin-tag-options{display:flex;flex-wrap:wrap;gap:8px}
+.admin-tag-options label{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.admin-tag-options input{width:auto}
+.admin-hint{font-weight:400}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+.admin-actions .btn{margin:0}
+.admin-secondary{background:var(--deep)}
+.admin-message{min-height:1.6em;margin:8px 0;color:var(--mut)}
+.admin-message.error{color:#a50d26;font-weight:600}
+.catalog-sync-alert{margin:18px auto 0;padding:12px 16px;border:1px solid #a50d26;border-radius:8px;background:#fff2f3;color:#8e0b20;font-weight:600}
+.admin-products{display:grid;gap:12px;margin:28px 0}
+.admin-product{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#f8f8f8}
+.admin-product h3{font-size:17px}
+.admin-product p{margin:2px 0;color:var(--mut);font-size:14px}
+.admin-product-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-product-actions button{border:0;border-radius:6px;padding:8px 12px;background:var(--deep);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.admin-product-actions button.delete{background:#a50d26}
+@media(max-width:600px){.admin-form{padding:18px}.admin-product{align-items:flex-start;flex-direction:column}}
+
 @media(max-width:760px){
   .contact{grid-template-columns:minmax(0,1fr);max-width:520px}
   .feat{grid-template-columns:1fr}.feat .pic img{min-height:0;aspect-ratio:3/2}
@@ -176,21 +227,32 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   .product-detail .txt{padding:22px}
   .anunt{grid-template-columns:1fr;gap:6px}
   .brand-l img{height:48px}.brand-r img{height:28px}
-  .hero{min-height:580px}.hero .in{padding-bottom:230px}.loco{max-width:none;width:min(900px,120%);left:50%;right:auto;transform:translateX(-50%)}
+  .hero{min-height:0}
+  .hero .in{grid-template-columns:1fr;gap:8px;padding:0 22px}
+  .hero h1{font-size:clamp(34px,9vw,44px);margin-top:18px}
+  .hero .btns{margin-top:28px}
+  .hero .btn{padding:12px 20px}
+  .hero-visual{width:100%;max-width:560px;margin:0 auto;aspect-ratio:2.1}
+  .hero-visual img{width:115%;opacity:.48}
 }
 
 [hidden]{display:none!important}
 .menu a.on{color:var(--ink);border-bottom-color:var(--acc)}
 .pagehead{background:linear-gradient(to bottom,#4b4e53,#34373b);color:#fff;position:relative;padding:44px 0 58px}
 .pagehead .crumb{font-size:14px;color:#e0e0e0}.pagehead .crumb a{text-decoration:none}.pagehead .crumb a:hover{text-decoration:underline}
-.pagehead h1{font-size:clamp(36px,6vw,60px);max-width:none;margin:8px 0 10px}
+.pagehead h1{max-width:none;margin:8px 0 10px}
 .pagehead p{margin:0;color:#f0f0f0;max-width:60ch}
 #v-service-piese .pagehead,#v-modele .pagehead,#v-distribuitori .pagehead{min-height:232px}
 #v-modele .pagehead p,#v-distribuitori .pagehead p{max-width:none}
 @media(max-width:1000px){
+  #v-acasa .hero{min-height:0}
   #v-service-piese .pagehead,#v-modele .pagehead,#v-distribuitori .pagehead{min-height:271px}
 }
-.pagehead .strip{height:10px}
+@media(min-width:761px) and (max-width:1000px){
+  .hero .in{gap:28px}
+  .hero h1{font-size:clamp(34px,5vw,48px)}
+}
+.pagehead .strip,.hero .strip{height:10px}
 .band img{width:min(360px,100%);aspect-ratio:3/2;object-fit:cover;border-radius:10px}
 .toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:40px 0 26px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
@@ -244,17 +306,20 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <nav class="menu"><div class="wrap">
   <a href="#acasa" data-v="acasa">Acasă</a><a href="#news">News</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane-calatori">Vagoane de călători</a><a href="#produse-vagoane-marfa">Vagoane de marfă</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb și accesorii</a></div></details><a href="#distribuitori" data-v="distribuitori">Distribuitori autorizați</a><a href="#contact">Contact</a>
 </div></nav>
+<div id="catalog-sync-alert" class="wrap catalog-sync-alert" role="alert" hidden></div>
 
 <!-- ============ PAGINA: ACASĂ ============ -->
 <div id="v-acasa">
   <section class="hero" style="padding:0">
-    <div class="wire"></div>
-    <img class="loco" src="assets/img/locoholder.png" alt="" aria-hidden="true">
     <div class="in">
-      <div class="eyebrow">Modelism feroviar · Scara H0 1:87</div>
-      <h1>Istoria căilor ferate, <em>la scară mică.</em></h1>
-      <p>Locomotive și vagoane românești realizate cu grijă pentru detaliu, de la clasicele electrice și diesel CFR la noutățile anului.</p>
-      <div class="btns"><a class="btn" href="#modele">PRODUSE</a></div>
+      <div class="hero-copy">
+        <div class="eyebrow">Modelism feroviar · Scara H0 1:87</div>
+        <h1>Istoria căilor ferate,<em>la scară 1:87.</em></h1>
+        <div class="btns"><a class="btn" href="#modele">PRODUSE <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="assets/img/locoholder.png" alt="">
+      </div>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
@@ -382,11 +447,6 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
           <strong class="distributor-name">HGD</strong>
           <span>Vizitează magazinul</span>
         </a>
-        <a class="distributor-card" href="https://hobbymag.ro" target="_blank" rel="noopener">
-          <img src="https://hobbymag.ro/wp-content/uploads/2026/02/logo_shop_lrg.png" alt="HobbyMAG">
-          <strong class="distributor-name">HobbyMAG</strong>
-          <span>Vizitează magazinul</span>
-        </a>
         <a class="distributor-card" href="https://hobbyzone.ro" target="_blank" rel="noopener">
           <img src="https://hobbyzone.ro/web_personalizare/template/imagini/logo-header.png" alt="Hobbyzone">
           <strong class="distributor-name">Hobbyzone</strong>
@@ -397,14 +457,14 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
           <strong class="distributor-name">Magazinul Colecționarului</strong>
           <span>Vizitează magazinul</span>
         </a>
-        <a class="distributor-card" href="https://www.modelshop.ro/trenulete-electrice-ho" target="_blank" rel="noopener">
-          <img src="https://www.modelshop.ro/image/catalog/model_shop_logo_nb.png" alt="Modelshop">
-          <strong class="distributor-name">Modelshop</strong>
-          <span>Vizitează magazinul</span>
-        </a>
         <a class="distributor-card" href="https://trainshop.ro" target="_blank" rel="noopener">
           <img src="https://trainshop.ro/image/data/tren-logo-nou.png" alt="Trainshop">
           <strong class="distributor-name">Trainshop</strong>
+          <span>Vizitează magazinul</span>
+        </a>
+        <a class="distributor-card" href="https://trenulist.ro" target="_blank" rel="noopener">
+          <img src="assets/img/trenulist-logo.png" alt="Trenulist">
+          <strong class="distributor-name">Trenulist</strong>
           <span>Vizitează magazinul</span>
         </a>
         <a class="distributor-card" href="https://trennet.ro" target="_blank" rel="noopener">
@@ -430,6 +490,63 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   <div class="wrap">
     <div class="arh" id="arhiva-grid"></div>
     <a class="back" href="#modele">← Înapoi la Modele</a>
+  </div>
+</div>
+
+<!-- ============ AUTENTIFICARE ADMIN ============ -->
+<div id="v-autentificare" hidden>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="/">Acasă</a> / Administrare</div>
+      <h1>Conectare</h1>
+      <p>Acces doar pentru conturile de administrator configurate pentru site.</p>
+    </div>
+    <div class="strip"><i></i><i></i><i></i></div>
+  </section>
+  <div class="wrap admin-wrap">
+    <form id="login-form" class="admin-form">
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Parolă<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Conectare</button>
+      <p id="login-message" class="admin-message" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ MOD ADMIN ============ -->
+<div id="v-admin" hidden>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="/">Acasă</a> / Administrare</div>
+      <h1>Mod ADMIN</h1>
+      <p>Gestionează produsele și caracteristicile afișate în catalog.</p>
+    </div>
+    <div class="strip"><i></i><i></i><i></i></div>
+  </section>
+  <div class="wrap admin-wrap">
+    <div class="admin-toolbar"><button id="logout-button" type="button" hidden>Deconectare</button></div>
+    <p id="admin-message" class="admin-message" role="status" aria-live="polite"></p>
+    <button id="new-product" class="btn" type="button">Adaugă produs</button>
+    <button id="save-catalog" class="btn" type="button" hidden>Salvează modificările</button>
+    <form id="product-form" class="admin-form" hidden>
+      <h2 id="product-form-title">Produs nou</h2>
+      <label>Categorie<select name="tip" required></select></label>
+      <label>Denumire<input name="titlu" required></label>
+      <label>Referință<input name="ref"></label>
+      <label>Descriere scurtă<textarea name="descriere" rows="3"></textarea></label>
+      <label>Descriere detaliată <span class="admin-hint">(un paragraf pe rând)</span><textarea name="descriereDetaliata" rows="5"></textarea></label>
+      <label>Fotografie (URL sau cale relativă)<input name="poza" type="text" placeholder="assets/img/locos/fotografie.jpg sau https://..."></label>
+      <label>Încarcă fotografie<input name="pozaFisier" type="file" accept="image/*"></label>
+      <label>Link produs<input name="link" type="url" placeholder="https://..."></label>
+      <label class="admin-check"><input name="noutate" type="checkbox"> Include în „Ultimele apariții” ca Noutate 2026</label>
+      <fieldset><legend>Caracteristici</legend><div id="product-tags-editor" class="admin-tag-options"></div></fieldset>
+      <div class="admin-actions">
+        <button class="btn" type="submit">Salvează produsul</button>
+        <button id="cancel-product" class="btn admin-secondary" type="button">Renunță</button>
+      </div>
+    </form>
+    <h2 class="admin-list-heading">Produse existente</h2>
+    <div id="admin-products" class="admin-products"></div>
   </div>
 </div>
 
@@ -459,6 +576,24 @@ window.SITE = {
   /* Coperta catalogului din banda de pe prima pagină */
   banda: { poza: "assets/img/catalog-2026.jpg" },
 
+  /* BIBLIOTECA DE ETICHETE – selectează ID-urile relevante în etichete pentru fiecare produs. */
+  bibliotecaEtichete: [
+    { id: "scara-h0", eticheta: "H0 1:87" },
+    { id: "epoca-i", eticheta: "Epoca I" },
+    { id: "epoca-ii", eticheta: "Epoca II" },
+    { id: "epoca-iii", eticheta: "Epoca III" },
+    { id: "epoca-iv", eticheta: "Epoca IV" },
+    { id: "epoca-v", eticheta: "Epoca V" },
+    { id: "epoca-vi", eticheta: "Epoca VI" },
+    { id: "nem-651", eticheta: "NEM 651", descriere: "Interfață digitală cu 6 poli", icon: "chip" },
+    { id: "nem-652", eticheta: "NEM 652", descriere: "Interfață digitală cu 8 poli", icon: "chip" },
+    { id: "nem-658", eticheta: "PluX22", descriere: "Interfață PluX (NEM 658)", icon: "chip" },
+    { id: "dcc", eticheta: "DCC", descriere: "Pregătit pentru digital DCC", icon: "chip" },
+    { id: "dc", eticheta: "DC", descriere: "Curent continuu, 2 șine", icon: "plug" },
+    { id: "lumini", eticheta: "Lumini", descriere: "Iluminat în funcție de sensul de mers", icon: "bulb" },
+    { id: "sunet", eticheta: "Sunet", descriere: "Cu decoder de sunet", icon: "speaker" }
+  ],
+
   /* MODELE – toate modelele, cele mai noi PRIMELE.
      - Pagina „Modele” le arată pe toate, cu filtre pe categorie (tip).
      - Fiecare obiect de mai jos devine un card în pagina „Modele”.
@@ -466,13 +601,19 @@ window.SITE = {
        păstrează virgula după fiecare obiect, mai puțin după ultimul.
      - tip: "Locomotive", "Vagoane de călători", "Vagoane de marfă" sau "Seturi".
      - „eticheta” este opțională; completeaz-o doar dacă vrei modelul și în sliderul de pe prima pagină.
-     - „poza”, „descriere”, „link”, „epoca”, „scara” și „nem” sunt opționale.
+     - „poza”, „descriere”, „descriereDetaliata”, „link”, „epoca”, „scara”, „nem” și „etichete” sunt opționale.
+     - Dacă „etichete” este completat, lista de ID-uri este selecția completă a produsului; elimină un ID pentru a-l debifa.
+       Dacă lipsește, „epoca”, „scara” și „nem” existente generează automat etichetele.
+     - „descriereDetaliata” este o listă opțională de paragrafe afișată în pagina Detalii; dacă lipsește, se folosește „descriere”.
      - Pune poza în assets/img/locos/ și copiază calea exactă. Orice câmp necompletat se omite.
      ȘABLON DE COPIAT pentru fiecare model viitor:
        {
          tip: "Locomotive", titlu: "Locomotivă ...", ref: "00000",
          epoca: "Epoca VI", scara: "H0 1:87",
-         descriere: "Descrierea modelului.", poza: "assets/img/locos/numele-pozei.jpg",
+         etichete: ["scara-h0", "epoca-vi", "nem-652", "lumini"],
+         descriere: "Descriere scurtă pentru card.",
+         descriereDetaliata: ["Primul paragraf despre model.", "Al doilea paragraf, cu alte detalii."],
+         poza: "assets/img/locos/numele-pozei.jpg",
          link: "https://www.craftandhobby.ro/en/shop/browse/?term=00000", buton: "Cumpără"
        },
   */
@@ -1012,28 +1153,161 @@ window.SITE = {
 </script>
 
 <script>
-(function () {
+window.SUPABASE_CONFIG = { url: "", anonKey: "" };
+</script>
+
+<script>
+(async function () {
   var S = window.SITE || {};
+  var SUPABASE = window.SUPABASE_CONFIG || {};
+  var SUPABASE_URL = String(SUPABASE.url || "").replace(/\/+$/, "");
+  var SUPABASE_KEY = String(SUPABASE.anonKey || "");
+  var supabaseReady = Boolean(SUPABASE_URL && SUPABASE_KEY);
+  var adminSession = null, catalogSyncError = "", authError = "";
+  function isAdmin() {
+    return Boolean(adminSession && adminSession.user && adminSession.user.app_metadata &&
+      adminSession.user.app_metadata.role === "admin");
+  }
+  async function supabaseRequest(path, options, token, timeoutMs) {
+    if (!supabaseReady) throw new Error("Completează URL-ul și cheia publică Supabase în index.html.");
+    options = options || {};
+    var headers = Object.assign({
+      apikey: SUPABASE_KEY,
+      Authorization: "Bearer " + (token || SUPABASE_KEY)
+    }, options.headers || {});
+    var controller = new AbortController();
+    var timeout = window.setTimeout(function(){controller.abort()},timeoutMs||10000);
+    var response;
+    try {
+      response = await fetch(SUPABASE_URL + path, Object.assign({}, options, { headers: headers, signal: controller.signal }));
+    } catch (error) {
+      if (error.name === "AbortError") throw new Error("Conexiunea către Supabase a expirat.");
+      throw error;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+    var responseText = await response.text();
+    var result = responseText ? JSON.parse(responseText) : null;
+    if (!response.ok) {
+      var detail = result && (result.msg || result.message || result.error_description || result.error);
+      throw new Error(detail || "Cererea către Supabase a eșuat (" + response.status + ").");
+    }
+    return result;
+  }
+  function saveAdminSession(session) {
+    adminSession = session;
+    try {
+      if (session) sessionStorage.setItem("af-admin-session", JSON.stringify(session));
+      else sessionStorage.removeItem("af-admin-session");
+    } catch (error) {
+      if (session) {
+        adminSession = null;
+        throw new Error("Sesiunea nu a putut fi păstrată în acest browser.");
+      }
+      console.error("Sesiunea ADMIN nu a putut fi ștearsă din browser.", error);
+    }
+  }
+  function applyAuthResponse(result) {
+    adminSession = {
+      access_token: result.access_token,
+      refresh_token: result.refresh_token,
+      expires_at: Date.now() + Number(result.expires_in || 3600) * 1000,
+      user: result.user
+    };
+    saveAdminSession(adminSession);
+  }
+  try {
+    adminSession = JSON.parse(sessionStorage.getItem("af-admin-session") || "null");
+  } catch (error) {
+    authError = "Sesiunea salvată nu a putut fi citită. Conectează-te din nou.";
+    console.error("Sesiunea ADMIN salvată nu a putut fi citită.", error);
+    try {
+      sessionStorage.removeItem("af-admin-session");
+    } catch (storageError) {
+      console.error("Sesiunea ADMIN invalidă nu a putut fi ștearsă.", storageError);
+    }
+  }
+  if (!supabaseReady && adminSession) saveAdminSession(null);
+  if (supabaseReady) {
+    try {
+      var catalogRows = await supabaseRequest("/rest/v1/site_catalog?id=eq.1&select=products",{},null,3000);
+      if (catalogRows && catalogRows.length) {
+        if (!Array.isArray(catalogRows[0].products)) throw new Error("Răspunsul catalogului online nu are formatul așteptat.");
+        S.modele = catalogRows[0].products;
+        window.SITE = S;
+      }
+    } catch (error) {
+      catalogSyncError = error.message;
+      console.error("Catalogul salvat în Supabase nu s-a putut încărca.", error);
+      var catalogAlert=$("catalog-sync-alert");
+      catalogAlert.textContent="Atenție: catalogul online nu s-a putut sincroniza. Se afișează copia statică. " + error.message;
+      catalogAlert.hidden=false;
+    }
+    if (adminSession && adminSession.refresh_token) {
+      try {
+        if (adminSession.expires_at < Date.now() + 60000) {
+          var refreshed = await supabaseRequest("/auth/v1/token?grant_type=refresh_token", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ refresh_token: adminSession.refresh_token })
+          });
+          applyAuthResponse(refreshed);
+        } else {
+          var currentUser = await supabaseRequest("/auth/v1/user", {}, adminSession.access_token);
+          adminSession.user = currentUser;
+          saveAdminSession(adminSession);
+        }
+        if (!isAdmin()) {
+          saveAdminSession(null);
+          authError = "Contul autentificat nu are drepturi de administrator.";
+        }
+      } catch (error) {
+        saveAdminSession(null);
+        authError = "Sesiunea ADMIN a expirat sau nu a putut fi verificată. Conectează-te din nou.";
+        console.error("Verificarea sesiunii ADMIN a eșuat.", error);
+      }
+    }
+  }
   var PH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#dcdfe3"/><g fill="none" stroke="#80858e" stroke-width="3" stroke-linejoin="round"><path d="M60 150V118Q60 110 68 110H110V92H170V110H332Q340 110 340 118V150Z"/><circle cx="110" cy="160" r="12"/><circle cx="160" cy="160" r="12"/><circle cx="240" cy="160" r="12"/><circle cx="290" cy="160" r="12"/><path d="M40 174H360"/></g></svg>');
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function $(id){return document.getElementById(id)}
 
-  /* ---- biblioteca de simboluri NEM ---- */
+  /* ---- biblioteca de etichete și simboluri ---- */
   var ICON={
     chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
     bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
     speaker:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
     plug:'<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v3"/>'};
-  var NEM={
-    "651":{t:"NEM 651",d:"Interfață digitală cu 6 poli",i:"chip"},
-    "652":{t:"NEM 652",d:"Interfață digitală cu 8 poli",i:"chip"},
-    "658":{t:"PluX22",d:"Interfață PluX (NEM 658)",i:"chip"},
-    "dcc":{t:"DCC",d:"Pregătit pentru digital DCC",i:"chip"},
-    "dc":{t:"DC",d:"Curent continuu, 2 șine",i:"plug"},
-    "lumini":{t:"Lumini",d:"Iluminat în funcție de sensul de mers",i:"bulb"},
-    "sunet":{t:"Sunet",d:"Cu decoder de sunet",i:"speaker"}};
-  function svg(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n.i]+'</svg>'}
+  var TAG_LIBRARY={},TAG_BY_LABEL={},NEM={};
+  (S.bibliotecaEtichete||[]).forEach(function(tag){
+    if(!tag||!tag.id||!tag.eticheta)return;
+    TAG_LIBRARY[String(tag.id)]={t:String(tag.eticheta),d:tag.descriere||"",i:tag.icon||""};
+  });
+  Object.keys(TAG_LIBRARY).forEach(function(id){
+    var tag=TAG_LIBRARY[id],label=tag.t.toLowerCase();
+    TAG_BY_LABEL[label]=id;
+    if(id.indexOf("nem-")===0)NEM[id.slice(4)]=tag;
+    else if(["dcc","dc","lumini","sunet"].indexOf(id)>-1)NEM[id]=tag;
+  });
+  function svg(n){var icon=ICON[n.i];return icon?'<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>':""}
   function badge(c){var n=NEM[String(c).toLowerCase()];return n?'<b title="'+esc(n.d)+'">'+svg(n)+esc(n.t)+'</b>':'<b>'+esc(c)+'</b>'}
+  function productTags(m){
+    var tags=[],seen={};
+    function add(id){id=String(id||"");if(id&&!seen[id]){seen[id]=1;tags.push(id)}}
+    if(Array.isArray(m.etichete))m.etichete.forEach(add);
+    else{
+      [m.scara,m.epoca].forEach(function(label){if(label)add(TAG_BY_LABEL[String(label).toLowerCase()]||label)});
+      (m.nem||[]).forEach(function(value){
+        var code=String(value).toLowerCase();
+        add(TAG_LIBRARY["nem-"+code]?"nem-"+code:(TAG_LIBRARY[code]?code:String(value)));
+      });
+    }
+    return tags;
+  }
+  function productTag(id){
+    var tag=TAG_LIBRARY[id],label=tag?tag.t:id;
+    return'<span class="product-tag'+(tag&&tag.i?' with-icon':'')+'"'+(tag&&tag.d?' title="'+esc(tag.d)+'"':"")+'>'+(tag&&tag.i?svg(tag):"")+esc(label)+'</span>';
+  }
 
   /* ---- siluete pentru modelele fără poză ---- */
   var SIL={
@@ -1044,9 +1318,8 @@ window.SITE = {
     return '<div class="pic"><div class="sil">'+(/locomotiv/i.test(m.tip||"")?SIL.loc:SIL.vag)+'</div></div>';
   }
   function model(m,big,withDetails){
-    var meta=[m.epoca,m.scara].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
-    var nem=(m.nem||[]).map(badge).join("");
-    var specs=meta||nem?'<div class="specs">'+(meta?'<div class="meta">'+meta+'</div>':"")+(nem?'<div class="nem">'+nem+'</div>':"")+'</div>':"";
+    var tags=productTags(m).map(productTag).join("");
+    var specs=tags?'<div class="specs"><div class="product-tags">'+tags+'</div></div>':"";
     var actions=withDetails?'<div class="product-actions">'+(m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Cumpără")+'</a>':"")+'<a class="btn details" href="#produs-'+all.indexOf(m)+'">Detalii</a></div>':(m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Vezi modelul")+'</a>':"");
     return '<article class="'+(big?"feat":"card")+'">'+pic(m,big)+'<div class="txt">'+
       (m.eticheta?'<span class="tagnew">'+esc(m.eticheta)+'</span>':"")+'<h3>'+esc(m.titlu)+'</h3>'+
@@ -1084,7 +1357,7 @@ window.SITE = {
     showSlide(0);
     startSlider();
   }
-  var used={};ap.forEach(function(m){(m.nem||[]).forEach(function(c){var k=String(c).toLowerCase();if(NEM[k])used[k]=1})});
+  var used={};ap.forEach(function(m){productTags(m).forEach(function(id){var k=id.indexOf("nem-")===0?id.slice(4):id;if(NEM[k])used[k]=1})});
   var uk=Object.keys(used);
   if(uk.length)$("legenda").innerHTML='<div class="legend"><strong>Simboluri:</strong>'+uk.map(function(k){return'<span><span class="nem" style="margin:0"><b>'+svg(NEM[k])+esc(NEM[k].t)+'</b></span>'+esc(NEM[k].d)+'</span>'}).join("")+'</div>';
 
@@ -1118,6 +1391,197 @@ window.SITE = {
   }
   $("filtre").addEventListener("click",function(e){var t=e.target.getAttribute&&e.target.getAttribute("data-t");if(t){tip=t;drawModele()}});
   $("cauta").addEventListener("input",function(){q=this.value.trim().toLowerCase();drawModele()});
+  var loginForm=$("login-form"),productForm=$("product-form"),editingProduct=-1;
+  var adminMessage=$("admin-message"),loginMessage=$("login-message");
+  function setMessage(node,text,error){
+    node.textContent=text||"";
+    node.classList.toggle("error",Boolean(error));
+  }
+  function isAdminPath(){
+    return location.pathname.replace(/\/+$/,"").toLowerCase()==="/admin";
+  }
+  function navigateToAdmin(){
+    if(/^https?:$/.test(location.protocol)&&!isAdminPath()){
+      history.replaceState(null,"","/admin"+location.search);
+    }
+    route();
+  }
+  function updateAuthControls(){
+    $("logout-button").hidden=!isAdmin();
+    $("new-product").disabled=Boolean(catalogSyncError);
+    $("save-catalog").disabled=Boolean(catalogSyncError);
+    if(isAdmin()&&adminMessage&&catalogSyncError)setMessage(adminMessage,"Catalogul online nu s-a putut încărca: "+catalogSyncError,true);
+    if(authError&&loginMessage)setMessage(loginMessage,authError,true);
+  }
+  function renderAdminProducts(){
+    $("admin-products").innerHTML=all.map(function(m,index){
+      return'<article class="admin-product"><div><h3>'+esc(m.titlu||"Produs fără titlu")+'</h3><p>'+esc(m.tip||"Fără categorie")+(m.ref?" · Ref. "+esc(m.ref):"")+'</p></div><div class="admin-product-actions"><button type="button" data-edit="'+index+'"'+(catalogSyncError?" disabled":"")+'>Editează</button><button type="button" class="delete" data-delete="'+index+'"'+(catalogSyncError?" disabled":"")+'>Șterge</button></div></article>';
+    }).join("")||"<p>Nu există produse încă.</p>";
+  }
+  function resetProductForm(){
+    editingProduct=-1;
+    productForm.reset();
+    productForm.hidden=true;
+    $("product-form-title").textContent="Produs nou";
+  }
+  function openProductForm(index){
+    if(catalogSyncError)return;
+    productForm.reset();
+    editingProduct=index;
+    var m=index<0?{}:all[index],fields=productForm.elements;
+    $("product-form-title").textContent=index<0?"Produs nou":"Editează produsul";
+    fields.tip.value=m.tip||"Locomotive";
+    fields.titlu.value=m.titlu||"";
+    fields.ref.value=m.ref||"";
+    fields.descriere.value=m.descriere||"";
+    fields.descriereDetaliata.value=Array.isArray(m.descriereDetaliata)?m.descriereDetaliata.join("\n"):"";
+    fields.poza.value=m.poza||"";
+    fields.link.value=m.link||"";
+    fields.noutate.checked=m.eticheta==="Noutate 2026";
+    var selected=productTags(m);
+    $("product-tags-editor").innerHTML=Object.keys(TAG_LIBRARY).map(function(id){
+      return'<label><input type="checkbox" name="productTag" value="'+esc(id)+'"'+(selected.indexOf(id)>-1?' checked':"")+'>'+esc(TAG_LIBRARY[id].t)+'</label>';
+    }).join("");
+    productForm.hidden=false;
+    productForm.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  ["Locomotive","Vagoane de călători","Vagoane de marfă","Seturi"].forEach(function(category){
+    var option=document.createElement("option");
+    option.value=category;option.textContent=category;
+    productForm.elements.tip.appendChild(option);
+  });
+  loginForm.addEventListener("submit",async function(e){
+    e.preventDefault();
+    setMessage(loginMessage,"");
+    if(!supabaseReady){setMessage(loginMessage,"Autentificarea nu este configurată. Completează configurația Supabase conform ghidului.",true);return}
+    var submit=loginForm.querySelector('button[type="submit"]');
+    submit.disabled=true;
+    try{
+      var result=await supabaseRequest("/auth/v1/token?grant_type=password",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({email:loginForm.elements.email.value.trim(),password:loginForm.elements.password.value})
+      });
+      applyAuthResponse(result);
+      if(!isAdmin()){
+        var revokeError="";
+        try{
+          await supabaseRequest("/auth/v1/logout",{method:"POST"},adminSession.access_token);
+        }catch(error){
+          revokeError=" Deconectarea de la server a eșuat: "+error.message;
+          console.error("Sesiunea contului fără rol ADMIN nu a putut fi revocată.",error);
+        }
+        saveAdminSession(null);
+        loginForm.reset();
+        setMessage(loginMessage,"Acest cont nu are rolul ADMIN. Contactează proprietarul site-ului."+revokeError,true);
+        return;
+      }
+      loginForm.reset();
+      authError="";
+      updateAuthControls();
+      navigateToAdmin();
+    }catch(error){
+      setMessage(loginMessage,"Conectarea a eșuat: "+error.message,true);
+    }finally{
+      submit.disabled=false;
+    }
+  });
+  $("logout-button").addEventListener("click",async function(){
+    var token=adminSession&&adminSession.access_token;
+    try{
+      if(token)await supabaseRequest("/auth/v1/logout",{method:"POST"},token);
+    }catch(error){
+      authError="Sesiunea locală a fost închisă, dar deconectarea de la server a eșuat: "+error.message;
+      console.error("Deconectarea Supabase a eșuat.",error);
+    }finally{
+      saveAdminSession(null);
+      updateAuthControls();
+      if(authError)setMessage(loginMessage,authError,true);
+      navigateToAdmin();
+    }
+  });
+  $("new-product").addEventListener("click",function(){openProductForm(-1)});
+  $("cancel-product").addEventListener("click",resetProductForm);
+  $("admin-products").addEventListener("click",function(e){
+    if(catalogSyncError)return;
+    var edit=e.target.closest("[data-edit]"),remove=e.target.closest("[data-delete]");
+    if(edit)openProductForm(Number(edit.getAttribute("data-edit")));
+    if(remove){
+      var index=Number(remove.getAttribute("data-delete"));
+      if(!window.confirm("Ștergi produsul „"+(all[index].titlu||"fără titlu")+"”?"))return;
+      all.splice(index,1);
+      renderAdminProducts();
+      setMessage(adminMessage,"Produs eliminat. Apasă „Salvează modificările” pentru publicare.");
+      $("save-catalog").hidden=false;
+    }
+  });
+  $("save-catalog").addEventListener("click",async function(){
+    if(!isAdmin()||!supabaseReady||catalogSyncError)return;
+    this.disabled=true;
+    setMessage(adminMessage,"Se salvează catalogul...");
+    try{
+      await supabaseRequest("/rest/v1/site_catalog?on_conflict=id",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},
+        body:JSON.stringify({id:1,products:all})
+      },adminSession.access_token);
+      setMessage(adminMessage,"Catalogul a fost salvat.");
+      $("save-catalog").hidden=true;
+      window.setTimeout(function(){window.location.reload()},700);
+    }catch(error){
+      setMessage(adminMessage,"Salvarea a eșuat: "+error.message,true);
+    }finally{
+      this.disabled=false;
+    }
+  });
+  productForm.addEventListener("submit",async function(e){
+    e.preventDefault();
+    if(!isAdmin()||catalogSyncError)return;
+    var submit=productForm.querySelector('button[type="submit"]');
+    submit.disabled=true;
+    setMessage(adminMessage,"");
+    try{
+      var fields=productForm.elements,photo=fields.poza.value.trim(),file=fields.pozaFisier.files[0];
+      if(file){
+        if(!supabaseReady)throw new Error("Supabase nu este configurat pentru încărcarea fotografiilor.");
+        if(!file.type.startsWith("image/"))throw new Error("Fișierul ales nu este o imagine.");
+        if(file.size>8*1024*1024)throw new Error("Fotografia trebuie să aibă maximum 8 MB.");
+        var objectName=Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+        await supabaseRequest("/storage/v1/object/product-images/"+encodeURIComponent(objectName),{
+          method:"POST",headers:{"Content-Type":file.type,"x-upsert":"true"},body:file
+        },adminSession.access_token);
+        photo=SUPABASE_URL+"/storage/v1/object/public/product-images/"+encodeURIComponent(objectName);
+      }
+      var tags=[].map.call(productForm.querySelectorAll('input[name="productTag"]:checked'),function(input){return input.value});
+      var product={
+        tip:fields.tip.value,
+        titlu:fields.titlu.value.trim(),
+        ref:fields.ref.value.trim(),
+        descriere:fields.descriere.value.trim(),
+        descriereDetaliata:fields.descriereDetaliata.value.split(/\r?\n/).map(function(text){return text.trim()}).filter(Boolean),
+        poza:photo,
+        link:fields.link.value.trim(),
+        buton:"Cumpără",
+        etichete:tags
+      };
+      if(fields.noutate.checked)product.eticheta="Noutate 2026";
+      if(editingProduct<0)all.unshift(product);
+      else all[editingProduct]=product;
+      S.modele=all;
+      renderAdminProducts();
+      resetProductForm();
+      setMessage(adminMessage,"Produsul este pregătit. Apasă „Salvează modificările” pentru publicare.");
+      $("save-catalog").hidden=false;
+    }catch(error){
+      setMessage(adminMessage,"Produsul nu a putut fi salvat: "+error.message,true);
+    }finally{
+      submit.disabled=false;
+    }
+  });
+  updateAuthControls();
+  renderAdminProducts();
+  if(catalogSyncError)console.warn("Se afișează catalogul local deoarece sincronizarea online a eșuat.");
+  if(catalogSyncError&&adminMessage)setMessage(adminMessage,"Catalogul online nu s-a putut încărca: "+catalogSyncError,true);
+  if(!supabaseReady)setMessage(loginMessage,"Autentificarea ADMIN necesită configurarea Supabase.");
   [].forEach.call(document.querySelectorAll(".menu-submenu"),function(menu){
     menu.addEventListener("click",function(e){
       var link=e.target.closest&&e.target.closest("a");
@@ -1147,13 +1611,15 @@ window.SITE = {
   bindImgs();drawModele();
 
   /* ---- pagini (după #) ---- */
-  var TITLES={acasa:"Amintiri Feroviare – Modele feroviare în scara H0",modele:"Produse – Amintiri Feroviare",detaliu:"Detalii produs – Amintiri Feroviare",service:"Service – Amintiri Feroviare","service-piese":"Piese de schimb și accesorii – Amintiri Feroviare",distribuitori:"Distribuitori autorizați – Amintiri Feroviare",arhiva:"Arhivă – Amintiri Feroviare"};
+  var TITLES={acasa:"Amintiri Feroviare – Modele feroviare în scara H0",modele:"Produse – Amintiri Feroviare",detaliu:"Detalii produs – Amintiri Feroviare",service:"Service – Amintiri Feroviare","service-piese":"Piese de schimb și accesorii – Amintiri Feroviare",distribuitori:"Distribuitori autorizați – Amintiri Feroviare",arhiva:"Arhivă – Amintiri Feroviare",autentificare:"Conectare ADMIN – Amintiri Feroviare",admin:"Mod ADMIN – Amintiri Feroviare"};
   var categoryRoutes={"produse-locomotive":"Locomotive","produse-vagoane":"Vagoane","produse-vagoane-calatori":"Vagoane de călători","produse-vagoane-marfa":"Vagoane de marfă","produse-seturi":"Seturi"};
   var categoryHashes={"Locomotive":"produse-locomotive","Vagoane":"produse-vagoane","Vagoane de călători":"produse-vagoane-calatori","Vagoane de marfă":"produse-vagoane-marfa","Seturi":"produse-seturi"};
   var cur="acasa",currentProductIndex=-1;
   function renderProductDetail(index){
-    var m=all[index],nem=(m.nem||[]).map(badge).join("");
-    var specs=[["Categorie",m.tip],["Referință",m.ref],["Epocă",m.epoca],["Scară",m.scara]].filter(function(item){return item[1]});
+    var m=all[index],tags=productTags(m).map(productTag).join("");
+    var description=Array.isArray(m.descriereDetaliata)?m.descriereDetaliata.filter(function(p){return String(p||"").trim()}):[];
+    if(!description.length&&m.descriere)description=[m.descriere];
+    var specs=[["Categorie",m.tip],["Referință",m.ref]].filter(function(item){return item[1]});
     $("detaliu-categorie-link").textContent=m.tip||"Produse";
     $("detaliu-categorie-link").href="#"+(categoryHashes[m.tip]||"modele");
     $("detaliu-titlu").textContent=m.titlu;
@@ -1162,20 +1628,25 @@ window.SITE = {
     $("detaliu-inapoi").textContent="← Înapoi la "+(m.tip||"produse");
     $("detaliu-produs").innerHTML='<div class="detail-image">'+pic(m,true)+'</div><div class="txt">'+
       (m.eticheta?'<span class="tagnew">'+esc(m.eticheta)+'</span>':"")+
-      (m.descriere?'<h2 class="detail-heading">Despre produs</h2><p class="desc">'+esc(m.descriere)+'</p>':"")+
+      (description.length?'<section class="detail-description" aria-labelledby="detail-description-heading"><span class="detail-kicker">Descriere</span><h2 class="detail-heading" id="detail-description-heading">Despre model</h2>'+description.map(function(p){return'<p>'+esc(p)+'</p>'}).join("")+'</section>':"")+
+      (tags?'<section class="detail-features" aria-label="Caracteristicile produsului"><h3>Caracteristici</h3><div class="product-tags">'+tags+'</div></section>':"")+
       (specs.length?'<dl class="detail-specs">'+specs.map(function(item){return'<dt>'+esc(item[0])+'</dt><dd>'+esc(item[1])+'</dd>'}).join("")+'</dl>':"")+
-      (nem?'<div class="nem detail-nem">'+nem+'</div>':"")+
       (m.link?'<div class="detail-actions"><a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Cumpără")+'</a></div>':"")+
       '</div>';
     bindImgs();
   }
   function route(){
     var h=(location.hash||"").replace(/^#/,"");
+    if(!isAdminPath()&&(h==="admin"||h==="autentificare")&&/^https?:$/.test(location.protocol)){
+      navigateToAdmin();
+      return;
+    }
+    if(isAdminPath())h="admin";
     var category=categoryRoutes[h],productMatch=/^produs-(\d+)$/.exec(h);
     if(productMatch)currentProductIndex=Number(productMatch[1]);
     var productIndex=currentProductIndex;
     var validProduct=productMatch&&productIndex>=0&&productIndex<all.length;
-    var v=(h==="modele"||category)?"modele":(validProduct?"detaliu":(h==="service"||h==="service-piese"||h==="distribuitori"||h==="arhiva")?h:(h==="contact"?cur:"acasa"));
+    var v=(h==="modele"||category)?"modele":(validProduct?"detaliu":(h==="service"||h==="service-piese"||h==="distribuitori"||h==="arhiva")?h:(h==="admin"?(isAdmin()?"admin":"autentificare"):(h==="autentificare"?(isAdmin()?"admin":"autentificare"):(h==="contact"?cur:"acasa"))));
     if(v==="modele"){
       tip=category||"Toate";
       q="";
@@ -1184,14 +1655,17 @@ window.SITE = {
     }
     if(v==="detaliu")renderProductDetail(productIndex);
     cur=v;
-    ["acasa","modele","detaliu","service","service-piese","distribuitori","arhiva"].forEach(function(n){$("v-"+n).hidden=(n!==v)});
+    ["acasa","modele","detaliu","service","service-piese","distribuitori","arhiva","autentificare","admin"].forEach(function(n){$("v-"+n).hidden=(n!==v)});
     [].forEach.call(document.querySelectorAll("[data-v]"),function(a){var page=a.getAttribute("data-v");a.classList.toggle("on",page===v||(page==="modele"&&v==="detaliu")||(page==="service"&&v==="service-piese"))});
     [].forEach.call(document.querySelectorAll(".menu-dropdown[open]"),function(d){d.open=false});
     document.title=v==="detaliu"?all[productIndex].titlu+" – Amintiri Feroviare":TITLES[v];
+    if(v==="admin")renderAdminProducts();
     var t=(h&&h!==v)?document.getElementById(h):null;
     if(t)t.scrollIntoView();else window.scrollTo(0,0);
   }
-  window.addEventListener("hashchange",route);route();
+  window.addEventListener("hashchange",route);
+  window.addEventListener("popstate",route);
+  route();
 })();
 </script>
 </body>
