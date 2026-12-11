@@ -39,6 +39,8 @@ h1,h2,h3{margin:0;font-weight:700}
 .menu .wrap{display:flex;gap:0;flex-wrap:wrap;justify-content:center}
 .menu a{text-decoration:none;color:var(--mut);font-weight:600;padding:13px 14px;background:linear-gradient(to bottom,#fefefe 0%,#f2f2f2 50%,#e2e2e2 100%);border-right:1px solid #c2c2c2;border-bottom:3px solid transparent;margin-bottom:-1px;text-transform:uppercase}
 .menu a:last-child{border-right:0}
+.menu #contact-link{border-right:0}
+.menu #admin-link:not([hidden]){border-left:1px solid #c2c2c2}
 .menu a:hover{color:var(--ink);border-bottom-color:var(--acc)}
 .menu-dropdown{position:relative}
 .menu-dropdown>summary{list-style:none;cursor:pointer;color:var(--mut);font-weight:600;padding:13px 14px;background:linear-gradient(to bottom,#fefefe 0%,#f2f2f2 50%,#e2e2e2 100%);border-right:1px solid #c2c2c2;border-bottom:3px solid transparent;margin-bottom:-1px;text-transform:uppercase}
@@ -305,7 +307,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   </div>
 </header>
 <nav class="menu"><div class="wrap">
-  <a href="#acasa" data-v="acasa">Acasă</a><a href="#news">News</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane-calatori">Vagoane de călători</a><a href="#produse-vagoane-marfa">Vagoane de marfă</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb și accesorii</a></div></details><a href="#distribuitori" data-v="distribuitori">Distribuitori autorizați</a><a href="#contact">Contact</a><a href="#admin" id="admin-link" data-v="admin" hidden>ADMIN</a>
+  <a href="#acasa" data-v="acasa">Acasă</a><a href="#news">News</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane-calatori">Vagoane de călători</a><a href="#produse-vagoane-marfa">Vagoane de marfă</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb și accesorii</a></div></details><a href="#distribuitori" data-v="distribuitori">Distribuitori autorizați</a><a href="#contact" id="contact-link">Contact</a><a href="#admin" id="admin-link" data-v="admin" hidden>ADMIN</a>
 </div></nav>
 <div id="catalog-sync-alert" class="wrap catalog-sync-alert" role="alert" hidden></div>
 
