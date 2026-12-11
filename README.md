@@ -53,12 +53,11 @@ Nu există un pas separat de instalare sau pornire. După editarea și salvarea 
 
 Datele inițiale sunt în blocul `window.SITE` din `index.html`. După configurarea Supabase, catalogul de produse salvat acolo este folosit pe site și poate fi actualizat din modul ADMIN.
 
-- **Produse:** din ADMIN poți adăuga, edita și elimina produse, încărca o fotografie, edita descrierile și bifa caracteristicile, inclusiv MTC21 (decodor). Epoca, scara și caracteristicile tehnice sunt afișate împreună; „Noutate 2026” și „Noutate 2027” sunt indicatori separați pentru sliderul de pe prima pagină.
+- **Produse:** din ADMIN poți adăuga, edita și elimina produse, încărca o fotografie, edita descrierile și bifa caracteristici precum AC, MTC21, NEM 362, PluX12/16, raza minimă R1–R4, Analog și Lumini în cabină. Pentru sunet, selectează varianta disponibilă sau indisponibilă. Epoca, scara și caracteristicile tehnice sunt afișate împreună; „Noutate 2026” și „Noutate 2027” sunt indicatori separați pentru sliderul de pe prima pagină.
 - **Date inițiale:** în lista `modele`, fiecare obiect reprezintă un card. Proprietatea `etichete` păstrează selecția completă a caracteristicilor; dacă lipsește, etichetele existente sunt generate din `epoca`, `scara` și `nem`.
 - **Descriere extinsă:** `descriere` este textul scurt de pe card. `descriereDetaliata`, dacă este prezentă ca listă de paragrafe, se afișează în pagina „Detalii”; altfel se folosește descrierea scurtă.
 - **Apariții pe prima pagină:** proprietatea `eticheta` poate fi `"Noutate 2026"` sau `"Noutate 2027"` și include modelul în sliderul „Ultimele apariții”, care afișează maximum primele trei modele etichetate.
-- **Anunțuri:** actualizează lista `anunturi` din același bloc.
-- **Contact:** datele pentru email, telefon, adresă și canalul WhatsApp sunt în proprietatea `contact`.
+- **Contact:** emailul și adresa sunt în proprietatea `contact`.
 - **Catalog și arhivă:** coperta și PDF-ul trebuie să existe la căile specificate în date și în folderul `catalog/`.
 
 ### Fotografii și fișiere
@@ -97,9 +96,9 @@ Stilurile, codul de afișare și configurarea Supabase sunt incluse direct în `
 După orice modificare, reîncarcă `index.html` și verifică:
 
 1. Pagina Acasă, sliderul și descrierile modelelor.
-2. Pagina „Modele”, fotografiile și filtrele.
+2. Pagina „Produse”, categoriile din meniu și fotografiile.
 3. Pagina „Arhivă” și deschiderea cataloagelor PDF.
-4. Linkurile de cumpărare, emailul, telefonul și canalul WhatsApp.
+4. Linkurile de cumpărare și datele de contact.
 5. Afișarea pe un ecran de telefon, dacă este posibil.
 6. După configurarea Supabase: conectarea unui cont ADMIN, adăugarea/editarea/ștergerea unui produs și afișarea modificărilor după reîncărcare.
 
