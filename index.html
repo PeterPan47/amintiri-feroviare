@@ -55,13 +55,18 @@ h1,h2,h3{margin:0;font-weight:700}
 
 /* hero gri cu locomotivă în linii fine */
 .hero{background:radial-gradient(ellipse at 78% 48%,rgba(255,255,255,.075),transparent 36%),linear-gradient(120deg,#4b4e53 0%,#34373b 72%);color:#fff;position:relative;overflow:hidden;min-height:0}
-.hero .in{max-width:1200px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(28px,5vw,72px);margin:auto;padding:0 24px;position:relative;z-index:2;text-align:left}
-.hero-copy{position:relative;z-index:2}
+.hero .in{max-width:1200px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:320px;margin:auto;padding:0 clamp(140px,23vw,300px);position:relative;z-index:2;text-align:left}
+.hero-copy{position:relative;z-index:2;max-width:560px;margin:0 auto;text-align:center}
+.hero .eyebrow{justify-content:center}
+.hero::before,.hero::after,.pagehead::before,.pagehead::after{content:"";position:absolute;top:0;bottom:10px;z-index:1;width:clamp(180px,30vw,440px);background-position:center;background-repeat:no-repeat;background-size:contain;filter:url(#hero-sketch);opacity:.42;pointer-events:none}
+.pagehead::before,.pagehead::after{width:clamp(130px,18vw,260px);opacity:.3}
+.hero::before,.pagehead::before{left:0;background-image:url("assets/img/EA_schita.jpeg");transform:scaleX(-1)}
+.hero::after,.pagehead::after{right:0;background-image:url("assets/img/LEMA_schita.jpeg")}
 .eyebrow{display:flex;align-items:center;gap:10px;color:#e0e0e0;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 .eyebrow::before{content:"";width:24px;height:2px;background:var(--acc)}
 h1{font-size:clamp(40px,7vw,84px);line-height:1.03;letter-spacing:-.01em;margin:14px 0 20px;max-width:15ch}
 .hero h1,.pagehead h1{width:fit-content;max-width:100%;font-family:"Barlow","Segoe UI",system-ui,sans-serif;font-size:clamp(30px,4vw,48px);font-weight:600;line-height:1.04;letter-spacing:-.035em;text-transform:uppercase;color:transparent;background:linear-gradient(90deg,#c7cbd0 0%,#c7cbd0 45%,#e1e3e6 48%,#fff 50%,#e1e3e6 52%,#c7cbd0 55%,#c7cbd0 100%);background-size:300% 100%;background-position:100% 50%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:title-shine 8s ease-in-out infinite}
-.hero h1{max-width:100%;margin:22px 0 0;font-size:clamp(27px,3.6vw,44px);line-height:1.04;letter-spacing:-.04em}
+.hero h1{max-width:100%;margin:22px auto 0;font-size:clamp(27px,3.6vw,44px);line-height:1.04;letter-spacing:-.04em}
 .hero h1 em{display:block;margin-top:8px;font-style:normal;color:inherit;-webkit-text-fill-color:inherit}
 @keyframes title-shine{from{background-position:100% 50%}to{background-position:0 50%}}
 @media(prefers-reduced-motion:reduce){.hero h1,.pagehead h1{animation:none;background-position:50% 50%}}
@@ -70,15 +75,10 @@ h1{font-size:clamp(40px,7vw,84px);line-height:1.03;letter-spacing:-.01em;margin:
 .hero .btn{display:inline-flex;align-items:center;gap:14px;margin-top:0;padding:13px 22px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .hero .btn span{font-size:20px;line-height:1;transition:transform .2s}
 .hero .btn:hover span{transform:translateX(4px)}
-.hero .btns{justify-content:flex-start;margin-top:36px}
+.hero .btns{justify-content:center;margin-top:36px}
 .btn:hover{background:var(--accd)}
 .btn.ghost{background:transparent;border:1.5px solid #c2c2c2;color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.12)}
-.hero-visual{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1.55}
-.hero-visual::before{content:"";position:absolute;inset:7% 5%;border:1px solid rgba(255,255,255,.11);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.09),rgba(255,255,255,0) 68%)}
-.hero-visual img{position:absolute;width:48%;max-width:none;height:auto;opacity:.86;filter:url(#hero-sketch) drop-shadow(0 18px 24px rgba(0,0,0,.25))}
-.hero-visual .hero-ea{left:0;transform:scaleX(-1)}
-.hero-visual .hero-lema{right:0}
-.hero-visual .sketch-filter{position:absolute;width:0;height:0;overflow:hidden}
+.sketch-filter{position:absolute;width:0;height:0;overflow:hidden}
 .strip{position:absolute;left:0;right:0;bottom:0;height:12px;display:flex;z-index:3}
 .strip i{flex:1}.strip i:nth-child(1){background:#002b7f}.strip i:nth-child(2){background:#fcd116}.strip i:nth-child(3){background:#ce1126}
 
@@ -233,17 +233,20 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   .product-detail .txt{padding:22px}
   .brand-l img{height:48px}.brand-r img{height:28px}
   .hero{min-height:0}
-  .hero .in{grid-template-columns:1fr;gap:8px;padding:0 22px}
+  .hero .in{grid-template-columns:1fr;min-height:280px;gap:8px;padding:0 clamp(72px,20vw,150px)}
   .hero h1{margin-top:18px}
   .hero .btns{margin-top:28px}
   .hero .btn{padding:12px 20px}
-  .hero-visual{width:100%;max-width:560px;margin:0 auto;aspect-ratio:2.1}
-  .hero-visual img{width:48%;opacity:.86}
+  .hero .eyebrow::before{display:none}
+  .hero::before,.hero::after{width:20vw;opacity:.2}
+  .pagehead::before,.pagehead::after{width:16vw;opacity:.18}
 }
 
 [hidden]{display:none!important}
 .menu a.on{color:var(--ink);border-bottom-color:var(--acc)}
-.pagehead{background:linear-gradient(to bottom,#4b4e53,#34373b);color:#fff;position:relative;padding:44px 0 58px}
+.pagehead{background:linear-gradient(to bottom,#4b4e53,#34373b);color:#fff;position:relative;overflow:hidden;padding:44px 0 58px}
+.pagehead .wrap{position:relative;z-index:2;padding-left:clamp(20px,12vw,160px);padding-right:clamp(20px,18vw,220px)}
+@media(max-width:760px){.pagehead .wrap{padding-left:clamp(20px,12vw,44px);padding-right:clamp(72px,20vw,150px)}}
 .pagehead .crumb{font-size:14px;color:#e0e0e0}.pagehead .crumb a{text-decoration:none}.pagehead .crumb a:hover{text-decoration:underline}
 .pagehead h1{max-width:none;margin:8px 0 10px}
 .pagehead p{margin:0;color:#f0f0f0;max-width:60ch}
@@ -310,6 +313,11 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   <a href="#acasa" data-v="acasa">Acasă</a><a href="#news">News</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane-calatori">Vagoane de călători</a><a href="#produse-vagoane-marfa">Vagoane de marfă</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb și accesorii</a></div></details><a href="#distribuitori" data-v="distribuitori">Distribuitori autorizați</a><a href="#contact" id="contact-link">Contact</a><a href="#admin" id="admin-link" data-v="admin" hidden>ADMIN</a>
 </div></nav>
 <div id="catalog-sync-alert" class="wrap catalog-sync-alert" role="alert" hidden></div>
+<svg class="sketch-filter" focusable="false" aria-hidden="true">
+  <filter id="hero-sketch" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  21.333 21.333 21.333 0 -62"/>
+  </filter>
+</svg>
 
 <!-- ============ PAGINA: ACASĂ ============ -->
 <div id="v-acasa">
@@ -317,17 +325,8 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
     <div class="in">
       <div class="hero-copy">
         <div class="eyebrow">Modelism feroviar · Scara H0 1:87</div>
-        <h1>Istoria căilor ferate,<em>la scară 1:87.</em></h1>
+        <h1>Pasiunea pentru modelism feroviar începe aici</h1>
         <div class="btns"><a class="btn" href="#modele">PRODUSE <span aria-hidden="true">→</span></a></div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <img class="hero-ea" src="assets/img/EA_schita.jpeg" alt="">
-        <img class="hero-lema" src="assets/img/LEMA_schita.jpeg" alt="">
-        <svg class="sketch-filter" focusable="false" aria-hidden="true">
-          <filter id="hero-sketch" color-interpolation-filters="sRGB">
-            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  21.333 21.333 21.333 0 -62"/>
-          </filter>
-        </svg>
       </div>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
