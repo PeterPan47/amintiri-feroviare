@@ -247,6 +247,11 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 .pagehead{background:linear-gradient(to bottom,#4b4e53,#34373b);color:#fff;position:relative;overflow:hidden;padding:44px 0 58px}
 .pagehead .wrap{position:relative;z-index:2;padding-left:clamp(20px,12vw,160px);padding-right:clamp(20px,18vw,220px)}
 @media(max-width:760px){.pagehead .wrap{padding-left:clamp(20px,12vw,44px);padding-right:clamp(72px,20vw,150px)}}
+.pagehead.sketch-arrival::before{animation:sketch-approach-left 1.8s cubic-bezier(.22,.68,0,1) both}
+.pagehead.sketch-arrival::after{animation:sketch-approach-right 1.8s cubic-bezier(.22,.68,0,1) both}
+@keyframes sketch-approach-left{0%,100%{transform:translateX(0) scaleX(-1)}45%,65%{transform:translateX(28vw) scaleX(-1)}}
+@keyframes sketch-approach-right{0%,100%{transform:translateX(0)}45%,65%{transform:translateX(-28vw)}}
+@media(prefers-reduced-motion:reduce){.pagehead.sketch-arrival::before,.pagehead.sketch-arrival::after{animation:none}}
 .pagehead .crumb{font-size:14px;color:#e0e0e0}.pagehead .crumb a{text-decoration:none}.pagehead .crumb a:hover{text-decoration:underline}
 .pagehead h1{max-width:none;margin:8px 0 10px}
 .pagehead p{margin:0;color:#f0f0f0;max-width:60ch}
@@ -1381,13 +1386,22 @@ window.SUPABASE_CONFIG = {
     $("modele-grid").innerHTML=list.length?list.map(function(m){return model(m,false,true)}).join(""):"<p>Nu s-au găsit modele.</p>";
     bindImgs();
   }
+  function animatePagehead(view){
+    var pagehead=document.querySelector("#v-"+view+" .pagehead");
+    if(!pagehead)return;
+    pagehead.classList.remove("sketch-arrival");
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    void pagehead.offsetWidth;
+    pagehead.classList.add("sketch-arrival");
+  }
   $("filtre").addEventListener("click",function(e){
     var selected=e.target.getAttribute&&e.target.getAttribute("data-t");
-    if(selected){
+    if(selected&&selected!==tip){
       tip=selected;
       $("modele-titlu").textContent=selected==="Toate"?"Produse":selected;
       $("modele-crumb").textContent=selected==="Toate"?"Produse":selected;
       drawModele();
+      animatePagehead("modele");
     }
   });
   var loginForm=$("login-form"),productForm=$("product-form"),editingProduct=-1;
@@ -1662,15 +1676,19 @@ window.SUPABASE_CONFIG = {
     var productIndex=currentProductIndex;
     var validProduct=productMatch&&productIndex>=0&&productIndex<all.length;
     var v=(h==="modele"||category)?"modele":(validProduct?"detaliu":(h==="service"||h==="service-piese"||h==="distribuitori"||h==="arhiva")?h:(h==="admin"?(isAdmin()?"admin":"autentificare"):(h==="autentificare"?(isAdmin()?"admin":"autentificare"):(h==="contact"?cur:"acasa"))));
+    var selectedCategory=category||"Toate";
+    var categoryChanged=v==="modele"&&selectedCategory!==tip;
     if(v==="modele"){
-      tip=category||"Toate";
-      $("modele-titlu").textContent=category||"Produse";
-      $("modele-crumb").textContent=category||"Produse";
+      tip=selectedCategory;
+      $("modele-titlu").textContent=selectedCategory==="Toate"?"Produse":selectedCategory;
+      $("modele-crumb").textContent=selectedCategory==="Toate"?"Produse":selectedCategory;
       drawModele();
     }
     if(v==="detaliu")renderProductDetail(productIndex);
+    var routeChanged=v!==cur;
     cur=v;
     ["acasa","modele","detaliu","service","service-piese","distribuitori","arhiva","autentificare","admin"].forEach(function(n){$("v-"+n).hidden=(n!==v)});
+    if((routeChanged||categoryChanged)&&v!=="acasa")animatePagehead(v);
     [].forEach.call(document.querySelectorAll("[data-v]"),function(a){var page=a.getAttribute("data-v");a.classList.toggle("on",page===v||(page==="modele"&&v==="detaliu")||(page==="service"&&v==="service-piese"))});
     [].forEach.call(document.querySelectorAll(".menu-dropdown[open]"),function(d){d.open=false});
     document.title=v==="detaliu"?all[productIndex].titlu+" – Amintiri Feroviare":TITLES[v];
