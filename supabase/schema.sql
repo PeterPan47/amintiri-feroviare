@@ -4,6 +4,9 @@ create table if not exists public.site_catalog (
   updated_at timestamptz not null default now()
 );
 
+alter table public.site_catalog
+  add column if not exists site_content jsonb not null default '{}'::jsonb;
+
 alter table public.site_catalog enable row level security;
 grant select on public.site_catalog to anon, authenticated;
 grant insert, update on public.site_catalog to authenticated;
@@ -41,6 +44,10 @@ insert into storage.buckets (id, name, public)
 values ('product-images', 'product-images', true)
 on conflict (id) do update set public = excluded.public;
 
+insert into storage.buckets (id, name, public)
+values ('catalog-files', 'catalog-files', true)
+on conflict (id) do update set public = excluded.public;
+
 drop policy if exists "Product images are publicly readable" on storage.objects;
 create policy "Product images are publicly readable"
   on storage.objects for select
@@ -61,3 +68,24 @@ drop policy if exists "Only admins can delete product images" on storage.objects
 create policy "Only admins can delete product images"
   on storage.objects for delete to authenticated
   using (bucket_id = 'product-images' and public.is_site_admin());
+
+drop policy if exists "Catalog files are publicly readable" on storage.objects;
+create policy "Catalog files are publicly readable"
+  on storage.objects for select
+  using (bucket_id = 'catalog-files');
+
+drop policy if exists "Only admins can upload catalog files" on storage.objects;
+create policy "Only admins can upload catalog files"
+  on storage.objects for insert to authenticated
+  with check (bucket_id = 'catalog-files' and public.is_site_admin());
+
+drop policy if exists "Only admins can update catalog files" on storage.objects;
+create policy "Only admins can update catalog files"
+  on storage.objects for update to authenticated
+  using (bucket_id = 'catalog-files' and public.is_site_admin())
+  with check (bucket_id = 'catalog-files' and public.is_site_admin());
+
+drop policy if exists "Only admins can delete catalog files" on storage.objects;
+create policy "Only admins can delete catalog files"
+  on storage.objects for delete to authenticated
+  using (bucket_id = 'catalog-files' and public.is_site_admin());

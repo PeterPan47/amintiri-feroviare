@@ -184,9 +184,18 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 .contact-item>span{display:block;min-width:0}.contact-label{display:block;margin-bottom:4px;color:#575b60;font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1.2;text-transform:uppercase}
 .copyright{margin:0;color:#45484d}
 
-.admin-toolbar{display:flex;justify-content:flex-end;margin:0 0 12px}
-.admin-toolbar button{border:1px solid var(--line);border-radius:6px;padding:9px 14px;background:var(--deep);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.admin-toolbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 12px}
+.admin-toolbar button{min-height:48px;min-width:178px;border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:0;background:var(--deep);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .admin-toolbar button:hover{background:var(--acc)}
+.admin-toolbar #save-catalog{background:var(--acc)}
+.admin-toolbar #save-catalog:hover{background:var(--accd)}
+.admin-actions-row{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:18px 0 28px}
+.admin-dropdown-toggle{min-height:48px;min-width:178px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:0;background:var(--deep);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(20,22,26,.10)}
+.admin-dropdown-toggle::after{content:"▾";font-size:14px;transition:transform .18s ease}
+.admin-dropdown-toggle[aria-expanded="true"]{background:var(--acc)}
+.admin-dropdown-toggle[aria-expanded="true"]::after{transform:rotate(180deg)}
+.admin-dropdown-panel{width:100%;max-width:760px;order:10}
+.admin-dropdown-panel.admin-content-card{margin:0}
 .admin-wrap{padding-top:36px;padding-bottom:24px}
 .admin-form{display:grid;gap:16px;max-width:760px;margin:24px 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(to bottom,#f8f8f8,#ededed)}
 .admin-form h2{font-size:24px;margin:0}
@@ -207,6 +216,173 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 .admin-message{min-height:1.6em;margin:8px 0;color:var(--mut)}
 .admin-message.error{color:#a50d26;font-weight:600}
 .catalog-sync-alert{margin:18px auto 0;padding:12px 16px;border:1px solid #a50d26;border-radius:8px;background:#fff2f3;color:#8e0b20;font-weight:600}
+.menu{position:relative}
+.menu-tabs{display:flex;align-items:stretch;justify-content:center;flex-wrap:nowrap;min-width:0}
+.menu-tabs a,.menu-tabs summary{white-space:nowrap}
+.prefs-switches{position:absolute;right:14px;top:50%;display:flex;align-items:center;gap:8px;transform:translateY(-50%)}
+.language-toggle{display:flex;align-items:center;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 2px 8px rgba(20,22,26,.08)}
+.language-toggle button{width:36px;height:28px;border:0;border-radius:999px;background:transparent;color:var(--mut);font:700 11px/1 "Barlow",sans-serif;cursor:pointer;transition:.18s ease}
+.language-toggle button[aria-pressed="true"]{background:var(--deep);color:#fff;box-shadow:0 2px 7px rgba(20,22,26,.22)}
+.theme-toggle{position:relative;width:48px;height:28px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--tint);cursor:pointer;transition:.18s ease}
+.theme-toggle::before{content:"☀";position:absolute;left:5px;top:4px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#777;font-size:11px;line-height:1;box-shadow:0 2px 6px rgba(20,22,26,.18);transition:.18s ease}
+.theme-toggle[aria-pressed="true"]{background:#343941;border-color:#575e67}
+.theme-toggle[aria-pressed="true"]::before{content:"☾";left:23px;background:#17191d;color:#f4f4f5}
+.news-section{margin-top:28px;padding:22px 24px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;background:linear-gradient(135deg,var(--surf),var(--tint))}
+.news-section:empty{display:none}
+.news-section time{display:block;margin-bottom:5px;color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase}
+.news-section h2{margin-bottom:8px;font-size:26px}
+.news-section p{margin:0;color:var(--mut)}
+.admin-content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:18px 0 28px}
+.admin-content-card{display:grid;gap:12px;padding:20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(to bottom,var(--surf),var(--tint))}
+.admin-content-card h2{font-size:21px;margin:0}
+.admin-content-card label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+.admin-content-card input,.admin-content-card textarea,.admin-content-card select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);font:inherit}
+.admin-content-card textarea{resize:vertical}
+.admin-content-card .admin-actions{margin-top:4px}
+.latest-editor{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
+.latest-editor label{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:8px!important;padding:8px;border-bottom:1px solid var(--line);font-weight:500}
+.latest-editor label:last-child{border-bottom:0}
+.latest-editor input{width:auto}
+html[data-theme="dark"]{
+  --bg:#17191d;--surf:#22252a;--ink:#f1f2f4;--mut:#bdc1c7;--line:#464b53;--tint:#2b2f35;--hero:#202329;--deep:#30343a;--acc:#d92b46;--accd:#b91f36;
+}
+html[data-theme="dark"] body{background:#17191d}
+html[data-theme="dark"] html,html[data-theme="dark"] body{background:#17191d}
+html[data-theme="dark"] .top,html[data-theme="dark"] body::before{background:linear-gradient(to bottom,#24272c,#1c1f23)}
+html[data-theme="dark"] .menu{background:linear-gradient(to bottom,#30343a,#24272c)}
+html[data-theme="dark"] .menu a,html[data-theme="dark"] .menu-dropdown>summary{background:transparent;color:var(--mut);border-right-color:var(--line)}
+html[data-theme="dark"] .menu-submenu,html[data-theme="dark"] .admin-form,html[data-theme="dark"] .admin-content-card,html[data-theme="dark"] .admin-product,html[data-theme="dark"] .feat,html[data-theme="dark"] .card,html[data-theme="dark"] .product-detail,.contact-item,html[data-theme="dark"] .news-section{background:var(--surf)}
+html[data-theme="dark"] .menu-submenu a:hover,html[data-theme="dark"] .slider-viewport{background:#30343a}
+html[data-theme="dark"] .language-toggle{background:#24272c;border-color:#464b53}
+html[data-theme="dark"] footer,html[data-theme="dark"] .copyright,html[data-theme="dark"] .contact-heading,html[data-theme="dark"] .contact-item,html[data-theme="dark"] .contact-item a{color:var(--ink)}
+/* Dark-mode contrast: keep every surface and text class readable. */
+html[data-theme="dark"] body,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] p,
+html[data-theme="dark"] .count,
+html[data-theme="dark"] .desc,
+html[data-theme="dark"] .ref,
+html[data-theme="dark"] .back,
+html[data-theme="dark"] .copyright,
+html[data-theme="dark"] .contact-heading{color:var(--ink)}
+html[data-theme="dark"] .mut,
+html[data-theme="dark"] .count,
+html[data-theme="dark"] .back,
+html[data-theme="dark"] .ref,
+html[data-theme="dark"] .desc,
+html[data-theme="dark"] .detail-specs dt,
+html[data-theme="dark"] .detail-description p,
+html[data-theme="dark"] .detail-features h3,
+html[data-theme="dark"] .endcta p,
+html[data-theme="dark"] .service-parts-content p,
+html[data-theme="dark"] .legend,
+html[data-theme="dark"] .admin-message,
+html[data-theme="dark"] .admin-hint,
+html[data-theme="dark"] .admin-form label,
+html[data-theme="dark"] .admin-content-card label,
+html[data-theme="dark"] .admin-product p{color:var(--mut)}
+html[data-theme="dark"] .filters button{
+  background:#30343a;
+  color:var(--ink);
+  border-color:#5b616a
+}
+html[data-theme="dark"] .filters button.on{
+  background:#d92b46;
+  border-color:#d92b46;
+  color:#fff
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .feat,
+html[data-theme="dark"] .appear-slider .feat,
+html[data-theme="dark"] .appear-slider .feat .txt,
+html[data-theme="dark"] .product-detail,
+html[data-theme="dark"] .endcta,
+html[data-theme="dark"] .service-parts,
+html[data-theme="dark"] .distributor-card,
+html[data-theme="dark"] .detail-description,
+html[data-theme="dark"] .admin-form,
+html[data-theme="dark"] .admin-content-card,
+html[data-theme="dark"] .admin-product,
+html[data-theme="dark"] .news-section,
+html[data-theme="dark"] .latest-editor{
+  background:#22252a;
+  color:var(--ink);
+  border-color:var(--line)
+}
+html[data-theme="dark"] .appear-slider .feat .pic,
+html[data-theme="dark"] .product-detail .detail-image,
+html[data-theme="dark"] .service-parts-image,
+html[data-theme="dark"] .sil,
+html[data-theme="dark"] .arh .year,
+html[data-theme="dark"] .product-tag.with-icon,
+html[data-theme="dark"] .nem b{
+  background:#30343a;
+  color:var(--ink)
+}
+html[data-theme="dark"] .product-tag{
+  background:#30343a;
+  color:var(--ink);
+  border-color:#5b616a
+}
+html[data-theme="dark"] .detail-description{
+  border-left-color:var(--acc)
+}
+html[data-theme="dark"] .detail-description .detail-kicker{
+  color:#ff6a82
+}
+html[data-theme="dark"] .distributor-card{
+  color:var(--ink)
+}
+html[data-theme="dark"] .distributor-card .distributor-name,
+html[data-theme="dark"] .distributor-card span{
+  color:var(--ink)
+}
+html[data-theme="dark"] .distributor-card span{
+  color:#ff7188
+}
+html[data-theme="dark"] .menu-submenu a{
+  background:#22252a;
+  color:var(--ink);
+  border-color:var(--line)
+}
+html[data-theme="dark"] .menu-submenu a:hover,
+html[data-theme="dark"] .admin-tag-options label,
+html[data-theme="dark"] .contact-item{
+  background:#30343a;
+  color:var(--ink)
+}
+html[data-theme="dark"] .contact-label{
+  color:#cfd3d8
+}
+html[data-theme="dark"] .admin-form input,
+html[data-theme="dark"] .admin-form select,
+html[data-theme="dark"] .admin-form textarea,
+html[data-theme="dark"] .admin-content-card input,
+html[data-theme="dark"] .admin-content-card select,
+html[data-theme="dark"] .admin-content-card textarea{
+  background:#17191d;
+  color:var(--ink);
+  border-color:#5b616a
+}
+html[data-theme="dark"] .admin-form input::placeholder,
+html[data-theme="dark"] .admin-content-card input::placeholder,
+html[data-theme="dark"] .admin-content-card textarea::placeholder{
+  color:#9ea4ac
+}
+html[data-theme="dark"] .admin-tag-options label{
+  border-color:#5b616a
+}
+html[data-theme="dark"] .latest-editor label{
+  color:var(--ink);
+  border-color:var(--line)
+}
+html[data-theme="dark"] .catalog-sync-alert{
+  background:#3a2025;
+  color:#ffdce2;
+  border-color:#b94b5c
+}
 .admin-products{display:grid;gap:12px;margin:28px 0}
 .admin-product{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#f8f8f8}
 .admin-product h3{font-size:17px}
@@ -214,9 +390,23 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 .admin-product-actions{display:flex;gap:8px;flex-wrap:wrap}
 .admin-product-actions button{border:0;border-radius:6px;padding:8px 12px;background:var(--deep);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .admin-product-actions button.delete{background:#a50d26}
-@media(max-width:600px){.admin-form{padding:18px}.admin-product{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){
+  .admin-form{padding:18px}
+  .admin-product{align-items:flex-start;flex-direction:column}
+  .admin-toolbar{justify-content:stretch}
+  .admin-toolbar button,.admin-dropdown-toggle{width:100%;min-width:0}
+  .admin-actions-row{display:grid;grid-template-columns:1fr}
+  .admin-dropdown-panel{width:100%;max-width:none}
+}
 
 @media(max-width:760px){
+  .menu{display:flex;align-items:center}
+  .menu>.wrap{flex:1;min-width:0;overflow-x:auto;justify-content:flex-start}
+  .menu-tabs{min-width:max-content}
+  .prefs-switches{position:static;flex:none;transform:none;padding:5px 8px 5px 4px}
+  .language-toggle button{width:32px}
+  .theme-toggle{width:44px}
+  .theme-toggle[aria-pressed="true"]::before{left:20px}
   .contact{grid-template-columns:minmax(0,1fr);max-width:520px}
   .feat{grid-template-columns:1fr}.feat .pic img{min-height:0;aspect-ratio:3/2}
   .appear-slider .feat{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -315,8 +505,17 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   </div>
 </header>
 <nav class="menu"><div class="wrap">
-  <a href="#acasa" data-v="acasa">Acasă</a><a href="#news">News</a><details class="menu-dropdown"><summary data-v="modele">Produse</summary><div class="menu-submenu"><a href="#modele">Toate produsele</a><a href="#produse-locomotive">Locomotive</a><a href="#produse-vagoane-calatori">Vagoane de călători</a><a href="#produse-vagoane-marfa">Vagoane de marfă</a><a href="#produse-seturi">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service">Service</summary><div class="menu-submenu"><a href="#service-piese">Piese de schimb și accesorii</a></div></details><a href="#distribuitori" data-v="distribuitori">Distribuitori autorizați</a><a href="#contact" id="contact-link">Contact</a><a href="#admin" id="admin-link" data-v="admin" hidden>ADMIN</a>
-</div></nav>
+  <div class="menu-tabs">
+    <a href="#acasa" data-v="acasa" data-i18n="home">Acasă</a><a href="#news" data-i18n="news">News</a><details class="menu-dropdown"><summary data-v="modele" data-i18n="products">Produse</summary><div class="menu-submenu"><a href="#modele" data-i18n="allProducts">Toate produsele</a><a href="#produse-locomotive" data-i18n="locomotives">Locomotive</a><a href="#produse-vagoane-calatori" data-i18n="passengerCars">Vagoane de călători</a><a href="#produse-vagoane-marfa" data-i18n="freightCars">Vagoane de marfă</a><a href="#produse-seturi" data-i18n="sets">Seturi</a></div></details><details class="menu-dropdown"><summary data-v="service" data-i18n="service">Service</summary><div class="menu-submenu"><a href="#service-piese" data-i18n="parts">Piese de schimb și accesorii</a></div></details><a href="#distribuitori" data-v="distribuitori" data-i18n="distributors">Distribuitori autorizați</a><a href="#contact" id="contact-link" data-i18n="contact">Contact</a><a href="#admin" id="admin-link" data-v="admin" hidden>ADMIN</a>
+  </div>
+</div>
+<div class="prefs-switches" aria-label="Preferințe afișare">
+  <div class="language-toggle" role="group" aria-label="Limba">
+    <button type="button" id="lang-ro" aria-pressed="true" aria-label="Română">RO</button><button type="button" id="lang-en" aria-pressed="false" aria-label="English">EN</button>
+  </div>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Activează modul întunecat"></button>
+</div>
+</nav>
 <div id="catalog-sync-alert" class="wrap catalog-sync-alert" role="alert" hidden></div>
 <svg class="sketch-filter" focusable="false" aria-hidden="true">
   <filter id="hero-sketch" color-interpolation-filters="sRGB">
@@ -329,9 +528,9 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   <section class="hero" style="padding:0">
     <div class="in">
       <div class="hero-copy">
-        <div class="eyebrow">Modelism feroviar · Scara H0 1:87</div>
-        <h1>Pasiunea pentru modelism feroviar începe aici</h1>
-        <div class="btns"><a class="btn" href="#modele">PRODUSE <span aria-hidden="true">→</span></a></div>
+        <div class="eyebrow" data-i18n="eyebrow">Modelism feroviar · Scara H0 1:87</div>
+        <h1 data-i18n="heroTitle">Pasiunea pentru modelism feroviar începe aici</h1>
+        <div class="btns"><a class="btn" href="#modele"><span data-i18n="productsUpper">PRODUSE</span> <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
@@ -339,9 +538,10 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 
   <main class="wrap" id="news">
     <section id="aparitii">
-      <h2>Ultimele apariții</h2>
+      <h2 data-i18n="latest">Ultimele apariții</h2>
       <div id="aparitii-lista" class="lista"></div>
     </section>
+    <section id="news-section" class="news-section" hidden></section>
   </main>
 
   <section class="catalog band"><div class="wrap">
@@ -356,9 +556,9 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-modele" hidden>
   <section class="pagehead" style="padding-top:44px">
     <div class="wrap">
-      <div class="crumb"><a href="#acasa">Acasă</a> / <span id="modele-crumb">Produse</span></div>
-      <h1 id="modele-titlu">Produse</h1>
-      <p>Locomotive și vagoane românești în scara H0 1:87.</p>
+      <div class="crumb"><a href="#acasa" data-i18n="home">Acasă</a> / <span id="modele-crumb" data-i18n="products">Produse</span></div>
+      <h1 id="modele-titlu" data-i18n="products">Produse</h1>
+      <p data-i18n="productsSubtitle">Locomotive și vagoane românești în scara H0 1:87.</p>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
@@ -367,8 +567,8 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
     <div class="count" id="numar"></div>
     <div class="grid" id="modele-grid"></div>
     <div class="endcta">
-      <div><h3>Cauți modele mai vechi?</h3><p>Cataloagele anterioare, pe ani, în format PDF.</p></div>
-      <a class="btn" href="#arhiva">Arhivă</a>
+      <div><h3 data-i18n="olderModels">Cauți modele mai vechi?</h3><p data-i18n="olderModelsText">Cataloagele anterioare, pe ani, în format PDF.</p></div>
+      <a class="btn" href="#arhiva" data-i18n="archive">Arhivă</a>
     </div>
   </div>
 </div>
@@ -377,7 +577,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-detaliu" hidden>
   <section class="pagehead">
     <div class="wrap">
-      <div class="crumb"><a href="#acasa">Acasă</a> / <a href="#modele">Produse</a> / <a id="detaliu-categorie-link"></a></div>
+      <div class="crumb"><a href="#acasa" data-i18n="home">Acasă</a> / <a href="#modele" data-i18n="products">Produse</a> / <a id="detaliu-categorie-link"></a></div>
       <h1 id="detaliu-titlu"></h1>
       <p id="detaliu-ref"></p>
     </div>
@@ -385,7 +585,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
   </section>
   <div class="wrap">
     <div id="detaliu-produs" class="product-detail"></div>
-    <a class="back" id="detaliu-inapoi">← Înapoi la produse</a>
+    <a class="back" id="detaliu-inapoi" data-i18n="backToProducts">← Înapoi la produse</a>
   </div>
 </div>
 
@@ -393,16 +593,16 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-service" hidden>
   <section class="pagehead">
     <div class="wrap">
-      <div class="crumb"><a href="#acasa">Acasă</a> / Service</div>
-      <h1>Service</h1>
+      <div class="crumb"><a href="#acasa" data-i18n="home">Acasă</a> / <span data-i18n="service">Service</span></div>
+      <h1 data-i18n="service">Service</h1>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
   <div class="wrap">
     <section>
       <div class="endcta">
-        <div><h3>Ai nevoie de piese de schimb?</h3><p>Descoperă oferta de accesorii și piese pentru modelism feroviar.</p></div>
-        <a class="btn" href="#service-piese">Piese de schimb și accesorii</a>
+        <div><h3 data-i18n="needParts">Ai nevoie de piese de schimb?</h3><p data-i18n="needPartsText">Descoperă oferta de accesorii și piese pentru modelism feroviar.</p></div>
+        <a class="btn" href="#service-piese" data-i18n="parts">Piese de schimb și accesorii</a>
       </div>
     </section>
   </div>
@@ -412,9 +612,9 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-service-piese" hidden>
   <section class="pagehead">
     <div class="wrap">
-      <div class="crumb"><a href="#acasa">Acasă</a> / <a href="#service">Service</a> / Piese de schimb și accesorii</div>
-      <h1>Piese de schimb și accesorii</h1>
-      <p>Accesorii și piese de schimb pentru pasionații de modelism feroviar.</p>
+      <div class="crumb"><a href="#acasa" data-i18n="home">Acasă</a> / <a href="#service" data-i18n="service">Service</a> / <span data-i18n="parts">Piese de schimb și accesorii</span></div>
+      <h1 data-i18n="parts">Piese de schimb și accesorii</h1>
+      <p data-i18n="partsSubtitle">Accesorii și piese de schimb pentru pasionații de modelism feroviar.</p>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
@@ -423,9 +623,9 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
       <div class="service-parts">
         <div class="service-parts-image"><img src="assets/img/service.png" alt="Atelier de reparații pentru modele feroviare" loading="lazy"></div>
         <div class="service-parts-content">
-          <h2>Piese de schimb și accesorii</h2>
-          <p>Consultă oferta de piese de schimb și accesorii disponibilă la Craft &amp; Hobby.</p>
-          <a class="btn" href="https://www.craftandhobby.ro/en/shop/browse/c/3/accesorii-si-piese-de-schimb" target="_blank" rel="noopener">Vezi piesele de schimb și accesoriile</a>
+          <h2 data-i18n="parts">Piese de schimb și accesorii</h2>
+          <p data-i18n="partsOffer">Consultă oferta de piese de schimb și accesorii disponibilă la Craft &amp; Hobby.</p>
+          <a class="btn" href="https://www.craftandhobby.ro/en/shop/browse/c/3/accesorii-si-piese-de-schimb" target="_blank" rel="noopener" data-i18n="viewParts">Vezi piesele de schimb și accesoriile</a>
         </div>
       </div>
     </section>
@@ -436,9 +636,9 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-distribuitori" hidden>
   <section class="pagehead">
     <div class="wrap">
-      <div class="crumb"><a href="#acasa">Acasă</a> / Distribuitori autorizați</div>
-      <h1>Distribuitori autorizați</h1>
-      <p>Descoperă magazinele din România de unde poți găsi modele Amintiri Feroviare.</p>
+      <div class="crumb"><a href="#acasa" data-i18n="home">Acasă</a> / <span data-i18n="distributors">Distribuitori autorizați</span></div>
+      <h1 data-i18n="distributors">Distribuitori autorizați</h1>
+      <p data-i18n="distributorsSubtitle">Descoperă magazinele din România de unde poți găsi modele Amintiri Feroviare.</p>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
@@ -448,7 +648,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
         <a class="distributor-card" href="https://www.craftandhobby.ro/" target="_blank" rel="noopener">
           <img src="https://www.craftandhobby.ro/_custom_content/logo/logo.jpg" alt="Craft &amp; Hobby">
           <strong class="distributor-name">Craft &amp; Hobby</strong>
-          <span>Vizitează magazinul</span>
+          <span data-i18n="visitStore">Vizitează magazinul</span>
         </a>
         <a class="distributor-card" href="https://www.hgd.ro" target="_blank" rel="noopener">
           <img class="hgd-logo" src="https://www.hgd.ro/BG/HGD.jpg" alt="HGD Hobby Center">
@@ -489,15 +689,15 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-arhiva" hidden>
   <section class="pagehead">
     <div class="wrap">
-      <div class="crumb"><a href="#acasa">Acasă</a> / <a href="#modele">Modele</a> / Arhivă</div>
-      <h1>Arhivă</h1>
-      <p>Cataloagele anuale Amintiri Feroviare, în format PDF.</p>
+      <div class="crumb"><a href="#acasa" data-i18n="home">Acasă</a> / <a href="#modele" data-i18n="models">Modele</a> / <span data-i18n="archive">Arhivă</span></div>
+      <h1 data-i18n="archive">Arhivă</h1>
+      <p data-i18n="archiveSubtitle">Cataloagele anuale Amintiri Feroviare, în format PDF.</p>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
   <div class="wrap">
     <div class="arh" id="arhiva-grid"></div>
-    <a class="back" href="#modele">← Înapoi la Modele</a>
+    <a class="back" href="#modele" data-i18n="backToModels">← Înapoi la Modele</a>
   </div>
 </div>
 
@@ -505,17 +705,17 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <div id="v-autentificare" hidden>
   <section class="pagehead">
     <div class="wrap">
-      <div class="crumb"><a href="./">Acasă</a> / Administrare</div>
-      <h1>Conectare</h1>
-      <p>Acces doar pentru conturile de administrator configurate pentru site.</p>
+      <div class="crumb"><a href="./" data-i18n="home">Acasă</a> / <span data-i18n="administration">Administrare</span></div>
+      <h1 data-i18n="login">Conectare</h1>
+      <p data-i18n="loginSubtitle">Acces doar pentru conturile de administrator configurate pentru site.</p>
     </div>
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
   <div class="wrap admin-wrap">
     <form id="login-form" class="admin-form">
-      <label>Email<input name="email" type="email" autocomplete="username" required></label>
-      <label>Parolă<input name="password" type="password" autocomplete="current-password" required></label>
-      <button class="btn" type="submit">Conectare</button>
+      <label><span data-i18n="email">Email</span><input name="email" type="email" autocomplete="username" required></label>
+      <label><span data-i18n="password">Parolă</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" data-i18n="login">Conectare</button>
       <p id="login-message" class="admin-message" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -532,17 +732,54 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
     <div class="strip"><i></i><i></i><i></i></div>
   </section>
   <div class="wrap admin-wrap">
-    <div class="admin-toolbar"><button id="logout-button" type="button" hidden>Deconectare</button></div>
+    <div class="admin-toolbar">
+      <button id="save-catalog" type="button" hidden>Salvează modificările</button>
+      <button id="logout-button" type="button" hidden>Deconectare</button>
+    </div>
     <p id="admin-message" class="admin-message" role="status" aria-live="polite"></p>
-    <button id="new-product" class="btn" type="button">Adaugă produs</button>
-    <button id="save-catalog" class="btn" type="button" hidden>Salvează modificările</button>
-    <form id="product-form" class="admin-form" hidden>
+    <div class="admin-actions-row">
+      <button id="catalog-dropdown" class="admin-dropdown-toggle" type="button" aria-expanded="false" aria-controls="catalog-form">Catalog nou</button>
+      <form id="catalog-form" class="admin-content-card admin-dropdown-panel" hidden>
+        <h2>Catalog nou</h2>
+        <label>Anul catalogului<input name="an" type="number" min="2000" max="2100" required></label>
+        <label>Titlu RO<input name="titlu" required></label>
+        <label>Titlu EN<input name="titluEn"></label>
+        <label>Text de prezentare<textarea name="text" rows="3"></textarea></label>
+        <label>Text prezentare EN<textarea name="textEn" rows="3"></textarea></label>
+        <label>Fișier PDF (URL)<input name="pdf" type="text" placeholder="catalog/catalog.pdf"></label>
+        <label>Încarcă PDF nou<input name="pdfFile" type="file" accept="application/pdf"></label>
+        <label>Copertă (URL)<input name="coperta" type="text" placeholder="assets/img/catalog-2026.jpg"></label>
+        <div class="admin-actions"><button class="btn" type="submit">Publică catalogul nou</button></div>
+      </form>
+      <button id="latest-dropdown" class="admin-dropdown-toggle" type="button" aria-expanded="false" aria-controls="latest-form">Ultimele apariții</button>
+      <form id="latest-form" class="admin-content-card admin-dropdown-panel" hidden>
+        <h2>Ultimele apariții</h2>
+        <p class="admin-hint">Selectează maximum 3 produse.</p>
+        <div id="latest-editor" class="latest-editor"></div>
+        <div class="admin-actions"><button class="btn" type="submit">Actualizează aparițiile</button></div>
+      </form>
+      <button id="news-dropdown" class="admin-dropdown-toggle" type="button" aria-expanded="false" aria-controls="news-form">NEWS / Comunicate</button>
+      <form id="news-form" class="admin-content-card admin-dropdown-panel" hidden>
+        <h2>NEWS / Comunicate</h2>
+        <label>Titlu RO<input name="titluRo"></label>
+        <label>Titlu EN<input name="titluEn"></label>
+        <label>Text RO<textarea name="textRo" rows="4"></textarea></label>
+        <label>Text EN<textarea name="textEn" rows="4"></textarea></label>
+        <label>Data<input name="data" type="date"></label>
+        <div class="admin-actions"><button class="btn" type="submit">Publică NEWS</button></div>
+      </form>
+      <button id="new-product" class="admin-dropdown-toggle" type="button" aria-expanded="false" aria-controls="product-form">Adaugă produs</button>
+    </div>
+    <form id="product-form" class="admin-form admin-dropdown-panel" hidden>
       <h2 id="product-form-title">Produs nou</h2>
       <label>Categorie<select name="tip" required></select></label>
       <label>Denumire<input name="titlu" required></label>
+      <label>Denumire în engleză<input name="titluEn"></label>
       <label>Referință<input name="ref"></label>
       <label>Descriere scurtă<textarea name="descriere" rows="3"></textarea></label>
+      <label>Descriere scurtă în engleză<textarea name="descriereEn" rows="3"></textarea></label>
       <label>Descriere detaliată <span class="admin-hint">(un paragraf pe rând)</span><textarea name="descriereDetaliata" rows="5"></textarea></label>
+      <label>Descriere detaliată în engleză <span class="admin-hint">(un paragraf pe rând)</span><textarea name="descriereDetaliataEn" rows="5"></textarea></label>
       <label>Fotografie (URL sau cale relativă)<input name="poza" type="text" placeholder="assets/img/locos/fotografie.jpg sau https://..."></label>
       <label>Încarcă fotografie<input name="pozaFisier" type="file" accept="image/*"></label>
       <label>Link produs<input name="link" type="url" placeholder="https://..."></label>
@@ -562,7 +799,7 @@ footer{background:transparent;color:#303337;font-size:14px;padding:34px 0;text-a
 <footer id="contact" style="margin-top:64px"><div class="wrap">
   <h2 class="contact-heading">Contact</h2>
   <div class="contact" id="contact-box"></div>
-  <p class="copyright">© Amintiri Feroviare · Modele feroviare în scara H0 1:87 · Toate drepturile rezervate 2026</p>
+  <p class="copyright" data-i18n="copyright">© Amintiri Feroviare · Modele feroviare în scara H0 1:87 · Toate drepturile rezervate 2026</p>
 </div></footer>
 
 <noscript><p style="padding:20px;text-align:center">Activează JavaScript pentru a vedea conținutul paginii.</p></noscript>
@@ -582,6 +819,22 @@ window.SITE = {
 
   /* Coperta catalogului din banda de pe prima pagină */
   banda: { poza: "assets/img/catalog-2026.jpg" },
+  catalog: {
+    an: "2026",
+    titlu: "Catalogul Amintiri Feroviare 2026",
+    titluEn: "Amintiri Feroviare Catalog 2026",
+    coperta: "assets/img/catalog-2026.jpg",
+    pdf: "catalog/catalog.pdf",
+    text: "Răsfoiește catalogul cu modelele feroviare din 2026.",
+    textEn: "Browse the railway models catalog for 2026."
+  },
+  news: {
+    data: "",
+    titluRo: "",
+    titluEn: "",
+    textRo: "",
+    textEn: ""
+  },
 
   /* BIBLIOTECA DE ETICHETE – selectează ID-urile relevante în etichete pentru fiecare produs. */
   bibliotecaEtichete: [
@@ -1236,10 +1489,17 @@ window.SUPABASE_CONFIG = {
   if (!supabaseReady && adminSession) saveAdminSession(null);
   if (supabaseReady) {
     try {
-      var catalogRows = await supabaseRequest("/rest/v1/site_catalog?id=eq.1&select=products",{},null,3000);
+      var catalogRows = await supabaseRequest("/rest/v1/site_catalog?id=eq.1&select=products,site_content",{},null,3000);
       if (catalogRows && catalogRows.length) {
         if (!Array.isArray(catalogRows[0].products)) throw new Error("Răspunsul catalogului online nu are formatul așteptat.");
         S.modele = catalogRows[0].products;
+        if (catalogRows[0].site_content && typeof catalogRows[0].site_content === "object") {
+          var content=catalogRows[0].site_content;
+          if (content.catalog) S.catalog=content.catalog;
+          if (content.banda) S.banda=content.banda;
+          if (Array.isArray(content.arhiva)) S.arhiva=content.arhiva;
+          if (content.news) S.news=content.news;
+        }
         window.SITE = S;
       }
     } catch (error) {
@@ -1277,6 +1537,48 @@ window.SUPABASE_CONFIG = {
   var PH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#dcdfe3"/><g fill="none" stroke="#80858e" stroke-width="3" stroke-linejoin="round"><path d="M60 150V118Q60 110 68 110H110V92H170V110H332Q340 110 340 118V150Z"/><circle cx="110" cy="160" r="12"/><circle cx="160" cy="160" r="12"/><circle cx="240" cy="160" r="12"/><circle cx="290" cy="160" r="12"/><path d="M40 174H360"/></g></svg>');
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function $(id){return document.getElementById(id)}
+  var TAG_TEXT_EN={
+    "epoca-i":"Epoch I","epoca-ii":"Epoch II","epoca-iii":"Epoch III","epoca-iv":"Epoch IV","epoca-v":"Epoch V","epoca-vi":"Epoch VI",
+    "scara-h0":"H0 1:87","mtc21":"MTC21","nem-362":"NEM 362","nem-651":"NEM 651","nem-652":"NEM 652",
+    "plux12":"PluX12","plux16":"PluX16","nem-658":"PluX22","dcc":"DCC","dc":"DC","ac":"AC","analog":"Analog",
+    "raza-minima-r1":"Minimum radius R1","raza-minima-r2":"Minimum radius R2","raza-minima-r3":"Minimum radius R3","raza-minima-r4":"Minimum radius R4",
+    "lumini":"Lights","lumini-cabina":"Cab lights","sunet":"Sound version available","sunet-indisponibil":"Sound version unavailable"
+  };
+  function translateText(text){
+    var s=String(text==null?"":text);
+    var replacements=[
+      ["Locomotivă electrică","Electric locomotive"],["Locomotivă","Locomotive"],["locomotivă","locomotive"],
+      ["Set de două","Set of two"],["Set de trei","Set of three"],["Set 2","Set of 2"],["Set 3","Set of 3"],
+      ["Set de doua","Set of two"],["Set de trei","Set of three"],["Seturi","Sets"],
+      ["Vagoane de călători","Passenger coaches"],["Vagoane de marfă","Freight wagons"],["Vagon de marfă","Freight wagon"],
+      ["Vagon de dormit","Sleeping coach"],["Vagon mixt","Mixed coach"],["Vagon transport containere","Container wagon"],
+      ["Vagon cisterna","Tank wagon"],["Vagon Bord Restaurant","Dining car"],
+      ["Vagon de tipul","Coach of type"],["Vagon de","Coach of"],["Vagon","Coach"],["vagoane","coaches"],["vagon","coach"],
+      ["clasa I-a","first class"],["clasa II-a","second class"],["clasa 1/2","mixed first/second class"],["clasa","class"],
+      ["apartinand","belonging"],["operatorului de stat","of the state operator"],["din seria","from series"],["in seria","in series"],
+      ["în seria","from series"],["schema de vopsire","paint scheme"],["culorile","colors"],["în culorile","in the colors"],
+      ["cartea","coach"],["cu pereti de scandura","with wooden walls"],["cu pereti","with walls"],
+      ["sase osii","six axles"],["doua osii","two axles"],["osii","axles"],["rulouri de tabla","steel coils"],["laminate din otel","steel rolled products"],
+      ["transport Amoniac anhidru","transport of anhydrous ammonia"],["Amoniac anhidru","anhydrous ammonia"],
+      ["apartinând","belonging"],["apartin","belonging"],["de catre","from"],["pentru","for"],["în","in"],[" in "," in "],
+      ["CFR Călători","CFR Călători"],["CFR MARFA","CFR Marfă"],["CFR Marfa","CFR Marfă"],["CFR Romania","CFR Romania"],
+      ["noulă","new"],["noul","new"],["modernizat","modernised"],["modernizate","modernised"],["salon","saloon"],
+      ["Bucuresti-Dimitrovgrad","Bucharest-Dimitrovgrad"],["ultimul","the latest"],["Editie","Edition"],["ediție","edition"],
+      ["specială","special"],["certificat de autenticitate","certificate of authenticity"],["numerotat","numbered"],["înseriat","sequentially numbered"],
+      ["cadou","gift"],["livrare","delivery"],["trest","tests"],["teste","tests"],["probe","trials"],["circulat","operated"],
+      ["dungă roșie","red stripe"],["tricolor","tricolor"],["albastra","blue"],["albastru","blue"],["gri/rosu","grey/red"],
+      ["ex Bcm","former Bcm"],["atelierele","the workshops"],["cuseta","couchette"],["dormit","sleeping"],
+      ["cisterna","tank"],["container","container"],["marfa","freight"],["marfă","freight"],
+      ["Epoca I","Epoch I"],["Epoca II","Epoch II"],["Epoca III","Epoch III"],["Epoca IV","Epoch IV"],["Epoca V","Epoch V"],["Epoca VI","Epoch VI"],
+      ["Locomotive","Locomotives"],["Seturi","Sets"],["Vagoane","Wagons"],
+      ["Alimentare cu curent alternativ","Alternating current"],["Curent continuu, 2 șine","Direct current, 2 rails"],
+      ["Pregătit pentru digital DCC","Prepared for DCC digital operation"],["Portacuplă","Coupler"],["Interfață","Interface"],
+      ["Lumini în cabină","Cab lights"],["Lumini","Lights"],["Varianta cu sunet disponibilă","Sound version available"],["Varianta cu sunet indisponibilă","Sound version unavailable"],
+      ["Raza minimă","Minimum radius"],["Descriere","Description"],["Cumpără","Buy"]
+    ];
+    replacements.forEach(function(pair){s=s.split(pair[0]).join(pair[1])});
+    return s;
+  }
 
   /* ---- biblioteca de etichete și simboluri ---- */
   var ICON={
@@ -1312,6 +1614,10 @@ window.SUPABASE_CONFIG = {
   }
   function productTag(id){
     var tag=TAG_LIBRARY[id],label=tag?tag.t:id;
+    var lang=window.AF_LANG||"ro";
+    if(lang==="en"){
+      label=TAG_TEXT_EN[id]||tag&&tag.etichetaEn||translateText(label);
+    }
     return'<span class="product-tag'+(tag&&tag.i?' with-icon':'')+'"'+(tag&&tag.d?' title="'+esc(tag.d)+'"':"")+'>'+(tag&&tag.i?svg(tag):"")+esc(label)+'</span>';
   }
 
@@ -1320,20 +1626,156 @@ window.SUPABASE_CONFIG = {
     loc:'<svg viewBox="0 0 220 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 42V24Q8 20 12 20H48V10H92V20H208Q212 20 212 24V42Z"/><circle cx="44" cy="48" r="7"/><circle cx="72" cy="48" r="7"/><circle cx="148" cy="48" r="7"/><circle cx="176" cy="48" r="7"/></svg>',
     vag:'<svg viewBox="0 0 220 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="10" width="204" height="32" rx="6"/><path d="M24 20h22v12H24zM58 20h22v12H58zM92 20h22v12H92zM126 20h22v12h-22zM160 20h22v12h-22z"/><circle cx="38" cy="48" r="7"/><circle cx="182" cy="48" r="7"/></svg>'};
   function pic(m,big){
-    if(m.poza)return '<div class="pic"><img data-ph src="'+esc(m.poza)+'" alt="'+esc(m.titlu)+'" loading="'+(big?"eager":"lazy")+'"></div>';
+    var lang=window.AF_LANG||"ro";
+    var en=lang==="en"?modelEnglish(m):null;
+    var title=lang==="en"?(m.titluEn||(en&&en.title)||""):m.titlu;
+    if(m.poza)return '<div class="pic"><img data-ph src="'+esc(m.poza)+'" alt="'+esc(title)+'" loading="'+(big?"eager":"lazy")+'"></div>';
     return '<div class="pic"><div class="sil">'+(/locomotiv/i.test(m.tip||"")?SIL.loc:SIL.vag)+'</div></div>';
   }
   function model(m,big,withDetails){
     var tags=productTags(m).map(productTag).join("");
     var specs=tags?'<div class="specs"><div class="product-tags">'+tags+'</div></div>':"";
-    var actions=withDetails?'<div class="product-actions">'+(m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Cumpără")+'</a>':"")+'<a class="btn details" href="#produs-'+all.indexOf(m)+'">Detalii</a></div>':(m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Vezi modelul")+'</a>':"");
+    var lang=window.AF_LANG||"ro";
+    var en=lang==="en"?modelEnglish(m):null;
+    var title=lang==="en"?(m.titluEn||(en&&en.title)||""):m.titlu;
+    var description=lang==="en"?(m.descriereEn||(en&&en.description)||""):m.descriere;
+    var actions=withDetails?'<div class="product-actions">'+(m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(lang==="en"?"Buy":(m.buton||"Cumpără"))+'</a>':"")+'<a class="btn details" href="#produs-'+all.indexOf(m)+'">'+(lang==="en"?"Details":"Detalii")+'</a></div>':(m.link?'<a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(lang==="en"?"View model":(m.buton||"Vezi modelul"))+'</a>':"");
     return '<article class="'+(big?"feat":"card")+'">'+pic(m,big)+'<div class="txt">'+
-      (m.eticheta?'<span class="tagnew">'+esc(m.eticheta)+'</span>':"")+'<h3>'+esc(m.titlu)+'</h3>'+
-      (m.ref?'<div class="ref">Ref. '+esc(m.ref)+'</div>':"")+(m.descriere?'<p class="desc">'+esc(m.descriere)+'</p>':"")+
+      (m.eticheta?'<span class="tagnew">'+esc(lang==="en"?(m.eticheta==="Noutate 2026"?"New 2026":m.eticheta==="Noutate 2027"?"New 2027":m.eticheta):m.eticheta)+'</span>':"")+'<h3>'+esc(title)+'</h3>'+
+      (m.ref?'<div class="ref">Ref. '+esc(m.ref)+'</div>':"")+(description?'<p class="desc">'+esc(description)+'</p>':"")+
       specs+
       actions+'</div></article>'}
 
   var all=S.modele||[];
+  var MODEL_EN={
+    "Locomotivă electrică HO AF10035":{title:"H0 Electric locomotive AF10035",description:"H0 060-EA electric locomotive numbered 41-0402-2, operated by CFR, in the special 1990s livery with the Romanian tricolor. This model is a special edition with a consecutively numbered certificate of authenticity and includes an exclusive gift with delivery."},
+    "Locomotivă electrică HO HGD11006":{title:"H0 Electric locomotive HGD11006",description:"060-EA type electric locomotive, series 91 53 0 477 888-8, CFR Călători, in the “Dolphin” livery."},
+    "Locomotivă electrică HO AF10014":{title:"H0 Electric locomotive AF10014",description:"060-EA-008 electric locomotive, CFR, in a white livery with red cabs."},
+    "Locomotivă electrică HO AF10300":{title:"H0 Electric locomotive AF10300",description:"TRAXX3 MS3 electric locomotive registered by ARF Romania, as used during test runs in Romania and Germany."},
+    "Locomotivă electrică HO AF10034":{title:"H0 Electric locomotive AF10034",description:"Amintiri Feroviare 10034, 060-EA type electric locomotive, series 91 53 0 410 242-8, CFR, in the classic livery with a red stripe."},
+    "Locomotivă electrică LEMA TransMontana AF10207":{title:"LEMA TransMontana Electric locomotive AF10207",description:"LEMA TransMontana electric locomotive in Constantin Group colours, numbered 91 53 0 480074-0 RO-BEU."},
+    "Locomotivă electrică LEMA TransMontana „Regele Carol”":{title:"LEMA TransMontana Electric locomotive “King Carol”",description:"LEMA TransMontana electric locomotive in the new CFR Călători visual identity, with King Carol's portrait on the sides and PNRR insignia. Fine detailing includes the pantograph and printed decoration."},
+    "Locomotivă electrică LEMA TransMontana „Regina Maria”":{title:"LEMA TransMontana Electric locomotive “Queen Marie”",description:"LEMA TransMontana electric locomotive numbered 91 53 0 481 005-3 “Queen Marie”, operated by CFR Călători."},
+    "Locomotivă electrică EA060 AF10037":{title:"EA060 Electric locomotive AF10037",description:"Class 46 electric locomotive numbered 91 52 0046 036-7, operated by BDZ Cargo."},
+    "Set vagoane AVA200 PNRR":{title:"AVA200 PNRR Coach Set",description:"Set of two AVA200 coaches, series 21-91 Bmpz, in the PNRR livery, operated by CFR Călători."},
+    "Set vagoane AVA200 gri/rosu":{title:"AVA200 Grey/Red Coach Set",description:"Set of two AVA200 coaches, series 21-91 Bmpz, in the grey/red livery, operated by CFR Călători."},
+    "Set 2 vagoane mixt":{title:"Set of 2 Mixed Coaches",description:"Set of two coaches: a Y/B-70 B second-class coach, CFR series 20-50, and a Halberstadt BDZ first/second-class mixed coach, series 31-43. Ideal for the Bucharest–Dimitrovgrad international train."},
+    "Set 3 vagoane marfă":{title:"Set of 3 Freight Wagons",description:"Set of three Eaos wagons."},
+    "Set 2 vagoane marfă":{title:"Set of 2 Freight Wagons",description:"Set of two Ggs wagons with wooden walls, operated by CFR."},
+    "Vagon de tipul AVA200 modernizat":{title:"Modernised AVA200 Coach",description:"Modernised AVA200 coach, series 21-90, in the EXPRESS livery, operated by CFR Călători."},
+    "Vagon de tipul AVA200 salon":{title:"AVA200 Saloon Coach",description:"AVA200 saloon coach, series 21-76, in the EXPRESS livery, operated by CFR Călători."},
+    "Vagon Bord Restaurant tip Wrmz 88-96":{title:"WRmz 88-96 Dining Car",description:"WRmz type dining car, series 88-96, operated by CFR Călători."},
+    "Vagon de clasa I-a tip Y/B-70 A":{title:"Y/B-70 A First-Class Coach",description:"Y/B-70 A first-class coach, series 19-50, operated by CFR."},
+    "Vagon de clasa II-a tip Y/B-70 B":{title:"Y/B-70 B Second-Class Coach",description:"Y/B-70 B second-class coach, series 20-50, operated by CFR."},
+    "Vagon mixt de clasa I/II tip Y/B-70 AB":{title:"Y/B-70 AB Mixed First/Second-Class Coach",description:"Y/B-70 AB mixed first/second-class coach, series 39-50, operated by CFR."},
+    "Vagon de dormit tip T2s":{title:"T2s Sleeping Car",description:"T2s sleeping car, from the original WLABmee 71-31 series, operated by CFR Călători."},
+    "Vagon de marfă pe două osii":{title:"Two-Axle Freight Wagon",description:"Two-axle freight wagon operated by CFR Romania."},
+    "Vagon de marfă cu șase osii tip Salmmp":{title:"Six-Axle Salmmp Freight Wagon",description:"Six-axle Salmmp freight wagon loaded with steel coils, operated by CFR Marfă."},
+    "Vagon transport containere de tipul Sgns":{title:"Sgns Container Wagon",description:"Sgns container wagon carrying a 40-foot container, operated by CFR Marfă."},
+    "Vagon cisterna de tipul Zagkks":{title:"Zagkks Tank Wagon",description:"Zagkks tank wagon for transporting anhydrous ammonia, operated by CFR Marfă."},
+    "Vagon de tipul Ggs cu pereti de scandura":{title:"Ggs Freight Wagon with Wooden Sides",description:"Ggs freight wagon with wooden sides, operated by CFR."}
+  };
+  function modelEnglish(m){
+    var map=MODEL_EN[m.titlu]||null;
+    if(!map)return null;
+    var byRefDescriptions={
+      "25009":"Set of two Bpmz and Bpmbz coaches in the blue livery, operated by BDZ.",
+      "22001":"Set of two UIC-Y sleeping coaches, series WLA 60-41 with the ROMVARED logo, in the original livery as delivered by the Görlitz factory in the early 1970s.",
+      "25008":"Set of two couchettes, ex-DB Bcm, series AcBcmee 40-31, modernised at the Grivița workshops and operated by CFR Călători.",
+      "22002":"Set of three Zas tank wagons in PETROM livery.",
+      "EX20951":"Set of two Ggs freight wagons with wooden sides, operated by CFR.",
+      "EX20953":"Set of two Ggs freight wagons with wooden sides, operated by CFR Marfă.",
+      "20018":"Modernised AVA200 coach, series 21-90, in the EXPRESS livery, operated by CFR Călători.",
+      "20017":"Modernised AVA200 coach, series 21-90, in the prototype livery, operated by CFR Călători.",
+      "20029":"AVA200 saloon coach, series 10-70 100, in the EXPRESS livery, operated by CFR Călători.",
+      "20030":"AVA200 saloon coach, series 21-76, in the EXPRESS livery, operated by CFR Călători.",
+      "20031":"AVA200 saloon coach, series 21-76, in the EXPRESS livery, operated by CFR Călători.",
+      "20007":"AVA200 saloon coach, series 84-87, with a compartment for passengers with reduced mobility, in the EXPRESS livery, operated by CFR Călători.",
+      "20061":"AVA200 saloon coach, series 89-87, Bistro, in the EXPRESS livery, operated by CFR Călători.",
+      "22050":"Two-axle freight wagon from Bremen, CFR Romania.",
+      "22051":"Two-axle freight wagon from Linz, CFR Romania.",
+      "22052":"Two-axle freight wagon from Villach, CFR Romania.",
+      "22053":"Two-axle freight wagon from Klagenfurt, CFR Romania.",
+      "22100":"Six-axle Salmmp freight wagon loaded with steel coils, operated by CFR Marfă.",
+      "22101":"Six-axle Salmmp freight wagon loaded with hot-rolled steel, operated by CFR Marfă.",
+      "30050":"Sgns container wagon carrying a 40-foot CAPITAL container, operated by CFR Marfă.",
+      "30051":"Sgns container wagon carrying a 40-foot Yang Ming container, operated by CFR Marfă.",
+      "30052":"Sgns container wagon carrying a 40-foot EVERGREEN container, operated by CFR Marfă.",
+      "30006":"Zagkks tank wagon for transporting anhydrous ammonia, operated by CFR Marfă.",
+      "30013":"Zagkks tank wagon operated by Bulromgaz for transporting liquid freight.",
+      "EX20952":"Ggs freight wagon with wooden sides, operated by CFR.",
+      "EX20959":"Ggs freight wagon with wooden sides, operated by CFR Marfă."
+    };
+    var result={title:map.title,description:byRefDescriptions[m.ref]||map.description};
+    if(m.ref==="22006")result={title:"Set of 2 Mixed Coaches",description:"Set of two coaches: a Y/B-70 B second-class coach, CFR series 20-50, and a Halberstadt BDZ mixed first/second-class coach, series 31-43. Ideal for the Bucharest–Dimitrovgrad international train."};
+    if(m.ref==="25011")result={title:"AVA200 PNRR Coach Set",description:"Set of two AVA200 coaches, series 21-91 Bmpz, in PNRR livery, operated by CFR Călători."};
+    if(m.ref==="25010")result={title:"AVA200 Grey/Red Coach Set",description:"Set of two AVA200 coaches, series 21-91 Bmpz, in grey/red livery, operated by CFR Călători."};
+    if(m.ref==="35005")result={title:"Set of 3 Eaos Freight Wagons",description:"Set of three Eaos freight wagons."};
+    if(m.ref==="20052")result={title:"T2s Sleeping Car",description:"T2s sleeping car, from the original WLABmee 71-31 series, operated by CFR Călători."};
+    if(m.ref==="20053")result={title:"T2s Sleeping Car",description:"T2s sleeping car, from the original WLABmee 71-31 series, operated by CFR Călători."};
+    return result;
+  }
+  var I18N={
+    ro:{home:"Acasă",news:"News",products:"Produse",models:"Modele",allProducts:"Toate produsele",locomotives:"Locomotive",passengerCars:"Vagoane de călători",freightCars:"Vagoane de marfă",sets:"Seturi",service:"Service",parts:"Piese de schimb și accesorii",distributors:"Distribuitori autorizați",contact:"Contact",eyebrow:"Modelism feroviar · Scara H0 1:87",heroTitle:"Pasiunea pentru modelism feroviar începe aici",productsUpper:"PRODUSE",latest:"Ultimele apariții",productsSubtitle:"Locomotive și vagoane românești în scara H0 1:87.",olderModels:"Cauți modele mai vechi?",olderModelsText:"Cataloagele anterioare, pe ani, în format PDF.",archive:"Arhivă",backToProducts:"← Înapoi la produse",needParts:"Ai nevoie de piese de schimb?",needPartsText:"Descoperă oferta de accesorii și piese pentru modelism feroviar.",partsSubtitle:"Accesorii și piese de schimb pentru pasionații de modelism feroviar.",partsOffer:"Consultă oferta de piese de schimb și accesorii disponibilă la Craft & Hobby.",viewParts:"Vezi piesele de schimb și accesoriile",distributorsSubtitle:"Descoperă magazinele din România de unde poți găsi modele Amintiri Feroviare.",visitStore:"Vizitează magazinul",archiveSubtitle:"Cataloagele anuale Amintiri Feroviare, în format PDF.",backToModels:"← Înapoi la Modele",administration:"Administrare",login:"Conectare",loginSubtitle:"Acces doar pentru conturile de administrator configurate pentru site.",openPdf:"Deschide PDF",description:"Descriere",aboutModel:"Despre model",features:"Caracteristici",buy:"Cumpără",details:"Detalii",backTo:"← Înapoi la",email:"Email",password:"Parolă",copyright:"© Amintiri Feroviare · Modele feroviare în scara H0 1:87 · Toate drepturile rezervate 2026"},
+    en:{home:"Home",news:"News",products:"Products",models:"Models",allProducts:"All products",locomotives:"Locomotives",passengerCars:"Passenger cars",freightCars:"Freight wagons",sets:"Sets",service:"Service",parts:"Spare parts and accessories",distributors:"Authorized distributors",contact:"Contact",eyebrow:"Railway modelling · Scale H0 1:87",heroTitle:"Your passion for railway modelling starts here",productsUpper:"PRODUCTS",latest:"Latest arrivals",productsSubtitle:"Romanian locomotives and wagons in H0 1:87 scale.",olderModels:"Looking for older models?",olderModelsText:"Previous yearly catalogs in PDF format.",archive:"Archive",backToProducts:"← Back to products",needParts:"Need spare parts?",needPartsText:"Discover accessories and spare parts for railway modelling.",partsSubtitle:"Accessories and spare parts for railway modelling enthusiasts.",partsOffer:"Browse the spare parts and accessories available at Craft & Hobby.",viewParts:"View spare parts and accessories",distributorsSubtitle:"Discover stores in Romania where you can find Amintiri Feroviare models.",visitStore:"Visit store",archiveSubtitle:"Amintiri Feroviare yearly catalogs in PDF format.",backToModels:"← Back to Models",administration:"Administration",login:"Login",loginSubtitle:"Access is limited to administrator accounts configured for this site.",openPdf:"Open PDF",description:"Description",aboutModel:"About this model",features:"Features",buy:"Buy",details:"Details",backTo:"← Back to",email:"Email",password:"Password",copyright:"© Amintiri Feroviare · H0 1:87 railway models · All rights reserved 2026"}
+  };
+  function categoryName(category){
+    var lang=window.AF_LANG||"ro";
+    var names={
+      ro:{"Toate":"Produse","Locomotive":"Locomotive","Vagoane":"Vagoane","Vagoane de călători":"Vagoane de călători","Vagoane de marfă":"Vagoane de marfă","Seturi":"Seturi"},
+      en:{"Toate":"Products","Locomotive":"Locomotives","Vagoane":"Wagons","Vagoane de călători":"Passenger cars","Vagoane de marfă":"Freight wagons","Seturi":"Sets"}
+    };
+    return names[lang][category]||translateText(category);
+  }
+  window.AF_LANG=localStorage.getItem("af-lang")==="en"?"en":"ro";
+  function applyLanguage(){
+    document.documentElement.lang=window.AF_LANG;
+    document.querySelectorAll("[data-i18n]").forEach(function(node){
+      var text=I18N[window.AF_LANG][node.getAttribute("data-i18n")];
+      if(text)node.textContent=text;
+    });
+    [].forEach.call(document.querySelectorAll(".distributor-card>span"),function(node){node.textContent=I18N[window.AF_LANG].visitStore});
+    var contactHeading=document.querySelector(".contact-heading");
+    if(contactHeading)contactHeading.textContent=I18N[window.AF_LANG].contact;
+    $("lang-ro").setAttribute("aria-pressed",window.AF_LANG==="ro"?"true":"false");
+    $("lang-en").setAttribute("aria-pressed",window.AF_LANG==="en"?"true":"false");
+    var c=S.catalog||{};
+    var bandTitle=window.AF_LANG==="en"?(c.titluEn||c.titlu):c.titlu;
+    var bandText=window.AF_LANG==="en"?(c.textEn||c.text):c.text;
+    var bandLink=window.AF_LANG==="en"?"View catalog PDF":"Vezi Catalogul "+(c.an||"");
+    var catalogBand=document.querySelector(".catalog.band");
+    if(catalogBand){
+      var h=catalogBand.querySelector("h2"),p=catalogBand.querySelector("p"),button=catalogBand.querySelector(".btn");
+      if(h&&bandTitle)h.textContent=bandTitle;
+      if(p&&bandText)p.textContent=bandText;
+      if(button)button.textContent=bandLink;
+    }
+    var news=S.news||{},newsBox=$("news-section");
+    var newsTitle=window.AF_LANG==="en"?(news.titluEn||news.titluRo):news.titluRo;
+    var newsText=window.AF_LANG==="en"?(news.textEn||news.textRo):news.textRo;
+    if(newsBox&&(newsTitle||newsText)){
+      newsBox.hidden=false;
+      newsBox.innerHTML=(news.data?'<time>'+esc(news.data)+'</time>':"")+(newsTitle?'<h2>'+esc(newsTitle)+"</h2>":"")+(newsText?'<p>'+esc(newsText)+"</p>":"");
+    }else if(newsBox){
+      newsBox.hidden=true;
+      newsBox.innerHTML="";
+    }
+  }
+  $("lang-ro").addEventListener("click",function(){window.AF_LANG="ro";localStorage.setItem("af-lang","ro");applyLanguage();if(typeof route==="function")route()});
+  $("lang-en").addEventListener("click",function(){window.AF_LANG="en";localStorage.setItem("af-lang","en");applyLanguage();if(typeof route==="function")route()});
+  var savedTheme=localStorage.getItem("af-theme")==="dark"?"dark":"light";
+  function applyTheme(theme){
+    document.documentElement.setAttribute("data-theme",theme);
+    var dark=theme==="dark";
+    $("theme-toggle").setAttribute("aria-pressed",dark?"true":"false");
+    $("theme-toggle").setAttribute("aria-label",dark?"Modul întunecat este activ":"Activează modul întunecat");
+  }
+  applyTheme(savedTheme);
+  $("theme-toggle").addEventListener("click",function(){
+    var theme=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+    localStorage.setItem("af-theme",theme);applyTheme(theme);
+  });
+  applyLanguage();
 
   /* ---- ACASĂ: slider automat cu ultimele apariții ---- */
   var ap=all.filter(function(m){return m.eticheta}).slice(0,3);
@@ -1366,7 +1808,15 @@ window.SUPABASE_CONFIG = {
 
 
   /* ---- ACASĂ: banda catalogului ---- */
-  if(S.banda&&S.banda.poza)$("band-img").innerHTML='<img data-ph src="'+esc(S.banda.poza)+'" alt="Coperta Catalogului Amintiri Feroviare 2026" loading="lazy">';
+  var catalog=S.catalog||S.banda||{};
+  var catalogCover=catalog.coperta||(S.banda&&S.banda.poza)||"assets/img/catalog-2026.jpg";
+  var catalogPdf=catalog.pdf||"catalog/catalog.pdf";
+  var bandImage=$("band-img");
+  if(bandImage){
+    bandImage.href=catalogPdf;
+    bandImage.innerHTML='<img data-ph src="'+esc(catalogCover)+'" alt="'+esc(window.AF_LANG==="en"?(catalog.titluEn||catalog.titlu):catalog.titlu||"Catalog Amintiri Feroviare")+'" loading="lazy">';
+  }
+  [].forEach.call(document.querySelectorAll(".catalog.band a.btn"),function(link){link.href=catalogPdf});
 
   /* ---- PRODUSE: categorii ---- */
   var tip="Toate";
@@ -1377,13 +1827,17 @@ window.SUPABASE_CONFIG = {
     return t;
   }
   function drawModele(){
-    $("filtre").innerHTML=tipuri().map(function(t){return'<button type="button" class="'+(t===tip?"on":"")+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
+    $("filtre").innerHTML=tipuri().map(function(t){
+      var label=categoryName(t);
+      if(window.AF_LANG==="en"&&t==="Toate")label="All";
+      return'<button type="button" class="'+(t===tip?"on":"")+'" data-t="'+esc(t)+'">'+esc(label)+'</button>';
+    }).join("");
     var list=all.filter(function(m){
       if(tip==="Vagoane"?m.tip.indexOf("Vagoane ")!==0:tip!=="Toate"&&m.tip!==tip)return false;
       return true;
     });
-    $("numar").textContent=list.length+(list.length===1?" model":" modele");
-    $("modele-grid").innerHTML=list.length?list.map(function(m){return model(m,false,true)}).join(""):"<p>Nu s-au găsit modele.</p>";
+    $("numar").textContent=window.AF_LANG==="en"?list.length+(list.length===1?" model":" models"):list.length+(list.length===1?" model":" modele");
+    $("modele-grid").innerHTML=list.length?list.map(function(m){return model(m,false,true)}).join(""):"<p>"+(window.AF_LANG==="en"?"No models found.":"Nu s-au găsit modele.")+"</p>";
     bindImgs();
   }
   function animatePagehead(view){
@@ -1398,13 +1852,33 @@ window.SUPABASE_CONFIG = {
     var selected=e.target.getAttribute&&e.target.getAttribute("data-t");
     if(selected&&selected!==tip){
       tip=selected;
-      $("modele-titlu").textContent=selected==="Toate"?"Produse":selected;
-      $("modele-crumb").textContent=selected==="Toate"?"Produse":selected;
+      var title=categoryName(selected);
+      $("modele-titlu").textContent=title;
+      $("modele-crumb").textContent=title;
       drawModele();
       animatePagehead("modele");
     }
   });
   var loginForm=$("login-form"),productForm=$("product-form"),editingProduct=-1;
+  function setAdminDropdown(buttonId,panelId,open){
+    var button=$(buttonId),panel=$(panelId);
+    if(!button||!panel)return;
+    button.setAttribute("aria-expanded",open?"true":"false");
+    panel.hidden=!open;
+  }
+  function closeAdminDropdowns(exceptButtonId){
+    [["catalog-dropdown","catalog-form"],["latest-dropdown","latest-form"],["news-dropdown","news-form"],["new-product","product-form"]].forEach(function(item){
+      if(item[0]!==exceptButtonId)setAdminDropdown(item[0],item[1],false);
+    });
+  }
+  [["catalog-dropdown","catalog-form"],["latest-dropdown","latest-form"],["news-dropdown","news-form"]].forEach(function(item){
+    $(item[0]).addEventListener("click",function(){
+      var willOpen=$(item[1]).hidden;
+      closeAdminDropdowns(item[0]);
+      setAdminDropdown(item[0],item[1],willOpen);
+      if(willOpen)$(item[1]).scrollIntoView({behavior:"smooth",block:"nearest"});
+    });
+  });
   var adminMessage=$("admin-message"),loginMessage=$("login-message");
   productForm.elements.noutate.addEventListener("change",function(){if(this.checked)productForm.elements.noutate2027.checked=false});
   productForm.elements.noutate2027.addEventListener("change",function(){if(this.checked)productForm.elements.noutate.checked=false});
@@ -1434,26 +1908,129 @@ window.SUPABASE_CONFIG = {
   }
   function renderAdminProducts(){
     $("admin-products").innerHTML=all.map(function(m,index){
-      return'<article class="admin-product"><div><h3>'+esc(m.titlu||"Produs fără titlu")+'</h3><p>'+esc(m.tip||"Fără categorie")+(m.ref?" · Ref. "+esc(m.ref):"")+'</p></div><div class="admin-product-actions"><button type="button" data-edit="'+index+'"'+(catalogSyncError?" disabled":"")+'>Editează</button><button type="button" class="delete" data-delete="'+index+'"'+(catalogSyncError?" disabled":"")+'>Șterge</button></div></article>';
-    }).join("")||"<p>Nu există produse încă.</p>";
+      var lang=window.AF_LANG||"ro";
+      var title=lang==="en"?(m.titluEn||translateText(m.titlu||"")):(m.titlu||"");
+      var category=lang==="en"?({"Locomotive":"Locomotives","Vagoane de călători":"Passenger cars","Vagoane de marfă":"Freight wagons","Seturi":"Sets"}[m.tip]||m.tip):(m.tip||"");
+      return'<article class="admin-product"><div><h3>'+esc(title||"")+'</h3><p>'+esc(category||"")+(m.ref?" · Ref. "+esc(m.ref):"")+'</p></div><div class="admin-product-actions"><button type="button" data-edit="'+index+'"'+(catalogSyncError?" disabled":"")+'>'+ (lang==="en"?"Edit":"Editează")+'</button><button type="button" class="delete" data-delete="'+index+'"'+(catalogSyncError?" disabled":"")+'>'+ (lang==="en"?"Delete":"Șterge")+'</button></div></article>';
+    }).join("")||"<p>"+((window.AF_LANG==="en")?"No products yet.":"Nu există produse încă.")+"</p>";
   }
+  function markContentChanged(){
+    setMessage(adminMessage,"Modificările sunt pregătite. Apasă „Salvează modificările” pentru publicare.");
+    $("save-catalog").hidden=false;
+  }
+  function renderLatestEditor(){
+    var selected=all.filter(function(m){return m.eticheta}).slice(0,3).map(function(m){return all.indexOf(m)});
+    $("latest-editor").innerHTML=all.map(function(m,index){
+      var title=window.AF_LANG==="en"?(m.titluEn||translateText(m.titlu||"")):(m.titlu||"");
+      return'<label><input type="checkbox" name="latestProduct" value="'+index+'"'+(selected.indexOf(index)>-1?' checked':"")+'> <span>'+esc(title||"")+(m.ref?" — Ref. "+esc(m.ref):"")+'</span></label>';
+    }).join("")||"<p>"+(window.AF_LANG==="en"?"No products yet.":"Nu există produse încă.")+"</p>";
+  }
+  function populateContentForms(){
+    var c=S.catalog||{};
+    var catalogForm=$("catalog-form");
+    catalogForm.elements.an.value=c.an||new Date().getFullYear();
+    catalogForm.elements.titlu.value=c.titlu||"";
+    catalogForm.elements.titluEn.value=c.titluEn||"";
+    catalogForm.elements.text.value=c.text||"";
+    catalogForm.elements.textEn.value=c.textEn||"";
+    catalogForm.elements.pdf.value=c.pdf||"";
+    catalogForm.elements.coperta.value=c.coperta||(S.banda&&S.banda.poza)||"";
+    var n=S.news||{},newsForm=$("news-form");
+    newsForm.elements.titluRo.value=n.titluRo||"";
+    newsForm.elements.titluEn.value=n.titluEn||"";
+    newsForm.elements.textRo.value=n.textRo||"";
+    newsForm.elements.textEn.value=n.textEn||"";
+    newsForm.elements.data.value=n.data||"";
+    renderLatestEditor();
+  }
+  $("catalog-form").addEventListener("submit",async function(e){
+    e.preventDefault();
+    if(!isAdmin()||catalogSyncError)return;
+    var fields=this.elements,submit=this.querySelector('button[type="submit"]');
+    submit.disabled=true;
+    try{
+      var pdf=fields.pdf.value.trim();
+      var file=fields.pdfFile.files[0];
+      if(file){
+        if(!supabaseReady)throw new Error("Supabase nu este configurat pentru încărcarea catalogului.");
+        if(file.type!== "application/pdf"&&!/\.pdf$/i.test(file.name))throw new Error("Fișierul ales nu este un PDF.");
+        if(file.size>25*1024*1024)throw new Error("PDF-ul trebuie să aibă maximum 25 MB.");
+        var objectName=Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+        await supabaseRequest("/storage/v1/object/catalog-files/"+encodeURIComponent(objectName),{
+          method:"POST",headers:{"Content-Type":"application/pdf","x-upsert":"true"},body:file
+        },adminSession.access_token);
+        pdf=SUPABASE_URL+"/storage/v1/object/public/catalog-files/"+encodeURIComponent(objectName);
+      }
+      var old=S.catalog||{};
+      if(old.an&&old.pdf&&String(old.an)!==String(fields.an.value)){
+        var archive=(S.arhiva||[]).slice();
+        var exists=archive.some(function(item){return item.an===String(old.an)||item.pdf===old.pdf});
+        if(!exists)archive.unshift({an:String(old.an),titlu:old.titlu||"Catalogul "+old.an,coperta:old.coperta||(S.banda&&S.banda.poza)||"",pdf:old.pdf});
+        S.arhiva=archive;
+      }
+      S.catalog={
+        an:String(fields.an.value),
+        titlu:fields.titlu.value.trim(),
+        titluEn:fields.titluEn.value.trim(),
+        text:fields.text.value.trim(),
+        textEn:fields.textEn.value.trim(),
+        pdf:pdf,
+        coperta:fields.coperta.value.trim()
+      };
+      S.banda={poza:S.catalog.coperta||"assets/img/catalog-2026.jpg"};
+      markContentChanged();
+    }catch(error){
+      setMessage(adminMessage,"Catalogul nu a putut fi pregătit: "+error.message,true);
+    }finally{
+      submit.disabled=false;
+    }
+  });
+  $("latest-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!isAdmin()||catalogSyncError)return;
+    var selected=[].map.call(this.querySelectorAll('input[name="latestProduct"]:checked'),function(input){return Number(input.value)});
+    if(selected.length>3){setMessage(adminMessage,"Selectează maximum 3 produse pentru „Ultimele apariții”.",true);return}
+    all.forEach(function(m){delete m.eticheta});
+    selected.forEach(function(index,i){
+      all[index].eticheta=i===0?"Noutate 2026":"Noutate 2027";
+    });
+    markContentChanged();
+  });
+  $("news-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!isAdmin()||catalogSyncError)return;
+    var fields=this.elements;
+    S.news={
+      data:fields.data.value,
+      titluRo:fields.titluRo.value.trim(),
+      titluEn:fields.titluEn.value.trim(),
+      textRo:fields.textRo.value.trim(),
+      textEn:fields.textEn.value.trim()
+    };
+    markContentChanged();
+  });
   function resetProductForm(){
     editingProduct=-1;
     productForm.reset();
     productForm.hidden=true;
+    $("new-product").setAttribute("aria-expanded","false");
     $("product-form-title").textContent="Produs nou";
   }
   function openProductForm(index){
     if(catalogSyncError)return;
+    closeAdminDropdowns("new-product");
     productForm.reset();
     editingProduct=index;
     var m=index<0?{}:all[index],fields=productForm.elements;
     $("product-form-title").textContent=index<0?"Produs nou":"Editează produsul";
     fields.tip.value=m.tip||"Locomotive";
     fields.titlu.value=m.titlu||"";
+    fields.titluEn.value=m.titluEn||"";
     fields.ref.value=m.ref||"";
     fields.descriere.value=m.descriere||"";
+    fields.descriereEn.value=m.descriereEn||"";
     fields.descriereDetaliata.value=Array.isArray(m.descriereDetaliata)?m.descriereDetaliata.join("\n"):"";
+    fields.descriereDetaliataEn.value=Array.isArray(m.descriereDetaliataEn)?m.descriereDetaliataEn.join("\n"):"";
     fields.poza.value=m.poza||"";
     fields.link.value=m.link||"";
     fields.noutate.checked=m.eticheta==="Noutate 2026";
@@ -1469,7 +2046,7 @@ window.SUPABASE_CONFIG = {
         [].forEach.call(soundOptions,function(other){if(other!==input)other.checked=false});
       });
     });
-    productForm.hidden=false;
+    setAdminDropdown("new-product","product-form",true);
     productForm.scrollIntoView({behavior:"smooth",block:"start"});
   }
   ["Locomotive","Vagoane de călători","Vagoane de marfă","Seturi"].forEach(function(category){
@@ -1526,7 +2103,13 @@ window.SUPABASE_CONFIG = {
       navigateToAdmin();
     }
   });
-  $("new-product").addEventListener("click",function(){openProductForm(-1)});
+  $("new-product").addEventListener("click",function(){
+    if(!productForm.hidden){
+      resetProductForm();
+      return;
+    }
+    openProductForm(-1);
+  });
   $("cancel-product").addEventListener("click",resetProductForm);
   $("admin-products").addEventListener("click",function(e){
     if(catalogSyncError)return;
@@ -1549,7 +2132,12 @@ window.SUPABASE_CONFIG = {
       await supabaseRequest("/rest/v1/site_catalog?on_conflict=id",{
         method:"POST",
         headers:{"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},
-        body:JSON.stringify({id:1,products:all})
+        body:JSON.stringify({id:1,products:all,site_content:{
+          catalog:S.catalog||{},
+          banda:S.banda||{},
+          arhiva:S.arhiva||[],
+          news:S.news||{}
+        }})
       },adminSession.access_token);
       setMessage(adminMessage,"Catalogul a fost salvat.");
       $("save-catalog").hidden=true;
@@ -1582,9 +2170,12 @@ window.SUPABASE_CONFIG = {
       var product={
         tip:fields.tip.value,
         titlu:fields.titlu.value.trim(),
+        titluEn:fields.titluEn.value.trim(),
         ref:fields.ref.value.trim(),
         descriere:fields.descriere.value.trim(),
+        descriereEn:fields.descriereEn.value.trim(),
         descriereDetaliata:fields.descriereDetaliata.value.split(/\r?\n/).map(function(text){return text.trim()}).filter(Boolean),
+        descriereDetaliataEn:fields.descriereDetaliataEn.value.split(/\r?\n/).map(function(text){return text.trim()}).filter(Boolean),
         poza:photo,
         link:fields.link.value.trim(),
         buton:"Cumpără",
@@ -1605,6 +2196,7 @@ window.SUPABASE_CONFIG = {
       submit.disabled=false;
     }
   });
+  populateContentForms();
   updateAuthControls();
   renderAdminProducts();
   if(catalogSyncError)console.warn("Se afișează catalogul local deoarece sincronizarea online a eșuat.");
@@ -1624,13 +2216,17 @@ window.SUPABASE_CONFIG = {
 
   /* ---- ARHIVĂ ---- */
   var ar=S.arhiva||[];
-  $("arhiva-grid").innerHTML=ar.length?ar.map(function(a){
-    return '<article class="card"><a href="'+esc(a.pdf)+'" target="_blank" rel="noopener"><div class="pic">'+(a.coperta?'<img data-ph src="'+esc(a.coperta)+'" alt="'+esc(a.titlu)+'" loading="lazy">':'<div class="year">'+esc(a.an)+'</div>')+'</div></a><div class="txt"><h3>'+esc(a.titlu||a.an)+'</h3><a class="btn" href="'+esc(a.pdf)+'" target="_blank" rel="noopener">Deschide PDF</a></div></article>'}).join(""):"<p>Arhiva este goală.</p>";
+  function renderArchive(){
+    $("arhiva-grid").innerHTML=ar.length?ar.map(function(a){
+      var title=window.AF_LANG==="en"?(a.titluEn||a.titleEn||translateText(a.titlu||a.an)): (a.titlu||a.an);
+      return '<article class="card"><a href="'+esc(a.pdf)+'" target="_blank" rel="noopener"><div class="pic">'+(a.coperta?'<img data-ph src="'+esc(a.coperta)+'" alt="'+esc(title)+'" loading="lazy">':'<div class="year">'+esc(a.an)+'</div>')+'</div></a><div class="txt"><h3>'+esc(title)+'</h3><a class="btn" href="'+esc(a.pdf)+'" target="_blank" rel="noopener">'+(window.AF_LANG==="en"?"Open PDF":"Deschide PDF")+'</a></div></article>'}).join(""):"<p>"+(window.AF_LANG==="en"?"The archive is empty.":"Arhiva este goală.")+"</p>";
+  }
+  renderArchive();
 
   /* ---- contact ---- */
   var k=S.contact||{},p=[];
   if(k.email)p.push('<div class="contact-item"><span><strong class="contact-label">Email</strong><a href="mailto:'+esc(k.email)+'">'+esc(k.email)+'</a></span></div>');
-  if(k.adresa)p.push('<div class="contact-item"><span><strong class="contact-label">Adresă</strong>'+esc(k.adresa)+'</span></div>');
+  if(k.adresa)p.push('<div class="contact-item"><span><strong class="contact-label">'+(window.AF_LANG==="en"?"Address":"Adresă")+'</strong>'+esc(k.adresa)+'</span></div>');
   $("contact-box").innerHTML=p.join("");
 
   function bindImgs(){[].forEach.call(document.querySelectorAll("img[data-ph]"),function(i){i.addEventListener("error",function(){this.src=PH},{once:true})})}
@@ -1643,21 +2239,29 @@ window.SUPABASE_CONFIG = {
   var cur="acasa",currentProductIndex=-1;
   function renderProductDetail(index){
     var m=all[index],tags=productTags(m).map(productTag).join("");
-    var description=Array.isArray(m.descriereDetaliata)?m.descriereDetaliata.filter(function(p){return String(p||"").trim()}):[];
-    if(!description.length&&m.descriere)description=[m.descriere];
-    var specs=[["Categorie",m.tip],["Referință",m.ref]].filter(function(item){return item[1]});
-    $("detaliu-categorie-link").textContent=m.tip||"Produse";
+    var lang=window.AF_LANG||"ro";
+    var en=lang==="en"?modelEnglish(m):null;
+    var title=lang==="en"?(m.titluEn||(en&&en.title)||""):m.titlu;
+    var shortDescription=lang==="en"?(m.descriereEn||(en&&en.description)||""):m.descriere;
+    var detailed=lang==="en"&&Array.isArray(m.descriereDetaliataEn)&&m.descriereDetaliataEn.length?m.descriereDetaliataEn:(lang==="en"?(en&&en.description?[en.description]:[]):m.descriereDetaliata);
+    var description=Array.isArray(detailed)?detailed.filter(function(p){return String(p||"").trim()}):[];
+    if(!description.length&&shortDescription)description=[shortDescription];
+    var categoryValue=lang==="en"?({"Locomotive":"Locomotives","Vagoane de călători":"Passenger cars","Vagoane de marfă":"Freight wagons","Seturi":"Sets"}[m.tip]||translateText(m.tip)):m.tip;
+    var specs=[[lang==="en"?"Category":"Categorie",categoryValue],[lang==="en"?"Reference":"Referință",m.ref]].filter(function(item){return item[1]});
+    var categoryName=m.tip||"Produse";
+    if(lang==="en"){categoryName={"Locomotive":"Locomotives","Vagoane de călători":"Passenger cars","Vagoane de marfă":"Freight wagons","Seturi":"Sets"}[m.tip]||m.tip||"Products"}
+    $("detaliu-categorie-link").textContent=categoryName;
     $("detaliu-categorie-link").href="#"+(categoryHashes[m.tip]||"modele");
-    $("detaliu-titlu").textContent=m.titlu;
-    $("detaliu-ref").textContent=[m.ref?"Ref. "+m.ref:"",m.eticheta||""].filter(Boolean).join(" · ");
+    $("detaliu-titlu").textContent=title;
+    $("detaliu-ref").textContent=[m.ref?"Ref. "+m.ref:"",lang==="en"&&(m.eticheta==="Noutate 2026"?"New 2026":m.eticheta==="Noutate 2027"?"New 2027":"")||m.eticheta||""].filter(Boolean).join(" · ");
     $("detaliu-inapoi").href="#"+(categoryHashes[m.tip]||"modele");
-    $("detaliu-inapoi").textContent="← Înapoi la "+(m.tip||"produse");
+    $("detaliu-inapoi").textContent=(lang==="en"?"← Back to ":"← Înapoi la ")+(categoryName.toLowerCase());
     $("detaliu-produs").innerHTML='<div class="detail-image">'+pic(m,true)+'</div><div class="txt">'+
-      (m.eticheta?'<span class="tagnew">'+esc(m.eticheta)+'</span>':"")+
-      (description.length?'<section class="detail-description" aria-labelledby="detail-description-heading"><span class="detail-kicker">Descriere</span><h2 class="detail-heading" id="detail-description-heading">Despre model</h2>'+description.map(function(p){return'<p>'+esc(p)+'</p>'}).join("")+'</section>':"")+
-      (tags?'<section class="detail-features" aria-label="Caracteristicile produsului"><h3>Caracteristici</h3><div class="product-tags">'+tags+'</div></section>':"")+
+      (m.eticheta?'<span class="tagnew">'+esc(lang==="en"?((m.eticheta==="Noutate 2026"?"New 2026":m.eticheta==="Noutate 2027"?"New 2027":m.eticheta)):m.eticheta)+'</span>':"")+
+      (description.length?'<section class="detail-description" aria-labelledby="detail-description-heading"><span class="detail-kicker">'+(lang==="en"?"Description":"Descriere")+'</span><h2 class="detail-heading" id="detail-description-heading">'+(lang==="en"?"About this model":"Despre model")+'</h2>'+description.map(function(p){return'<p>'+esc(p)+'</p>'}).join("")+'</section>':"")+
+      (tags?'<section class="detail-features" aria-label="'+(lang==="en"?"Product features":"Caracteristicile produsului")+'"><h3>'+ (lang==="en"?"Features":"Caracteristici")+'</h3><div class="product-tags">'+tags+'</div></section>':"")+
       (specs.length?'<dl class="detail-specs">'+specs.map(function(item){return'<dt>'+esc(item[0])+'</dt><dd>'+esc(item[1])+'</dd>'}).join("")+'</dl>':"")+
-      (m.link?'<div class="detail-actions"><a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.buton||"Cumpără")+'</a></div>':"")+
+      (m.link?'<div class="detail-actions"><a class="btn" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(lang==="en"?"Buy":(m.buton||"Cumpără"))+'</a></div>':"")+
       '</div>';
     bindImgs();
   }
@@ -1680,18 +2284,22 @@ window.SUPABASE_CONFIG = {
     var categoryChanged=v==="modele"&&selectedCategory!==tip;
     if(v==="modele"){
       tip=selectedCategory;
-      $("modele-titlu").textContent=selectedCategory==="Toate"?"Produse":selectedCategory;
-      $("modele-crumb").textContent=selectedCategory==="Toate"?"Produse":selectedCategory;
+      var translatedCategory=categoryName(selectedCategory);
+      $("modele-titlu").textContent=translatedCategory;
+      $("modele-crumb").textContent=translatedCategory;
       drawModele();
     }
     if(v==="detaliu")renderProductDetail(productIndex);
+    if(v==="arhiva")renderArchive();
     var routeChanged=v!==cur;
     cur=v;
     ["acasa","modele","detaliu","service","service-piese","distribuitori","arhiva","autentificare","admin"].forEach(function(n){$("v-"+n).hidden=(n!==v)});
     if((routeChanged||categoryChanged)&&v!=="acasa")animatePagehead(v);
     [].forEach.call(document.querySelectorAll("[data-v]"),function(a){var page=a.getAttribute("data-v");a.classList.toggle("on",page===v||(page==="modele"&&v==="detaliu")||(page==="service"&&v==="service-piese"))});
     [].forEach.call(document.querySelectorAll(".menu-dropdown[open]"),function(d){d.open=false});
-    document.title=v==="detaliu"?all[productIndex].titlu+" – Amintiri Feroviare":TITLES[v];
+    var titlesEn={acasa:"Amintiri Feroviare – H0 1:87 railway models",modele:"Products – Amintiri Feroviare",detaliu:"Product details – Amintiri Feroviare",service:"Service – Amintiri Feroviare","service-piese":"Spare parts and accessories – Amintiri Feroviare",distribuitori:"Authorized distributors – Amintiri Feroviare",arhiva:"Archive – Amintiri Feroviare",autentificare:"ADMIN login – Amintiri Feroviare",admin:"ADMIN mode – Amintiri Feroviare"};
+    var titleMap=window.AF_LANG==="en"?titlesEn:TITLES;
+    document.title=v==="detaliu"?(window.AF_LANG==="en"&&(all[productIndex].titluEn||all[productIndex].titlu)||all[productIndex].titlu)+" – Amintiri Feroviare":titleMap[v];
     if(v==="admin")renderAdminProducts();
     var t=(h&&h!==v)?document.getElementById(h):null;
     if(t)t.scrollIntoView();else window.scrollTo(0,0);
